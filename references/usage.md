@@ -1,5 +1,17 @@
 # 换表和自动更新
 
+## 从问题到交付
+
+先用 inspect 核对用户的表，按真实指标提出有用的分析选择。等到目标明确后，用 preview 文件展示多个风格，同一批数据不会重新抽样。选完风格再单独问交付格式。把两次答案传给 deliver，按小样中的同一份数据生成文件。没有用户明确答复时，不要把命令示例当成选择。
+
+```sh
+node scripts/wishboard.mjs topics
+node scripts/wishboard.mjs preview --demo --topic sales --out work/looks.html
+node scripts/wishboard.mjs deliver work/looks.html --choice C --format all --out work/delivery
+```
+
+自有数据使用 `preview 表格.xlsx --layout compare --metric 销售额 --group 渠道 --out work/looks.html`。其他布局可选 overview、trend、share、detail。可加 `--period 30`、`--sheet 明细` 或 `--styles sky,terminal,press,swiss`。用 `preview --board 上次.html --out work/looks.html` 可以复用已有的看板。小样 HTML 含明细，应与源资料同样保管。deliver 接受小样上标记的字母或风格名，格式可选 board、message、weekly、all。用户改变选择时使用新的输出目录。
+
 ## 选模板
 
 打开 [模板页](https://buttonsprite.github.io/wishboard/) 或双击 `assets/wishboard.html`。点缩略图选模板，点右下角箭头看放大预览。需要更多图表时在「图表组件」里加选。选汇报格式后点「复制给 AI」，将内容连同需要解决的问题一起粘贴给助手。模板不携带明细。可以不打开网页，让 AI 根据手头的资料直接生成。

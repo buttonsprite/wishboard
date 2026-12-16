@@ -563,7 +563,9 @@ function columns(m, t) {
           const { grid, x, y, bw, T, B } = axes(
             W,
             H,
-            items.map((g) => cn(g.name, 5)),
+            items.map((g) =>
+              /^\d{4}-\d{2}-\d{2}$/.test(g.name) ? g.name.slice(5).replace('-', '/') : cn(g.name, 5),
+            ),
             water ? running : stacked ? sets.map(sum) : sets.flat(),
             { bar: true },
           )

@@ -1,5 +1,5 @@
 # Wishboard
 
-When the user asks for a dashboard, read [SKILL.md](SKILL.md) and [the template catalog](references/templates.json). Use authorized data and any supplied template directly. If no source can be identified, ask for the table or its location. Skip generic setup menus. The website is an optional visual picker, not a required step. Keep private data and reports outside tracked files.
+When asked to make a dashboard, use [SKILL.md](SKILL.md). The repository link identifies the tool. For a bare request with no dataset, offer the four business questions in the README based on the explicitly labeled demo shop, plus the option to send a table. Wait for the answer. Do not choose a theme or final format for the user. After the analysis, show matching same-data previews and wait for a style. Finally ask the delivery question, wait, and deliver only the requested formats. Skip what the user already chose or explicitly delegated.
 
-For development, review, or questions about the repository, follow the actual request and [CONTRIBUTING.md](CONTRIBUTING.md). Source lives in src/. Regenerate assets with npm run build.
+For work on this repository, follow the engineering request and [CONTRIBUTING.md](CONTRIBUTING.md). Keep business data outside tracked files. Rebuild generated assets with npm run build.

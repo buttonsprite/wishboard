@@ -28,10 +28,16 @@ import {
 } from './data.js'
 import { embed, unpack } from './io.js'
 import { template as readTemplate, plan, templateIndex } from './templates.js'
+import { comparisons, resolveChoice, demoPreview, sampleTopics } from './choices.js'
+import { githubReports, sheetReports } from './summaries.js'
 import { themes, library, chart, ops, audiences } from './catalog.js'
 const usage =
   'Wishboard · Node.js 20+\\n' +
   [
+    'node scripts/wishboard.mjs preview --demo --topic channels --out 小样.html',
+    'node scripts/wishboard.mjs preview 文件.xlsx --layout compare --metric 销售额 --group 门店 --out 小样.html',
+    'node scripts/wishboard.mjs deliver 小样.html --choice B --format all --out 交付目录',
+    'node scripts/wishboard.mjs topics',
     'node scripts/wishboard.mjs catalog',
     'node scripts/wishboard.mjs templates',
     'node scripts/wishboard.mjs build 数据.csv --template 模板.json --metric 销售额 --group 渠道 --out 看板.html',
@@ -196,9 +202,103 @@ function design(data, o, prev) {
     throw Error('原先的筛选值已经不存在，请重新选取。')
   return { data, spec, filter, preview: true }
 }
+const appFile = fileURLToPath(new URL('../assets/wishboard.html', import.meta.url))
+function deliver(input, o) {
+  if (!input || !o.out || !o.choice || !o.format)
+    throw Error('请提供小样文件、--choice、--format 和输出目录。')
+  const draft = unpack(readFileSync(input, 'utf8'))
+  const state = resolveChoice(draft, o.choice, o.format)
+  const folder = resolve(o.out)
+  const include = (k) => o.format === 'all' || o.format === k
+  const outputs = new Map()
+  if (include('board')) outputs.set('看板.html', embed(readFileSync(appFile, 'utf8'), state))
+  if (o.format !== 'board') {
+    const reports = state.data.github ? githubReports(state) : sheetReports(state)
+    if (include('message')) outputs.set('简报.txt', reports.message + '\n')
+    if (include('weekly')) outputs.set('复盘.md', reports.weekly + '\n')
+  }
+  if ([...outputs.keys()].some((name) => existsSync(join(folder, name))))
+    throw Error('输出文件已存在，请指定新的交付目录。')
+  for (const [file, content] of outputs) write(join(folder, file), content)
+  print({
+    files: [...outputs.keys()].map((file) => join(folder, file)),
+    theme: state.spec.theme,
+    format: o.format,
+    records: state.data.rows.length,
+  })
+}
+
+function preview(input, o) {
+  if (!o.out?.endsWith('.html')) throw Error('需要 --out 小样.html')
+  if (existsSync(o.out)) throw Error('小样文件已存在，请换一个文件名。')
+  if (o.choice || o.format || o.theme || o.reuse || o.charts)
+    throw Error('小样阶段使用 --styles 指定候选风格，不预选最终风格或格式。')
+  const styles = o.styles?.split(',').map((x) => x.trim())
+  let draft
+  if (o.board) {
+    const state = unpack(readFileSync(o.board, 'utf8'))
+    if (!state?.spec || !state?.data?.rows) throw Error('请提供已经生成的看板。')
+    draft = comparisons(state, styles)
+  } else if (o.topic) {
+    if (!o.demo) throw Error('--topic 是内置演示数据的分析题，仅与 --demo 一起使用。')
+    if (
+      o.metric ||
+      o.group ||
+      o.template ||
+      o.layout ||
+      o.period ||
+      o.date ||
+      o.title ||
+      o.op ||
+      o.other
+    )
+      throw Error('自定义字段、标题与周期时请把 --topic 改成 --layout。')
+    draft = demoPreview(o.topic, null, null, styles)
+    if (!draft) throw Error('可选示例题目为 ' + sampleTopics.map((t) => t.id).join(', '))
+  } else {
+    const raw = getInput(input, o)
+    let data = raw.data
+    if (!data) {
+      const tables = readTables(raw.bytes, raw.name)
+      const sheet = o.sheet ? tables.find((t) => t.name === o.sheet) : tables[0]
+      if (!sheet) throw Error('请核对工作表名称。')
+      data = prepare(sheet, { header: o.header, dedupe: o.dedupe, keepTotals: o['keep-totals'] })
+    }
+    const spec = o.template
+      ? design(data, o).spec
+      : plan(
+          data,
+          {
+            wishboard: 1,
+            layout: o.layout || 'overview',
+            format: 'board',
+            theme: 'sky',
+            components: [],
+          },
+          {
+            focus: o.metric,
+            group: o.group,
+            date: o.date,
+            period: o.period,
+            op: o.op,
+            other: o.other,
+            title: o.title,
+          },
+        )
+    draft = comparisons({ data, spec }, styles)
+  }
+  write(o.out, embed(readFileSync(appFile, 'utf8'), draft))
+  const { data, spec, filter, choices } = draft
+  print({
+    out: resolve(o.out),
+    choices,
+    scope: data.sample ? '模拟数据' : data.file,
+    ...summary(data, spec, filter),
+  })
+}
 function main() {
   const options = Object.fromEntries(
-    'out template theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table'
+    'out topic layout styles board choice format template theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table'
       .split(' ')
       .map((k) => [k, { type: 'string' }]),
   )
@@ -208,6 +308,15 @@ function main() {
     values: o,
   } = parseArgs({ options, allowPositionals: true })
   if (o.help || !cmd) return console.log(usage.replace('\\n', '\n'))
+  if (cmd === 'topics') return print(sampleTopics)
+  if (cmd === 'deliver' && !extra.length) return deliver(src, o)
+  if (cmd === 'preview') {
+    if (extra.length || [src, o.board, o.demo, o.github, o.sqlite, o.stdin].filter(Boolean).length !== 1)
+      throw Error('请只选一个数据来源。')
+    return preview(src, o)
+  }
+  if (o.choice || o.format || o.styles || o.topic || o.layout || o.board)
+    throw Error('请检查 preview 和 deliver 的选项。')
   if (cmd === 'templates') return print(templateIndex)
   if (o.template && (o.theme || o.audience || o.charts || o.reuse))
     throw Error('模板已指定布局和风格，请不要同时传入 --reuse、--theme、--audience 或 --charts。')
@@ -223,7 +332,7 @@ function main() {
   if (o.clean && !/\.csv$/i.test(o.clean)) throw Error('明细输出请使用 .csv 文件名。')
   if (o.config && !/\.json$/i.test(o.config)) throw Error('版式输出请使用 .json 文件名。')
   if (cmd !== 'inspect' && !o.out?.endsWith('.html')) throw Error('请指定 --out 文件名.html。')
-  const template = fileURLToPath(new URL('../assets/wishboard.html', import.meta.url))
+  const template = appFile
   const inputs = [src, o.sqlite, template, fileURLToPath(import.meta.url)]
     .filter(Boolean)
     .map((p) => realpathSync(p))

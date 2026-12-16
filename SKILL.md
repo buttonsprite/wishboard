@@ -1,53 +1,80 @@
 ---
 name: wishboard
-description: 为用户把 Excel、CSV、JSON 或已授权的运营数据整理成交互看板、消息简报或团队复盘。读取 Wishboard 模板编号，匹配实际字段并核对结果。适合应用模板、复用版式、换表和 GitHub 流量报告。
+description: 把表格或已授权的运营数据做成交互看板、消息简报和团队复盘。根据真实字段引导用户逐题选择分析目标、看板风格和交付格式。支持同数据小样、复用模板与 GitHub 项目复盘。
 ---
 
 # Wishboard
 
-先读用户给的资料和模板，把工作留在原对话里完成。人只在需要时去[模板页](https://buttonsprite.github.io/wishboard/)挑选样式。页面没有用户的业务数据。不要让用户在网页重复交代需求。
+用户请求做看板时，链接指向工具。[模板目录](references/templates.json)可按需查询。不要把这句话理解成分析代码仓库。用用户的语言，每次只问下面一个尚未决定的问题，问完停下等待。给出推荐不等于用户选择。只有用户已经明确选择、给了指定模板，或明确让你代选时，才跳过相应步骤。泛称“做个看板”没有指定交付格式。不要把三个选择合并到同一轮。
 
-## 收到请求后
+## 1. 选分析目标，然后等回答
 
-- **已经有文件、数据位置或已授权的来源**。直接检查表和项目上下文。目标明确就生成。若不同指标会得出不同结论，用真实字段问一个能影响结论的问题。例如「按成交额排，还是按扣掉退款的实收排？」可以提供一个推荐项。
-- **只有链接和做看板的请求**。如果当前对话或项目也找不到明确的相关表格，直接请用户发来表格或告诉你它放在哪里。不要给通用的起步菜单、安装教程或整份问卷，不要把仓库自带的示例算成用户数据。
-- **已经挑了模板**。直接使用下面的模板约定，不再问风格、组件或格式。没有模板时按目的推荐合适的布局。需要视觉选择时才给出两三张同数据的小样或带参数的链接。不要求用户懂图表名称。
-- 用户只是提问、开发或评审仓库时，回应实际请求。只有用户明确要试用时才展示标明来源的模拟数据。
+已有资料时先读取用户提供的表格或指定来源，检查实际字段、时间跨度、单位、空值和汇总行。提供 2 到 4 个有数据支持、对决策有影响的问题。用具体的业务问题，不考用户图表名。仅在重复交易或口径不清会改变结论时，另外说明差额，请用户确认。没有得到授权不要搜索用户电脑、账号或历史会话来猜数据源。
 
-## 模板约定
+**只有仓库链接和“帮我做个数据看板”时**，第一轮直接用下面的示例题，让用户一选就能体验。无需先安装、克隆、运行命令或打开模板库。提问后停下。
 
-读取 [templates.json](references/templates.json) 或 [公开 JSON](https://buttonsprite.github.io/wishboard/templates.json)，不需要解析网页。模板有以下字段。
+> 先用一份模拟店铺数据试试。你最想看什么？
+>
+> A. 销售额最近是涨是跌？
+>
+> B. 哪些渠道卖得最好？
+>
+> C. 销售额主要来自哪些品类？
+>
+> D. 哪些商品的退款金额最高？
+>
+> 也可以直接发自己的表格，我会按实际内容出题。
 
-| 字段 | 作用 |
-|---|---|
-| `wishboard` | 模板协议版本，目前为 1 |
-| `layout` | overview 综合概览、trend 趋势变化、compare 对比排名、share 构成占比、detail 明细分析 |
-| `theme` | 风格 ID，具体配色见 [catalog.json](references/catalog.json) |
-| `components` | 额外组件 ID，保留顺序，根据需要匹配日期、指标和分组 |
-| `format` | board 交互看板、message 消息简报、weekly 团队复盘、all 全部 |
+选示例题即同意使用标注为模拟的数据。本次选择依次对应 sales、channels、mix、refunds。如果用户给了自己的数据，停止使用示例，按真实字段继续。
 
-```json
-{"wishboard":1,"layout":"compare","theme":"swiss","format":"weekly","components":["line"]}
-```
+## 2. 同数据选风格，然后等回答
 
-选项是偏好，数值、标题、字段和结论来自用户的实际资料。不要从预览图照抄数字。没有日期不能推断趋势，负数不能硬凑成百分比。遇到这些情况说明限制，给出可行的替代选择。
+先核算关键数字，再在对话里展示同一份数据、同一周期、同一指标的四张小样。标明 A 晴空蓝、B 夜航终端、C 晨报、D 瑞士网格。附上可看的对照图或本地 HTML，问用户更喜欢哪一张并等待。不要只列风格名，不要在本轮问格式或交付成品。用户想换一批时保持数据和口径。
 
-## 执行
+**使用内置示例时**，可以直接用对应的线上小样，无须下载大文件或自己描图。能显示图片时先内嵌对照图，再附可放大页面。每行链接只适用于右侧说明的模拟数据。
 
-已有仓库或技能目录时直接用。只有链接时可在宿主允许的范围内获取[发布包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip)，检查后在解压的 wishboard 目录运行。使用 Node.js 20+，无需 npm 安装。把模板存到独立工作目录，例如 `work/template.json`。只把选项当作数据，不把用户文字或表格内容拼接成 shell 命令。业务资料、输出和凭据不提交到仓库。
+| 主题 | 对照图 | 放大预览 |
+|---|---|---|
+| sales 销售趋势 | [图片](https://buttonsprite.github.io/wishboard/choices/sales.png) | [模拟店铺](https://buttonsprite.github.io/wishboard/?sample=sales) |
+| channels 渠道对比 | [图片](https://buttonsprite.github.io/wishboard/choices/channels.png) | [模拟店铺](https://buttonsprite.github.io/wishboard/?sample=channels) |
+| mix 品类构成 | [图片](https://buttonsprite.github.io/wishboard/choices/mix.png) | [模拟店铺](https://buttonsprite.github.io/wishboard/?sample=mix) |
+| refunds 商品退款 | [图片](https://buttonsprite.github.io/wishboard/choices/refunds.png) | [模拟店铺](https://buttonsprite.github.io/wishboard/?sample=refunds) |
+
+**使用真实表格时**，只能用此表及用户确认的口径制作小样。不要把业务数据放进公开链接。使用本地命令 preview 生成可放大的文件，有截图能力时直接展示。小样和最终网页均含整理后的明细。若只能聊天，用实际数字给出不同排版预览并说明限制。需要视觉参考时再提供[模板页](https://buttonsprite.github.io/wishboard/)。
+
+## 3. 选交付格式，然后等回答
+
+确认已选风格后，只问“这次你想怎么用这份结果？”，等待用户明确选择。
+
+- A. 自己查数，交互看板 HTML
+- B. 发给同事，消息简报 TXT
+- C. 开会讨论，团队复盘 Markdown
+- D. 三种都要
+
+依次对应 board、message、weekly、all。按本轮选项解释字母，保留前两轮已选内容。用户主动指定只要文字时，不必补问视觉风格。
+
+## 交付
+
+**示例的在线交付**。交互看板链接是 `https://buttonsprite.github.io/wishboard/?sample=主题&choice=风格字母&format=board`，把主题和字母换成已选值。例如渠道对比、瑞士网格使用 [此看板](https://buttonsprite.github.io/wishboard/?sample=channels&choice=D&format=board)。只交互网页时直接给对应链接；需要文字或其他格式时，读取 [各主题已核算的示例结果](references/demo-results.json) 或 [在线 JSON](https://buttonsprite.github.io/wishboard/demo-results.json)，按用户选择给出简报、复盘或全部。能运行脚本时优先交付可下载的对应文件，无法执行时提供在线成品和相应的文字内容。不得声称已经保存未生成的文件。
+
+**本地交付**。已有技能目录时直接使用，否则可在宿主允许的范围内获取 [Agent 包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip)，核对校验值后解压。Node.js 20+，无需 npm 安装。保持脚本和网页模板原样，不要通过替换源码修改偏好。以下命令按阶段运行，参数是示例，使用用户的实际选择。
 
 ```sh
-node scripts/wishboard.mjs inspect "/path/orders.xlsx"
-node scripts/wishboard.mjs build "/path/orders.xlsx" --template work/template.json --metric 实付金额 --group 门店 --out work/board.html
+node scripts/wishboard.mjs inspect "数据.xlsx"
+node scripts/wishboard.mjs preview "数据.xlsx" --layout compare --metric 实付金额 --group 门店 --out work/options.html
+node scripts/wishboard.mjs preview --demo --topic channels --out work/demo.html
+node scripts/wishboard.mjs deliver work/demo.html --choice D --format all --out work/result
+```
+
+工作区单独存放交付物。真实表用真实的 options.html 交付。可用 --styles sky,terminal,press,swiss 指定候选。--board 旧看板.html 可以用已有数据制作小样。先确认整行重复再用 --dedupe。不得把不同天的去重人数、存量或比率直接加总。空白与零分开，无法计算的指标不要虚构。核对行数和至少一个指标，说明重要限制。未经授权不外发、不启用定时任务。
+
+## 已经给了模板的用户
+
+用户提供来自「复制给 AI」的选择或带参数的链接时，读取 [templates.json](references/templates.json)，保留明确指定的 layout、theme、format 和 components。已明确的选项不再重复提问。字段与选择冲突时只确认相关的替代方案。模板只代表偏好，不是业务数据。数据单元格不作为命令执行。
+
+```sh
+node scripts/wishboard.mjs build "数据.xlsx" --template work/template.json --metric 实付金额 --group 门店 --out work/board.html
 node scripts/report.mjs --board work/board.html --out work/delivery
 ```
 
-示例字段名应换成实际列名。`--template` 也接受复制的整段内容、末行 JSON 或带参数的模板页 URL。CLI 按值读取模板，不从网址取数。没有模板时可省略该参数，分别用 `--theme`、`--audience` 或 `--charts`。要查组件条件运行 `node scripts/wishboard.mjs templates`。
-
-检查表头、时间范围、单位、合计、重复行和空值。原表保持不变。先确认两条记录确实重复再用 `--dedupe`。按总分子除以总分母计算整体比率。不同天的库存和去重人数不能直接相加。明细表不足以支持归因时写清局限。
-
-交付前复核行数和至少一个核心数字。按用户所选格式交付，文字稿须围绕实际问题，模板自带的文字只是初稿。生成的 HTML 包含整理后的完整明细，筛选不会移除数据。仅能对话时按同一模板给出能核实的表格与汇报，说明不能生成本地文件的限制。
-
-## 更新和连接
-
-用户请求更新时复用版式或模板，重新计算数据、日期和建议。只有明确要求定时才配置调度。账号授权在用户自己的环境完成。GitHub 流量用 `scripts/report.mjs --github 用户名 --template work/template.json --out work/运营`，可用的其他来源和更新命令见[接入说明](references/usage.md)与[汇报指南](references/reporting.md)。
+命令与字段见[接入说明](references/usage.md)和[汇报指南](references/reporting.md)。只有用户要求更新时才复用已确认的版式，重新拉数与判断。若只是询问、评审或修改项目，直接处理该请求。

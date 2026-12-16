@@ -15,8 +15,9 @@ for row in (dist/'SHA256SUMS.txt').read_text().splitlines():
     assert hashlib.sha256((dist/name).read_bytes()).hexdigest()==checksum
 assert (root/'docs/index.html').read_bytes()==(dist/'wishboard.html').read_bytes()
 for index in ('README.md', 'SKILL.md'):
-    first = (root/index).read_text(encoding='utf-8')[:1200]
+    first = (root/index).read_text(encoding='utf-8')[:2000]
     assert 'templates.json' in first and '想从哪里开始' not in first
+    assert '哪些渠道卖得最好' in first and '交付格式' in first
 for variant in ['agent','workbuddy','doubao']:
     path=dist/f'wishboard-{variant}.zip'
     with ZipFile(path) as z, tempfile.TemporaryDirectory() as folder:
@@ -36,7 +37,7 @@ for variant in ['agent','workbuddy','doubao']:
                 if not target.startswith(('https://','#')):
                     assert (md.parent/target).is_file(), (variant,md.name,target)
         if variant=='doubao':
-            assert 'version: "0.2.0"' in entry and 'assets/icon.png' in names
+            assert 'version: "0.3.0"' in entry and 'assets/icon.png' in names
             assert not any(n.endswith(('.js','.mjs','.py','.html')) for n in names)
             print('doubao: method-only package OK')
             continue
@@ -56,4 +57,8 @@ for variant in ['agent','workbuddy','doubao']:
         report=run(['scripts/report.mjs','--board','from-template.html','--out','weekly'])
         assert report['theme']=='swiss' and report['format']=='weekly'
         assert '1,600' in (base/'weekly/复盘.md').read_text(encoding='utf-8')
+        look=run(['scripts/wishboard.mjs','preview','--demo','--topic','sales','--out','choose.html'])
+        assert len(look['choices'])==4 and not (base/'output').exists()
+        finished=run(['scripts/wishboard.mjs','deliver','choose.html','--choice','B','--format','all','--out','output'])
+        assert len(finished['files'])==3 and finished['theme']=='terminal'
         print(variant, 'unpacked CLI, local spreadsheet, report, copied template OK')

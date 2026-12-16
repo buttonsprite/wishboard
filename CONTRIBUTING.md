@@ -10,6 +10,7 @@ npm run build
 npm test
 npm run test:ui
 node tests/preview.mjs
+node tests/choices.mjs
 python3 scripts/release.py
 npm run test:release
 ```
@@ -18,6 +19,7 @@ Use `npm run dev` for local iteration. The dev export uses the latest built HTML
 
 ## Structure
 
+- `src/choices.js` builds the same-data comparison and resolves explicit style and format choices. Run `node tests/choices.mjs --assets` after any changes that affect demo previews. Only synthetic data belongs in docs/choices/.
 - `src/TemplateGallery.jsx` is the public picker. `src/templates.js` validates the data-free handoff, binds fields, and supplies `docs/templates.json` to agents. Test all five layouts, the 36 themes, and clipboard round trips.
 - `src/import.js`, `src/data.js` and `src/summaries.js` implement table parsing, aggregation and report text. Keep calculations consistent between the UI and CLI.
 - `src/main.jsx`, `src/Dialogs.jsx`, `src/Explorer.jsx`, `src/viz.jsx`, `src/Palette.jsx` and `src/style.css` render the editor, choices and charts.

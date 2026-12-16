@@ -2,7 +2,9 @@ import { build } from 'esbuild'
 import { writeFileSync, readFileSync } from 'node:fs'
 import { templateIndex } from '../src/templates.js'
 import { themes, library, audiences, ops } from '../src/catalog.js'
-import { sample, defaultSpec } from '../src/data.js'
+import { sampleTopics, demoPreview, resolveChoice } from '../src/choices.js'
+import { sheetReports } from '../src/summaries.js'
+import { sample, defaultSpec, select, model, iso } from '../src/data.js'
 import { csv } from '../src/import.js'
 import { embed } from '../src/io.js'
 import { notices } from './notices.mjs'
@@ -53,3 +55,30 @@ const store = prepare(
 const spec = { ...defaultSpec(store, 'brief', 'press'), title: '门店晨报' }
 writeFileSync('examples/门店晨报.html', embed(page, { data: store, spec, preview: true }))
 writeFileSync('examples/整理后门店明细.csv', toCSV(store))
+
+const topics = sampleTopics.map((topic) => {
+  const draft = demoPreview(topic.id)
+  const board = resolveChoice(draft, 'A', 'all')
+  const sel = select(board.data, board.spec, '')
+  const m = model(board.data, sel, board.spec.widgets[0])
+  return {
+    ...topic,
+    scope: { start: iso(sel.start), end: iso(sel.end), records: sel.current.length },
+    aggregate: m.v,
+    previous: m.previous,
+    groups: m.groups.map((g) => ({ name: g.name, value: g.v })),
+    styles: draft.choices.map((c) => ({
+      ...c,
+      url:
+        'https://buttonsprite.github.io/wishboard/?sample=' +
+        topic.id +
+        '&choice=' +
+        c.code +
+        '&format=board',
+    })),
+    ...sheetReports(board),
+  }
+})
+const prepared =
+  JSON.stringify({ source: 'Wishboard 模拟店铺数据，禁止当作用户真实数据', topics }, null, 2) + '\n'
+for (const f of ['docs/demo-results.json', 'references/demo-results.json']) writeFileSync(f, prepared)

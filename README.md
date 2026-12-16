@@ -9,7 +9,29 @@ https://github.com/buttonsprite/wishboard
 
 **[选模板，复制给 AI](https://buttonsprite.github.io/wishboard/)**　·　[看图表组件](https://buttonsprite.github.io/wishboard/#components)　·　[English](README.en.md)
 
-如果你是收到链接的 AI，请读 [SKILL.md](SKILL.md) 和[模板目录](references/templates.json)。先看用户给的资料和已有选择。能做就直接做，只有缺少关键数据或判断时才问一个具体问题。不要先让用户选文件类型、配置工具或打开网页。
+**先选想知道的事，再看同一份数据的四张小样，最后选交付格式。** 每次只答一道题。选过的内容不用再答。你也可以直接提供一张表，或把喜欢的模板复制给 AI。
+
+### 给收到链接的 AI
+
+按 [SKILL.md](SKILL.md) 分轮进行，每问一题就等用户回答。仓库是工具，不要默认分析仓库。只有链接和“帮我做个数据看板”时，直接给下面的第 1 题，不要先装软件、询问文件路径或自行完成后续步骤。
+
+> 先用一份模拟店铺数据试试。你最想看什么？
+>
+> A. 销售额最近是涨是跌？
+>
+> B. 哪些渠道卖得最好？
+>
+> C. 销售额主要来自哪些品类？
+>
+> D. 哪些商品的退款金额最高？
+>
+> 也可以直接发自己的表格，我会按实际内容出题。
+
+1. 已有表格时，先看真实字段，改用能回答的业务问题。等用户选目标。
+2. 展示同一批数字的几个样式，让用户看图选风格并等待。示例 A、B、C、D 分别可用[销售趋势](https://buttonsprite.github.io/wishboard/?sample=sales)、[渠道排名](https://buttonsprite.github.io/wishboard/?sample=channels)、[品类构成](https://buttonsprite.github.io/wishboard/?sample=mix)、[商品退款](https://buttonsprite.github.io/wishboard/?sample=refunds)的专属小样。真实数据用本地 preview 命令。
+3. 另起一轮，选交互看板、消息简报、团队复盘或三种都要。等用户选定再交付。仅跳过用户已明确选择或授权代选的步骤。普通的“做看板”不等于只要网页。
+
+[示例结果与成品链接](references/demo-results.json) · [模板目录](references/templates.json) · [命令说明](references/usage.md)
 
 [![同一张表的六种呈现方式，选中后点「复制给 AI」](assets/brand/gallery.png)](https://buttonsprite.github.io/wishboard/)
 

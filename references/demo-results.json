@@ -1,0 +1,249 @@
+{
+  "source": "Wishboard 模拟店铺数据，禁止当作用户真实数据",
+  "topics": [
+    {
+      "id": "sales",
+      "label": "销售额最近是涨是跌？",
+      "layout": "trend",
+      "metric": "销售额",
+      "group": "渠道",
+      "title": "销售趋势",
+      "scope": {
+        "start": "2026-11-15",
+        "end": "2026-12-14",
+        "records": 1200
+      },
+      "aggregate": 283086,
+      "previous": 245082,
+      "groups": [
+        {
+          "name": "天猫",
+          "value": 118163
+        },
+        {
+          "name": "京东",
+          "value": 74595
+        },
+        {
+          "name": "抖音",
+          "value": 53712
+        },
+        {
+          "name": "小红书",
+          "value": 36616
+        }
+      ],
+      "styles": [
+        {
+          "code": "A",
+          "theme": "sky",
+          "name": "晴空蓝",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=sales&choice=A&format=board"
+        },
+        {
+          "code": "B",
+          "theme": "terminal",
+          "name": "夜航终端",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=sales&choice=B&format=board"
+        },
+        {
+          "code": "C",
+          "theme": "press",
+          "name": "晨报",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=sales&choice=C&format=board"
+        },
+        {
+          "code": "D",
+          "theme": "swiss",
+          "name": "瑞士网格",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=sales&choice=D&format=board"
+        }
+      ],
+      "message": "销售趋势 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n销售额为 ¥283,086。较上一时段的 ¥245,082 增长 15.5%。最高点出现在 2026-12-14，为 ¥17,211。",
+      "weekly": "# 销售趋势 · 模拟数据 · 数据复盘\n\n销售趋势 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n\n销售额为 ¥283,086。较上一时段的 ¥245,082 增长 15.5%。最高点出现在 2026-12-14，为 ¥17,211。\n\n## 按渠道分组（最多十项）\n\n| 渠道 | 销售额（求和） | 占比 |\n| --- | --- | --- |\n| 天猫 | ¥118,163 | 41.7% |\n| 京东 | ¥74,595 | 26.4% |\n| 抖音 | ¥53,712 | 19% |\n| 小红书 | ¥36,616 | 12.9% |\n\n## 下一步\n\n对照峰值当天的订单量与商品结构，区分订单数和客单价的影响。\n\n## 数据说明\n\n按看板首个可汇总指标计算。空值不计入数值统计。"
+    },
+    {
+      "id": "channels",
+      "label": "哪些渠道卖得最好？",
+      "layout": "compare",
+      "metric": "销售额",
+      "group": "渠道",
+      "title": "渠道销售对比",
+      "scope": {
+        "start": "2026-11-15",
+        "end": "2026-12-14",
+        "records": 1200
+      },
+      "aggregate": 283086,
+      "previous": 245082,
+      "groups": [
+        {
+          "name": "天猫",
+          "value": 118163
+        },
+        {
+          "name": "京东",
+          "value": 74595
+        },
+        {
+          "name": "抖音",
+          "value": 53712
+        },
+        {
+          "name": "小红书",
+          "value": 36616
+        }
+      ],
+      "styles": [
+        {
+          "code": "A",
+          "theme": "sky",
+          "name": "晴空蓝",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=channels&choice=A&format=board"
+        },
+        {
+          "code": "B",
+          "theme": "terminal",
+          "name": "夜航终端",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=channels&choice=B&format=board"
+        },
+        {
+          "code": "C",
+          "theme": "press",
+          "name": "晨报",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=channels&choice=C&format=board"
+        },
+        {
+          "code": "D",
+          "theme": "swiss",
+          "name": "瑞士网格",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=channels&choice=D&format=board"
+        }
+      ],
+      "message": "渠道销售对比 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n销售额为 ¥283,086。较上一时段的 ¥245,082 增长 15.5%。按渠道分组，天猫最高，为 ¥118,163，占 41.7%。",
+      "weekly": "# 渠道销售对比 · 模拟数据 · 数据复盘\n\n渠道销售对比 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n\n销售额为 ¥283,086。较上一时段的 ¥245,082 增长 15.5%。按渠道分组，天猫最高，为 ¥118,163，占 41.7%。\n\n## 按渠道分组（最多十项）\n\n| 渠道 | 销售额（求和） | 占比 |\n| --- | --- | --- |\n| 天猫 | ¥118,163 | 41.7% |\n| 京东 | ¥74,595 | 26.4% |\n| 抖音 | ¥53,712 | 19% |\n| 小红书 | ¥36,616 | 12.9% |\n\n## 下一步\n\n将领先渠道的订单量和退款金额放在一起比较，再决定资源投入。\n\n## 数据说明\n\n按看板首个可汇总指标计算。空值不计入数值统计。"
+    },
+    {
+      "id": "mix",
+      "label": "销售额主要来自哪些品类？",
+      "layout": "share",
+      "metric": "销售额",
+      "group": "品类",
+      "title": "品类销售构成",
+      "scope": {
+        "start": "2026-11-15",
+        "end": "2026-12-14",
+        "records": 1200
+      },
+      "aggregate": 283086,
+      "previous": 245082,
+      "groups": [
+        {
+          "name": "天猫",
+          "value": 118163
+        },
+        {
+          "name": "京东",
+          "value": 74595
+        },
+        {
+          "name": "抖音",
+          "value": 53712
+        },
+        {
+          "name": "小红书",
+          "value": 36616
+        }
+      ],
+      "styles": [
+        {
+          "code": "A",
+          "theme": "sky",
+          "name": "晴空蓝",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=mix&choice=A&format=board"
+        },
+        {
+          "code": "B",
+          "theme": "terminal",
+          "name": "夜航终端",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=mix&choice=B&format=board"
+        },
+        {
+          "code": "C",
+          "theme": "press",
+          "name": "晨报",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=mix&choice=C&format=board"
+        },
+        {
+          "code": "D",
+          "theme": "swiss",
+          "name": "瑞士网格",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=mix&choice=D&format=board"
+        }
+      ],
+      "message": "品类销售构成 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n销售额为 ¥283,086。较上一时段的 ¥245,082 增长 15.5%。按品类分组，服饰最高，为 ¥108,918，占 38.5%。",
+      "weekly": "# 品类销售构成 · 模拟数据 · 数据复盘\n\n品类销售构成 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n\n销售额为 ¥283,086。较上一时段的 ¥245,082 增长 15.5%。按品类分组，服饰最高，为 ¥108,918，占 38.5%。\n\n## 按品类分组（最多十项）\n\n| 品类 | 销售额（求和） | 占比 |\n| --- | --- | --- |\n| 服饰 | ¥108,918 | 38.5% |\n| 美妆 | ¥68,954 | 24.4% |\n| 家居 | ¥48,206 | 17% |\n| 数码 | ¥38,842 | 13.7% |\n| 其他 | ¥18,166 | 6.4% |\n\n## 下一步\n\n结合库存和毛利核对主力品类的贡献。\n\n## 数据说明\n\n按看板首个可汇总指标计算。空值不计入数值统计。"
+    },
+    {
+      "id": "refunds",
+      "label": "哪些商品的退款金额最高？",
+      "layout": "compare",
+      "metric": "退款金额",
+      "group": "商品",
+      "title": "商品退款对比",
+      "scope": {
+        "start": "2026-11-15",
+        "end": "2026-12-14",
+        "records": 1200
+      },
+      "aggregate": 7552,
+      "previous": 10990,
+      "groups": [
+        {
+          "name": "天猫",
+          "value": 3422
+        },
+        {
+          "name": "京东",
+          "value": 1758
+        },
+        {
+          "name": "抖音",
+          "value": 1328
+        },
+        {
+          "name": "小红书",
+          "value": 1044
+        }
+      ],
+      "styles": [
+        {
+          "code": "A",
+          "theme": "sky",
+          "name": "晴空蓝",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=refunds&choice=A&format=board"
+        },
+        {
+          "code": "B",
+          "theme": "terminal",
+          "name": "夜航终端",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=refunds&choice=B&format=board"
+        },
+        {
+          "code": "C",
+          "theme": "press",
+          "name": "晨报",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=refunds&choice=C&format=board"
+        },
+        {
+          "code": "D",
+          "theme": "swiss",
+          "name": "瑞士网格",
+          "url": "https://buttonsprite.github.io/wishboard/?sample=refunds&choice=D&format=board"
+        }
+      ],
+      "message": "商品退款对比 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n退款金额为 ¥7,552。较上一时段的 ¥10,990 下降 31.3%。按商品分组，轻量防风外套最高，为 ¥1,692，占 22.4%。",
+      "weekly": "# 商品退款对比 · 模拟数据 · 数据复盘\n\n商品退款对比 · 模拟数据 · 2026-11-15 至 2026-12-14 · 1,200 行\n\n退款金额为 ¥7,552。较上一时段的 ¥10,990 下降 31.3%。按商品分组，轻量防风外套最高，为 ¥1,692，占 22.4%。\n\n## 按商品分组（最多十项）\n\n| 商品 | 退款金额（求和） | 占比 |\n| --- | --- | --- |\n| 轻量防风外套 | ¥1,692 | 22.4% |\n| 云感精华水 | ¥1,591 | 21.1% |\n| 亚麻休闲衬衫 | ¥788 | 10.4% |\n| 磨砂玻璃杯 | ¥738 | 9.8% |\n| 水润防晒乳 | ¥665 | 8.8% |\n| 无线蓝牙耳机 | ¥589 | 7.8% |\n| 旅行收纳包 | ¥404 | 5.3% |\n| 迷你充电宝 | ¥399 | 5.3% |\n| 帆布托特包 | ¥387 | 5.1% |\n| 柔光台灯 | ¥299 | 4% |\n\n## 下一步\n\n退款金额受销售规模影响。判断退款率需要核对每件商品的实际成交额。\n\n## 数据说明\n\n按看板首个可汇总指标计算。空值不计入数值统计。"
+    }
+  ]
+}

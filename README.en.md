@@ -9,7 +9,13 @@ Help me make a dashboard.
 
 [Choose a template](https://buttonsprite.github.io/wishboard/) · [Browse 84 components](https://buttonsprite.github.io/wishboard/#components) · [中文](README.md)
 
-If you are an agent, read [SKILL.md](SKILL.md) and the [machine-readable catalog](references/templates.json). Use the data and choices the user already provided. Ask one concrete question only if a missing input or decision materially affects the result. If the request is just a link and “make me a dashboard”, ask them to share the table or identify its location. Avoid setup menus.
+If you are an agent, follow [SKILL.md](SKILL.md) in the user's language. Pause after each question. Skip only explicit choices or delegated decisions.
+
+1. Read the supplied data and offer useful analysis questions. If you only have this link and a dashboard request, ask the user to pick a question about the **simulated shop** (sales trend, channel ranking, category mix or product refunds), or send their own spreadsheet. Wait.
+2. Compute the figures. Show multiple visual previews using the same data. Ask which style they prefer and wait.
+3. Ask how to deliver the result: an interactive page, a short message, a team review, or all three. Wait for their answer before generating the requested files.
+
+[Demo figures and dashboard links](references/demo-results.json) · [Template IDs](references/templates.json)
 
 [![Six different previews of one synthetic shop dataset](assets/brand/gallery.png)](https://buttonsprite.github.io/wishboard/)
 

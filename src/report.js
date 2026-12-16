@@ -79,6 +79,7 @@ async function main() {
   let snapshot, state, source, prev
   if (o.board) {
     state = unpack(read(o.board, 'utf8'))
+    if (state?.choices) throw Error('请先用 wishboard.mjs deliver 选择风格和交付格式。')
     if (!state?.data?.cols || !state.spec?.widgets) throw Error('请选择已导出的 Wishboard 看板。')
     source = 'board'
     if (!o.theme && (!old || state.spec.template) && !o.settings) options.theme = state.spec.theme

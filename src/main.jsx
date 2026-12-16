@@ -46,6 +46,8 @@ import { Viz, Metric } from './viz'
 import { Wizard, DataPanel, Fields, Edit, Sync, Modal, Report } from './Dialogs'
 import { Explorer } from './Explorer'
 import wordmark from '../assets/brand/wordmark.svg?inline'
+import Comparison from './Comparison'
+import { demoPreview } from './choices'
 import { TemplateGallery } from './TemplateGallery'
 import './style.css'
 import { GitIntro, GitCompare } from './GitHub'
@@ -159,6 +161,17 @@ function DataWidget({ w, index, data, t, sel, edit, unit, preview }) {
 function initial() {
   const init = JSON.parse(document.getElementById('wish-data').textContent)
   if (init?.spec) return init
+  const params = new URLSearchParams(location.search)
+  if (params.has('sample')) {
+    const topic = params.get('sample')
+    try {
+      const stage = demoPreview(topic, params.get('choice'), params.get('format'))
+      if (stage) return stage
+    } catch {
+      const preview = demoPreview(topic)
+      if (preview) return preview
+    }
+  }
   const data = sample()
   return { data, spec: defaultSpec(data), filter: '', gallery: init?.gallery }
 }
@@ -700,5 +713,11 @@ function TableInspect() {
   return <SlidersHorizontal />
 }
 createRoot(document.getElementById('root')).render(
-  isTemplatePicker ? <TemplateGallery data={init.data} Widget={Widget} Logo={Logo} /> : <App />,
+  init.choices ? (
+    <Comparison state={init} Widget={Widget} Logo={Logo} />
+  ) : isTemplatePicker ? (
+    <TemplateGallery data={init.data} Widget={Widget} Logo={Logo} />
+  ) : (
+    <App />
+  ),
 )

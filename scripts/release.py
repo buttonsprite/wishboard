@@ -12,12 +12,13 @@ runtime = [
     'SKILL.md', 'LICENSE', 'agents/openai.yaml',
     'assets/wishboard.html', 'assets/brand/wordmark.svg', 'assets/brand/wordmark.png', 'assets/brand/icon.png', 'assets/brand/wishboard.svg',
     'scripts/wishboard.mjs', 'scripts/report.mjs', 'references/catalog.json',
-    'references/templates.json', 'examples/template.json', 'references/reporting.md', 'references/usage.md', 'references/使用与转交.md',
+    'references/demo-results.json', 'references/templates.json', 'examples/template.json', 'references/reporting.md', 'references/usage.md', 'references/使用与转交.md',
     'references/THIRD-PARTY-NOTICES.txt', 'examples/含汇总的门店明细.csv',
     'examples/门店晨报.html', 'examples/整理后门店明细.csv',
     'examples/风格与组件图鉴.html', 'examples/店铺经营.csv', 'examples/店铺经营概览.html',
 ]
 source = [
+    'docs/demo-results.json', 'docs/choices/channels.png','docs/choices/mix.png','docs/choices/refunds.png','docs/choices/sales.png',
     'AGENTS.md', 'README.md', 'README.en.md', 'CONTRIBUTING.md',
     'index.html', 'package.json', 'package-lock.json', 'vite.config.js',
     '.gitignore', '.gitattributes', 'docs/index.html', 'docs/.nojekyll','docs/templates.json',
@@ -25,11 +26,11 @@ source = [
     'assets/brand/editor.png', 'assets/brand/gallery.png',
     'platforms/README.md', 'platforms/workbuddy/entry.md',
     'platforms/doubao/SKILL.md', 'platforms/doubao/guide.md',
-    'src/TemplateGallery.jsx','src/templates.css','src/templates.js','src/Dialogs.jsx', 'src/Explorer.jsx', 'src/GitHub.jsx', 'src/Palette.jsx',
+    'src/Comparison.jsx','src/choices.js','src/TemplateGallery.jsx','src/templates.css','src/templates.js','src/Dialogs.jsx', 'src/Explorer.jsx', 'src/GitHub.jsx', 'src/Palette.jsx',
     'src/catalog.js', 'src/cli.js', 'src/data.js', 'src/github-source.js',
     'src/github.css', 'src/import.js', 'src/io.js', 'src/main.jsx', 'src/report.js',
     'src/style.css', 'src/summaries.js', 'src/viz.jsx',
-    'tests/templates.test.mjs','tests/browser.mjs', 'tests/data.test.mjs', 'tests/launch.mjs',
+    'tests/choices.test.mjs','tests/choices.mjs','tests/templates.test.mjs','tests/browser.mjs', 'tests/data.test.mjs', 'tests/launch.mjs',
     'tests/preview.mjs', 'tests/report.test.mjs', 'tests/release.py',
 ]
 
@@ -68,6 +69,7 @@ def main():
     doubao = {
         'SKILL.md': data('platforms/doubao/SKILL.md'),
         'LICENSE': data('LICENSE'),
+        'references/demo-results.json': data('references/demo-results.json'),
         'references/guide.md': data('platforms/doubao/guide.md'),
         'references/catalog.json': data('references/catalog.json'),
         'references/templates.json':data('references/templates.json'),

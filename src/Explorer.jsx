@@ -3,7 +3,7 @@ import { X, ChevronLeft, ChevronRight, Check, ArrowUpRight } from 'lucide-react'
 import { themes, library } from './catalog'
 import { makeWidget, restyle, profile } from './data'
 import { Select, themeStyle } from './Palette'
-function Mini({ children, width }) {
+export function Mini({ children, width }) {
   const ref = useRef(null)
   const [scale, setScale] = useState(0.4)
   useLayoutEffect(() => {

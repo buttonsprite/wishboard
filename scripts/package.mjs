@@ -1,5 +1,6 @@
 import { build } from 'esbuild'
 import { writeFileSync, readFileSync } from 'node:fs'
+import { templateIndex } from '../src/templates.js'
 import { themes, library, audiences, ops } from '../src/catalog.js'
 import { sample, defaultSpec } from '../src/data.js'
 import { csv } from '../src/import.js'
@@ -14,6 +15,8 @@ const page = readFileSync('dist/index.html', 'utf8').replace(
 )
 writeFileSync('assets/wishboard.html', page)
 writeFileSync('docs/index.html', page)
+for (const file of ['docs/templates.json', 'references/templates.json'])
+  writeFileSync(file, JSON.stringify(templateIndex, null, 2) + '\n')
 writeFileSync('references/THIRD-PARTY-NOTICES.txt', notices)
 await build({
   entryPoints: { wishboard: 'src/cli.js', report: 'src/report.js' },

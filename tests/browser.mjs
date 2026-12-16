@@ -46,14 +46,12 @@ const upload = async (file) => {
 }
 try {
   await p.goto(new URL('../examples/风格与组件图鉴.html', url).href)
-  await p.locator('dialog[open]').waitFor()
-  assert.equal(await p.locator('.exbody .caption').count(), 6)
-  await btn('选用晨报').click()
-  assert.equal(await p.locator('main.press').count(), 1)
+  await btn('选择晨报').click()
+  assert.equal(await btn('选择晨报').getAttribute('aria-pressed'), 'true')
   await p.goto(new URL('../examples/店铺经营概览.html', url).href)
   assert.equal(await metric(), '¥283,086')
-  await p.goto(url)
-  assert.equal(p.url(), url)
+  await p.goto(url + '#editor')
+  assert.equal(p.url(), url + '#editor')
   assert.match(await p.title(), /Wishboard/)
   assert.equal(await metric(), '¥283,086')
   assert.equal(await p.locator('main .widget').count(), 8)
@@ -154,7 +152,7 @@ try {
   assert.equal(await metric(), '¥620')
   assert.equal(await p.locator('main.press').count(), 1)
   console.log('import, clean, export, reopen, reuse OK')
-  await p.goto(url)
+  await p.goto(url + '#editor')
   for (const [width, height, name] of [
     [1280, 800, '笔记本'],
     [390, 844, '手机'],

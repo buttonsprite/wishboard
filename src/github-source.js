@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { chart } from './catalog.js'
 import { makeWidget, restyle, validateSpec } from './data.js'
 
 const run = promisify(execFile)
@@ -246,7 +247,13 @@ export function summarize(snap, previous, settings, aliases = {}) {
     zipDisplay ? widget('donut', 2, 5, 'ZIP 下载占比') : widget('rank', 3, 5, '项目浏览次数'),
     { ...widget('details', 1, 12, '项目明细'), comparison: true },
   ]
-  const { view, theme } = settings
+  const { view, theme, template } = settings
+  if (template) {
+    if (template.layout === 'detail') widgets.unshift(widgets.pop())
+    if (template.layout === 'share') widgets.splice(4, 2, widget('donut', 1, 7, '克隆占比'), widgets[5])
+    if (template.layout === 'compare') widgets[5] = widget('bar', 3, 5, '项目浏览次数')
+    if (template.layout === 'trend') widgets.unshift(widgets.pop())
+  }
   const spec = restyle(
     {
       title: snap.account + ' · 项目对比',
@@ -259,6 +266,23 @@ export function summarize(snap, previous, settings, aliases = {}) {
     },
     theme,
   )
+  if (template) {
+    spec.template = template
+    for (const id of template.components) {
+      if (spec.widgets.some((w) => w.id === id)) continue
+      if (chart[id].cross || ['goal', 'gauge', 'funnel'].includes(id))
+        throw Error('请先确认「' + chart[id].name + '」需要的额外业务字段。')
+      const time = chart[id].date
+      const extra = makeWidget(id, time ? daily : data, {
+        m: time ? 3 : 1,
+        other: time ? 2 : 3,
+        dim: time ? 1 : 0,
+        span: chart[id].metric ? 3 : 12,
+      })
+      if (time) extra.daily = true
+      spec.widgets.push(extra)
+    }
+  }
   validateSpec(data, spec)
   data.updated = snap.captured_at
   data.github = {

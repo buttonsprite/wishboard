@@ -15,12 +15,14 @@ import { unpack, embed } from './io.js'
 import { restyle, validateSpec } from './data.js'
 import { csv } from './import.js'
 import { themes } from './catalog.js'
+import { template as normalize } from './templates.js'
 
 const help = [
   '示例选项见 references/reporting.md。每次只运行一遍。',
   'node scripts/report.mjs --github USER --out output [--previous earlier.json]',
   'node scripts/report.mjs --snapshot current.json --previous earlier.json --out output',
   'node scripts/report.mjs --board 看板.html --out output',
+  '--template 模板.json   GitHub 项目汇报可直接套用网页选择。',
   '--theme swiss   --view compare|trend|versions   --format board|message|weekly|all',
   '--settings 设置.json   --aliases 别名.json   --out 专用输出文件夹',
 ].join('\n')
@@ -31,7 +33,7 @@ async function main() {
   const { values: o } = parseArgs({
     options: {
       ...Object.fromEntries(
-        'github snapshot board previous out theme view format settings aliases'
+        'github template snapshot board previous out theme view format settings aliases'
           .split(' ')
           .map((k) => [k, { type: 'string' }]),
       ),
@@ -46,10 +48,27 @@ async function main() {
   if (existsSync(root) && !old && readdirSync(root).length) throw Error('请使用新的专用输出文件夹。')
   const prefFile = join(root, '设置.json')
   const prefs = o.settings ? readJSON(o.settings) : old && existsSync(prefFile) ? readJSON(prefFile) : {}
+  if (o.board && o.template) throw Error('请先把模板交给 wishboard.mjs build，生成的看板已含模板。')
+  const selected = o.template
+    ? normalize(
+        o.template.includes('\n') || o.template.trim().startsWith('{') || /^https?:/.test(o.template)
+          ? o.template
+          : read(o.template, 'utf8'),
+      )
+    : prefs.template
+      ? normalize(prefs.template)
+      : null
   const options = {
-    view: o.view ?? prefs.view ?? old?.view ?? 'compare',
-    theme: o.theme ?? prefs.theme ?? old?.theme ?? 'swiss',
-    format: o.format ?? prefs.format ?? old?.format ?? 'all',
+    ...(selected ? { template: selected } : {}),
+    view:
+      o.view ??
+      (o.template ? (selected.layout === 'trend' ? 'trend' : 'compare') : undefined) ??
+      prefs.view ??
+      old?.view ??
+      'compare',
+    theme: o.theme ?? (o.template ? selected.theme : undefined) ?? prefs.theme ?? old?.theme ?? 'swiss',
+    format:
+      o.format ?? (o.template ? selected.format : undefined) ?? prefs.format ?? old?.format ?? 'all',
   }
   if (
     !['compare', 'trend', 'versions'].includes(options.view) ||
@@ -62,7 +81,12 @@ async function main() {
     state = unpack(read(o.board, 'utf8'))
     if (!state?.data?.cols || !state.spec?.widgets) throw Error('请选择已导出的 Wishboard 看板。')
     source = 'board'
-    if (!o.theme && !prefs.theme && !old) options.theme = state.spec.theme
+    if (!o.theme && (!old || state.spec.template) && !o.settings) options.theme = state.spec.theme
+    if (!o.format && !o.settings && state.spec.template?.format) {
+      const requested = state.spec.template.format
+      if (!['board', 'message', 'weekly', 'all'].includes(requested)) throw Error('未知的汇报格式')
+      options.format = requested
+    }
     if (state.spec.theme !== options.theme) state.spec = restyle(state.spec, options.theme)
     validateSpec(state.data, state.spec)
     if (!state.data.github && options.view !== 'compare')
@@ -107,7 +131,7 @@ async function main() {
   }
   files.set('设置.json', json(options))
   files.set('.wishboard-report', json({ source, ...options, created: Date.now() }))
-  const inputs = [o.snapshot, o.board, o.previous, o.settings, o.aliases]
+  const inputs = [o.snapshot, o.board, o.previous, o.settings, o.aliases, o.template]
     .filter(Boolean)
     .map((p) => resolve(p))
   for (const k of files.keys())

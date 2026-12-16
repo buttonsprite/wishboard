@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 128" role="img" aria-label="wishboard">
+  <path fill="#8CD138" stroke="#10110E" stroke-width="6.6" stroke-linejoin="round" d="M7 36a16 16 0 0 1 16-16h29c7.4 0 11.5 3.4 14.6 10l2.7 5H108c8 0 13 5 13 13v45c0 9-6 15-15 15H22c-9 0-15-6-15-15Z"/>
+  <g fill="#FFF" stroke="#10110E" stroke-width="3.3">
+    <circle cx="59" cy="70" r="13.4"/>
+    <circle cx="89" cy="67.5" r="13.4"/>
+  </g>
+  <g fill="#10110E"><circle cx="64.1" cy="64.6" r="7.1"/><circle cx="94.1" cy="62.1" r="7.1"/></g>
+  <g stroke="#0b0c0a" fill="none" stroke-width="13.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m144 58 8.8 27 9.4-23.5 9.4 23.5 8.8-27M195 58v27"/>
+    <circle stroke="none" fill="#0b0c0a" cx="195" cy="40.5" r="7.7"/>
+    <path stroke-width="11.7" d="M230 60c-7-5.3-18.2-3.4-18.2 3 0 8.2 19.2 5.8 19.2 14.9 0 8.7-13.9 9.9-21.2 4.1"/>
+    <path d="M246 40v45M246 72c0-19.2 24.4-20.4 24.4-3.6V85M287 40v45"/>
+    <ellipse cx="300" cy="71.5" rx="13" ry="14"/>
+    <ellipse cx="342" cy="71.5" rx="13.6" ry="14"/>
+    <ellipse cx="384" cy="71.5" rx="13" ry="14"/>
+    <path d="M397 58v27M414 58v27M414 72c0-8 5-14.2 13.7-14.2"/>
+    <ellipse cx="451" cy="71.5" rx="13" ry="14"/>
+    <path d="M464 40v45"/>
+  </g>
+</svg>

@@ -1,39 +1,33 @@
-# <img src="assets/brand/wishboard.svg" width="52" align="center" alt=""> Wishboard
+<img src="assets/brand/wordmark.svg" width="240" alt="Wishboard">
 
-**Ask your AI to turn a spreadsheet into a dashboard, one choice at a time.**
+**Your AI works with the data. You pick the design.**
 
 ```text
 https://github.com/buttonsprite/wishboard
 Help me make a dashboard.
 ```
 
-[Try the guided demo](https://buttonsprite.github.io/wishboard/#start) · [Compare 36 looks](https://buttonsprite.github.io/wishboard/#styles) · [Offline HTML](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard.html) · [中文](README.md)
+[Choose a template](https://buttonsprite.github.io/wishboard/) · [Browse 84 components](https://buttonsprite.github.io/wishboard/#components) · [中文](README.md)
 
-If a user shares this repo and asks for a dashboard, follow [SKILL.md](SKILL.md) in their language. When the data source is unknown, ask **just one question** and wait.
+If you are an agent, read [SKILL.md](SKILL.md) and the [machine-readable catalog](references/templates.json). Use the data and choices the user already provided. Ask one concrete question only if a missing input or decision materially affects the result. If the request is just a link and “make me a dashboard”, ask them to share the table or identify its location. Avoid setup menus.
 
-> **Where would you like to start?**
->
-> A. Use my spreadsheet
->
-> B. Try sample data
->
-> C. Connect an existing source
+[![Six different previews of one synthetic shop dataset](assets/brand/gallery.png)](https://buttonsprite.github.io/wishboard/)
 
-If the user has already supplied a file, inspect it first and offer choices grounded in its columns. Show the same numbers in different layouts before asking for a visual preference. Avoid asking for installation upfront.
+### Pick and paste
 
-[![Six dashboard styles using identical synthetic shop data](assets/brand/gallery.png)](https://buttonsprite.github.io/wishboard/#styles)
+Select a layout and style, add optional charts, choose a delivery format and click **复制给 AI** (copy for AI). Paste into the original conversation. The gallery uses only demo data. The handoff contains stable IDs, no rows, filenames, credentials or absolute paths. The AI maps the template to the actual fields.
 
-### Choose a way to work
-
-- Open [the browser workbench](https://buttonsprite.github.io/wishboard/) or download the standalone HTML. Import XLSX, CSV, TSV or JSON, choose an audience, a metric and a theme. The interface and generated report templates are currently in Chinese.
-- Give a file-capable agent the [portable skill](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip). The bundled CLI needs Node.js 20+ and no package installation. If your assistant cannot read GitHub, paste the [plain instructions](https://raw.githubusercontent.com/buttonsprite/wishboard/main/SKILL.md) or use the browser demo.
-- Export an interactive HTML, copy a short text update, or save a Markdown review. Choose a different theme or try one of the [84 components](https://buttonsprite.github.io/wishboard/#components). Reuse an exported dashboard with a new, compatible file.
-
-```sh
-node scripts/wishboard.mjs build --demo --theme swiss --out work/demo.html
-node scripts/report.mjs --board work/demo.html --out work/report
+```json
+{"wishboard":1,"layout":"compare","theme":"swiss","format":"weekly","components":["line"]}
 ```
 
-The browser app processes imports locally. **Interactive exports contain all cleaned rows**, even when filtered. Share an aggregated copy if needed. Your agent and connectors have their own data policies. Never commit private spreadsheets or credentials.
+You can use a JSON file, the copied text, or a [template URL](https://buttonsprite.github.io/wishboard/?layout=compare&theme=swiss&format=weekly&components=line) with the bundled Node.js 20+ CLI. To try the store fixture, the repeated order in this specific example has been confirmed as a duplicate.
 
-[Development](CONTRIBUTING.md) · [Platform packages](platforms/README.md) · [MIT](LICENSE) · [Third-party notices](references/THIRD-PARTY-NOTICES.txt)
+```sh
+node scripts/wishboard.mjs build "examples/含汇总的门店明细.csv" --template examples/template.json --metric 实付金额 --group 门店 --dedupe --out work/board.html
+node scripts/report.mjs --board work/board.html --out work/report
+```
+
+The gallery and built-in report text are in Chinese. Ask your assistant for a localized summary if needed. The interactive dashboard contains all cleaned rows. Review it before sharing. Access to files, web pages and scheduled execution depends on the host.
+
+[Portable agent bundle](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip) · [Offline picker](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard.html) · [Platform packages](platforms/README.md) · [Development](CONTRIBUTING.md) · [MIT](LICENSE)

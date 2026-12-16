@@ -27,11 +27,14 @@ import {
   titleFor,
 } from './data.js'
 import { embed, unpack } from './io.js'
+import { template as readTemplate, plan, templateIndex } from './templates.js'
 import { themes, library, chart, ops, audiences } from './catalog.js'
 const usage =
   'Wishboard · Node.js 20+\\n' +
   [
     'node scripts/wishboard.mjs catalog',
+    'node scripts/wishboard.mjs templates',
+    'node scripts/wishboard.mjs build 数据.csv --template 模板.json --metric 销售额 --group 渠道 --out 看板.html',
     'node scripts/wishboard.mjs inspect 文件.xlsx [--sheet 表名] [--header 2]',
     'node scripts/wishboard.mjs build 文件.csv --out 看板.html [--theme sky] [--audience overview] [--metric 销售额] [--group 渠道] [--date 日期] [--period 30] [--charts spark,stream,donut,table]',
     'node scripts/wishboard.mjs build --demo --out 看板.html [--clean 明细.csv] [--config 版式.json]',
@@ -128,6 +131,23 @@ function design(data, o, prev) {
     if (!c) throw Error('未找到可用的「' + key + '」字段。')
     return c
   }
+  if (o.template) {
+    const recipe = readTemplate(
+      o.template.includes('\n') || o.template.trim().startsWith('{') || /^https?:/.test(o.template)
+        ? o.template
+        : readFileSync(o.template, 'utf8'),
+    )
+    const spec = plan(data, recipe, {
+      focus: o.metric,
+      group: o.group,
+      date: o.date,
+      period: o.period,
+      op: o.op,
+      other: o.other,
+      title: o.title,
+    })
+    return { data, spec, filter: '', preview: true }
+  }
   let spec = prev
     ? compatible(prev.data, data, prev.spec)
     : defaultSpec(data, o.audience, o.theme, o.metric ? column(metrics, o.metric).i : undefined)
@@ -178,7 +198,7 @@ function design(data, o, prev) {
 }
 function main() {
   const options = Object.fromEntries(
-    'out theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table'
+    'out template theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table'
       .split(' ')
       .map((k) => [k, { type: 'string' }]),
   )
@@ -188,6 +208,9 @@ function main() {
     values: o,
   } = parseArgs({ options, allowPositionals: true })
   if (o.help || !cmd) return console.log(usage.replace('\\n', '\n'))
+  if (cmd === 'templates') return print(templateIndex)
+  if (o.template && (o.theme || o.audience || o.charts || o.reuse))
+    throw Error('模板已指定布局和风格，请不要同时传入 --reuse、--theme、--audience 或 --charts。')
   if (cmd === 'catalog') return print({ audiences, themes, library, ops })
   const watch = cmd === 'watch'
   if (

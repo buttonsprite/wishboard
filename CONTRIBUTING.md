@@ -1,6 +1,6 @@
 # Building Wishboard
 
-For local use, open `assets/wishboard.html` or run the bundled commands in the README with Node.js 20+. No installation is required for these.
+To choose a template, open `assets/wishboard.html` or run the bundled commands in the README with Node.js 20+. No installation is required for these.
 
 For development, use Node.js 22.13+ or 24, npm and Python 3.10+. Install Chromium for Playwright or set `CHROME_PATH` to a compatible executable. From the repository root run:
 
@@ -18,6 +18,7 @@ Use `npm run dev` for local iteration. The dev export uses the latest built HTML
 
 ## Structure
 
+- `src/TemplateGallery.jsx` is the public picker. `src/templates.js` validates the data-free handoff, binds fields, and supplies `docs/templates.json` to agents. Test all five layouts, the 36 themes, and clipboard round trips.
 - `src/import.js`, `src/data.js` and `src/summaries.js` implement table parsing, aggregation and report text. Keep calculations consistent between the UI and CLI.
 - `src/main.jsx`, `src/Dialogs.jsx`, `src/Explorer.jsx`, `src/viz.jsx`, `src/Palette.jsx` and `src/style.css` render the editor, choices and charts.
 - `src/cli.js`, `src/report.js` and `src/github-source.js` implement the CLI. GitHub traffic is an optional, read-only source. Unit tests substitute local fixtures.

@@ -6,15 +6,15 @@
 
 1. 下载 [wishboard-workbuddy.zip](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-workbuddy.zip)，无需解压。
 2. 按 [WorkBuddy 技能指南](https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) 打开「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择 ZIP，检查权限和启用状态。
-3. 新开一个任务，说「用 Wishboard 帮我做个数据看板」。先选示例，或给它一张可用于测试的表格。
+3. 新开一个任务，说「用 Wishboard 帮我做个数据看板」。附上可用于测试的表格和你选的模板。
 
-这是本地导入包，含完整 CLI。生成文件需要宿主允许执行 Node.js 20+。如果所在环境不能运行脚本，可先在对话里选方案，再用[独立工作台](https://buttonsprite.github.io/wishboard/#start)生成。当前发布未经过 WorkBuddy 客户端导入实测，也未在 SkillHub 上架。
+这是本地导入包，含完整 CLI。生成文件需要宿主允许执行 Node.js 20+。如果所在环境不能运行脚本，可先在对话里选方案，再用[模板库](https://buttonsprite.github.io/wishboard/#start)选择样式，或使用宿主已有的交付工具。当前发布未经过 WorkBuddy 客户端导入实测，也未在 SkillHub 上架。
 
 ## 豆包工作
 
 [下载豆包工作引导版](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao.zip) · [阅读引导文本](doubao/SKILL.md)
 
-日常试用可以把[选择题说明](doubao/guide.md)与允许处理的表格一起交给助手。引导版使用宿主已有的表格、文档工具或已授权连接器。它不包含本机命令、GitHub 直连和后台任务，不依赖宿主运行 JavaScript。需交互 HTML 时可以选择通用包或独立工作台。
+日常试用可以把[选择题说明](doubao/guide.md)与允许处理的表格一起交给助手。引导版使用宿主已有的表格、文档工具或已授权连接器。它不包含本机命令、GitHub 直连和后台任务，不依赖宿主运行 JavaScript。需要交互 HTML 时，把模板交给能运行通用包的助手。
 
 ZIP 面向开发者评测，入口是根目录的 SKILL.md。包内提供模拟表格、风格预览、组件目录和图标。请按[豆包开放平台技能接入指南](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)检查平台限制。公开上架还需要企业资质、评测材料和平台审核。这个版本尚未在开放平台提交或通过审核。
 
@@ -22,7 +22,7 @@ ZIP 面向开发者评测，入口是根目录的 SKILL.md。包内提供模拟�
 
 | 试用问题 | 预期结果 |
 |---|---|
-| 帮我做个数据看板 | 先问数据来源，等待选择 |
+| 帮我做个数据看板 | 优先使用已有资料，缺表时只请求表格或位置 |
 | 先试一份示例 | 标明模拟数据，再问要比较什么 |
 | 看看两家门店谁的实付多 | 核对退款、合计和重复行，按门店比较 |
 | 两行相同的订单只算一笔 | 示例四笔共 1,600 元，城南 1,100 元、城北 500 元 |

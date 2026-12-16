@@ -1,61 +1,54 @@
-# <img src="assets/brand/wishboard.svg" width="52" align="center" alt=""> Wishboard
+<img src="assets/brand/wordmark.svg" width="240" alt="Wishboard">
 
-**把这两行发给你的 AI，做几道选择题，就能把表格变成交互看板。**
+**把数据交给 AI，把喜欢的样子选给它。**
 
 ```text
 https://github.com/buttonsprite/wishboard
 帮我做个数据看板。
 ```
 
-**[直接开始](https://buttonsprite.github.io/wishboard/#start)**　·　[看 36 套风格](https://buttonsprite.github.io/wishboard/#styles)　·　[下载离线版](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard.html)　·　[English](README.en.md)
+**[选模板，复制给 AI](https://buttonsprite.github.io/wishboard/)**　·　[看图表组件](https://buttonsprite.github.io/wishboard/#components)　·　[English](README.en.md)
 
-### 第一道题
+如果你是收到链接的 AI，请读 [SKILL.md](SKILL.md) 和[模板目录](references/templates.json)。先看用户给的资料和已有选择。能做就直接做，只有缺少关键数据或判断时才问一个具体问题。不要先让用户选文件类型、配置工具或打开网页。
 
-当用户把这个链接交给 AI 并请求做看板时，按 [SKILL.md](SKILL.md) 开始。没有指定数据源时，第一条回复只问这道题，然后等用户选。无需先安装，也无需解释仓库。
+[![同一张表的六种呈现方式，选中后点「复制给 AI」](assets/brand/gallery.png)](https://buttonsprite.github.io/wishboard/)
 
-> **想从哪里开始？**
->
-> A. 用我的表格
->
-> B. 先试一份示例
->
-> C. 连接已有数据源
+### 想让它照着哪一张做？
 
-已经给了文件或来源，就跳过这题。先读表，再问一个能改变结果的问题。例如「你想看哪家店卖得最好，还是哪家最近掉得最快？」每次只问一题，已知的答案直接沿用。
+打开模板页，点选喜欢的画面，按需选图表组件和汇报格式。点 **复制给 AI**，回到原来的对话粘贴。AI 可以读取你选的布局、风格、交付格式和额外图表。页面只用模拟数据预览，你的表格留在原来的工作环境里。
 
-[![同一份模拟店铺数据的六种看板，点击切换风格](assets/brand/gallery.png)](https://buttonsprite.github.io/wishboard/#styles)
-
-### 同一份表，三种用法
-
-| 你要做的事 | 可以拿到什么 |
+| 这次想知道什么 | 可以从这里选 |
 |---|---|
-| 自己查数 | 可筛选、可换风格、双击就能打开的 HTML |
-| 发到工作群 | 结论和关键数字组成的短消息，可复制或保存为 TXT |
-| 开周会 | 包含统计周期、对比表和数据说明的 Markdown 复盘 |
+| 哪家店表现最好？ | [瑞士网格 · 对比排名](https://buttonsprite.github.io/wishboard/?layout=compare&theme=swiss&format=board) |
+| 从哪天开始下滑？ | [夜航终端 · 趋势变化](https://buttonsprite.github.io/wishboard/?layout=trend&theme=terminal&format=weekly) |
+| 哪些品类撑起了销量？ | [晨报 · 构成占比](https://buttonsprite.github.io/wishboard/?layout=share&theme=press&format=board) |
 
-例如[这份门店流水](examples/含汇总的门店明细.csv)里有合计、重复表头、一笔退款和两行相同的 200 元流水。保留重复行时共 1,800 元。确认是重复录入后，保留一笔，实付变成 **1,600 元**。退款始终算在内。
+5 种布局、36 套风格、84 个组件。交付可以是能筛选的网页、适合发群的短消息，或带比较表的团队复盘。也可以直接让 AI 选。
 
-[![在工作台切换主题、调整图表和导出看板](assets/brand/editor.png)](https://buttonsprite.github.io/wishboard/)
+### AI 怎样使用模板
 
-### 选择入口
+网页给出的是不含业务数据的模板。例如：
 
-- **能读 GitHub 的 AI**　先在对话中做选择。需要交付文件时，支持本地文件和 Node.js 20+ 的 agent 可使用[通用技能包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip)，无需 npm 安装。
-- **只想在浏览器里做**　打开[选择向导](https://buttonsprite.github.io/wishboard/#start)，选择 Excel（.xlsx）、CSV、TSV 或 JSON，确认表格、用途和风格。在「预览 → 汇报」中切换简报和复盘。
-- **WorkBuddy**　下载[上传包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-workbuddy.zip)，按[导入指南](platforms/README.md)上传，开新任务说「帮我做个数据看板」。
-- **豆包工作**　[引导版](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao.zip)提供选择题、数据核对和汇报模板，依赖平台已有工具。属于开发者适配包，未在商店上架。
-- **AI 读不到链接**　把 [SKILL.md 的原文](https://raw.githubusercontent.com/buttonsprite/wishboard/main/SKILL.md)发给它，或直接打开网页版。只能聊天的助手可以帮你选方案和写报告，不能代替本地程序运行脚本。
-
-### 下次换表
-
-在已导出的看板中点「编辑 → 数据 → 换表更新」，选择结构相同的新表，再选「沿用当前看板」。文件夹监视、只读 SQLite、GitHub 流量、版本下载和定时更新见[接入说明](references/usage.md)与[汇报指南](references/reporting.md)。默认只运行本次。
-
-**分享前请检查明细。** 网页在浏览器里处理表格，导出的交互 HTML 内嵌完整的整理后明细，筛选不会删除它们。AI 助手及外部连接器的数据处理方式由各自环境决定。请勿把业务数据、令牌或含私密明细的看板提交到公开仓库。
-
-### 开发与复用
-
-```sh
-node scripts/wishboard.mjs build --demo --theme swiss --out work/demo.html
-node scripts/report.mjs --board work/demo.html --out work/report
+```json
+{"wishboard":1,"layout":"compare","theme":"swiss","format":"weekly","components":["line"]}
 ```
 
-[84 个组件](https://buttonsprite.github.io/wishboard/#components) · [机器可读目录](references/catalog.json) · [源码构建与测试](CONTRIBUTING.md) · [MIT](LICENSE) · [第三方声明](references/THIRD-PARTY-NOTICES.txt)
+模板可以用在不同表格上。AI 先匹配真实的指标、日期和分类，核对数字，再交付。缺少日期就不画虚构的趋势。用[模拟门店流水](examples/含汇总的门店明细.csv)试一次，确认同一笔 200 元只计一次后，城南 1,100 元、城北 500 元，退款已经扣除。
+
+```sh
+node scripts/wishboard.mjs inspect "examples/含汇总的门店明细.csv"
+node scripts/wishboard.mjs build "examples/含汇总的门店明细.csv" --template examples/template.json --metric 实付金额 --group 门店 --dedupe --out work/board.html
+node scripts/report.mjs --board work/board.html --out work/report
+```
+
+[Agent 使用指南](SKILL.md) · [可直接读取的 JSON](https://buttonsprite.github.io/wishboard/templates.json) · [换表与更新](references/usage.md) · [汇报格式](references/reporting.md)
+
+### 给不同助手
+
+- 能读仓库的 AI 可以直接看[技能原文](https://raw.githubusercontent.com/buttonsprite/wishboard/main/SKILL.md)。需要运行本地脚本时用 [Agent 包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip)，支持 Node.js 20+，不必安装前端依赖。
+- [WorkBuddy 上传包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-workbuddy.zip)和[豆包工作引导版](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao.zip)的能力不同，详见[平台说明](platforms/README.md)。没有执行环境的助手可以用模板做分析和写汇报。
+- [离线模板页](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard.html)也能挑选和复制。成品 HTML 可在浏览器里重新编辑。
+
+**分享模板时不会带走表格。** 分享生成的交互看板则会包含整理后的完整明细，即便做过筛选。请在自己的授权环境中处理敏感数据，分享前先核对。
+
+[开发与测试](CONTRIBUTING.md) · [MIT](LICENSE) · [第三方声明](references/THIRD-PARTY-NOTICES.txt)

@@ -103,7 +103,7 @@ svg {
   color: #141725;
 }
 .logo img {
-  width: 38px;
+  width: 156px;
   height: auto;
 }
 .divider {
@@ -1186,17 +1186,17 @@ td .spark {
   font-weight: 850;
   letter-spacing: -0.06em;
 }
-.swiss .widget:first-child {
+.swiss .metric:first-child {
   --paper: var(--a);
   background: var(--a);
   color: white;
   --quiet: white;
 }
-.swiss .widget:first-child .spark,
+.swiss .metric:first-child .spark,
 .pop .metric:first-child .spark {
   filter: brightness(0) invert(1);
 }
-.swiss .widget:first-child b,
+.swiss .metric:first-child b,
 .pop .metric:first-child b {
   color: white;
 }
@@ -1748,7 +1748,7 @@ dialog textarea {
     gap: 5px;
   }
   .logo img {
-    width: 30px;
+    width: 108px;
   }
   .toolbar .divider,
   .see span,
@@ -2201,49 +2201,6 @@ dialog textarea {
   .explorer header .combo {
     font-size: 12px;
   }
-}
-.start-options {
-  display: grid;
-  gap: 10px;
-}
-.start-options button {
-  text-align: left;
-  justify-content: flex-start;
-  gap: 15px;
-  padding: 17px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
-}
-.start-options button:hover,
-.start-options button:focus-visible {
-  background: #f5f8ff;
-  border-color: var(--blue);
-}
-.start-options span {
-  display: grid;
-  gap: 4px;
-  flex: 1;
-}
-.start-options b {
-  font-size: 15px;
-  font-weight: 610;
-}
-.start-options small {
-  color: var(--muted);
-  line-height: 1.5;
-  font-size: 12px;
-}
-.start-options svg:first-child {
-  width: 22px;
-  height: 22px;
-  color: var(--blue);
-}
-.start-options svg:last-child {
-  color: var(--muted);
-  transform: rotate(-90deg);
 }
 dialog.wide:has(.report-paper) {
   width: 750px;

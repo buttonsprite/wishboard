@@ -166,7 +166,7 @@ export function Fields({ data }) {
     </>
   )
 }
-export function Wizard({ demo = false, tables, old, finish, close }) {
+export function Wizard({ tables, old, finish, close }) {
   const cleaning = {
     dedupe: old.data.options?.dedupe || false,
     keepTotals: old.data.options?.keepTotals || false,
@@ -180,15 +180,15 @@ export function Wizard({ demo = false, tables, old, finish, close }) {
     [opts, setOpts] = useState(cleaning),
     [aud, chooseAud] = useState('overview'),
     [theme, chooseTheme] = useState(old.spec.theme),
-    [step, go] = useState(demo ? 1 : 0)
+    [step, go] = useState(0)
   const table = tables[sheet]
   const { data, error } = React.useMemo(() => {
     try {
-      return { data: demo ? old.data : prepare(table, opts) }
+      return { data: prepare(table, opts) }
     } catch (e) {
       return { error: e.message }
     }
-  }, [demo, old.data, table, opts])
+  }, [table, opts])
   let reuse, reason
   if (data && !old.data.sample)
     try {
@@ -298,7 +298,7 @@ export function Wizard({ demo = false, tables, old, finish, close }) {
         </div>
       )}
       <footer>
-        {step > (demo ? 1 : 0) && (
+        {step > 0 && (
           <button className="btn" onClick={() => go(step - 1)}>
             上一步
           </button>

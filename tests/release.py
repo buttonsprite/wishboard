@@ -16,7 +16,7 @@ for row in (dist/'SHA256SUMS.txt').read_text().splitlines():
 assert (root/'docs/index.html').read_bytes()==(dist/'wishboard.html').read_bytes()
 for index in ('README.md', 'SKILL.md'):
     first = (root/index).read_text(encoding='utf-8')[:1200]
-    assert all(s in first for s in ['想从哪里开始','用我的表格','先试一份示例','连接已有数据源'])
+    assert 'templates.json' in first and '想从哪里开始' not in first
 for variant in ['agent','workbuddy','doubao']:
     path=dist/f'wishboard-{variant}.zip'
     with ZipFile(path) as z, tempfile.TemporaryDirectory() as folder:
@@ -28,13 +28,15 @@ for variant in ['agent','workbuddy','doubao']:
         z.extractall(folder)
         base = Path(folder)/'wishboard' if variant=='agent' else Path(folder)
         entry=(base/'SKILL.md').read_text(encoding='utf-8')
+        assert (base/'references/templates.json').read_bytes()==(root/'docs/templates.json').read_bytes()
+        assert '想从哪里开始' not in entry
         assert entry.startswith('---\nname: wishboard\n')
         for md in [base/'SKILL.md',*list((base/'references').glob('*.md'))]:
             for target in re.findall(r'\]\(([^)\n]+)\)',md.read_text(encoding='utf-8')):
                 if not target.startswith(('https://','#')):
                     assert (md.parent/target).is_file(), (variant,md.name,target)
         if variant=='doubao':
-            assert 'version: "0.1.0"' in entry and 'assets/icon.png' in names
+            assert 'version: "0.2.0"' in entry and 'assets/icon.png' in names
             assert not any(n.endswith(('.js','.mjs','.py','.html')) for n in names)
             print('doubao: method-only package OK')
             continue
@@ -50,4 +52,8 @@ for variant in ['agent','workbuddy','doubao']:
         assert built['widgets'][0]['aggregate']==1600
         summary=run(['scripts/report.mjs','--board','board.html','--out','report'])
         assert '1,600' in summary['summary'] and (base/'report/复盘.md').exists()
-        print(variant, 'unpacked CLI, local spreadsheet, report OK')
+        run(['scripts/wishboard.mjs','build','examples/含汇总的门店明细.csv','--template','examples/template.json','--dedupe','--metric','实付金额','--group','门店','--out','from-template.html'])
+        report=run(['scripts/report.mjs','--board','from-template.html','--out','weekly'])
+        assert report['theme']=='swiss' and report['format']=='weekly'
+        assert '1,600' in (base/'weekly/复盘.md').read_text(encoding='utf-8')
+        print(variant, 'unpacked CLI, local spreadsheet, report, copied template OK')

@@ -45,7 +45,8 @@ import { Gallery, Select, themeStyle } from './Palette'
 import { Viz, Metric } from './viz'
 import { Wizard, DataPanel, Fields, Edit, Sync, Modal, Report } from './Dialogs'
 import { Explorer } from './Explorer'
-import mark from '../assets/brand/wishboard.svg?inline'
+import wordmark from '../assets/brand/wordmark.svg?inline'
+import { TemplateGallery } from './TemplateGallery'
 import './style.css'
 import { GitIntro, GitCompare } from './GitHub'
 import './github.css'
@@ -53,12 +54,31 @@ import './github.css'
 function Logo() {
   return (
     <div className="logo">
-      <img src={mark} alt="" width="38" height="38" />
-      Wishboard
+      <img src={wordmark} alt="Wishboard" width="160" height="43" />
     </div>
   )
 }
 function Widget({ w, index, data, t, sel, edit, unit, preview }) {
+  if (w.daily && data.github) {
+    const names = new Set(sel.current.map((row) => row[0]))
+    const daily = data.github.daily
+    const window = select(daily, { date: 0, filter: 1, period: 0 })
+    window.current = window.current.filter((row) => names.has(row[1]))
+    return (
+      <Widget
+        w={{ ...w, daily: false }}
+        index={index}
+        data={daily}
+        t={t}
+        sel={window}
+        preview
+        unit={unit}
+      />
+    )
+  }
+  return <DataWidget {...{ w, index, data, t, sel, edit, unit, preview }} />
+}
+function DataWidget({ w, index, data, t, sel, edit, unit, preview }) {
   const m = useMemo(() => model(data, sel, w), [data, sel, w])
   const def = chart[w.id],
     title = titleFor(m)
@@ -97,7 +117,7 @@ function Widget({ w, index, data, t, sel, edit, unit, preview }) {
       </section>
     )
   }
-  const canGroup = def.date && !['rolling', 'calendar', 'weekday', 'horizon'].includes(w.id)
+  const canGroup = !!unit && def.date && !['rolling', 'calendar', 'weekday', 'horizon'].includes(w.id)
   const alt = def.two && w.id !== 'matrix' ? m.label + ' / ' + m.other.label : ''
   return (
     <section
@@ -143,9 +163,8 @@ function initial() {
   return { data, spec: defaultSpec(data), filter: '', gallery: init?.gallery }
 }
 const init = initial()
-// Deep links are only for the empty workbench. An exported dashboard keeps its own state.
-const entry = init.data.sample && !init.preview ? location.hash.slice(1) : ''
-const entryModal = { start: 'start', demo: 'demo', styles: 'library', components: 'library' }
+// An exported dashboard always takes precedence over the public design library.
+const isTemplatePicker = !init.preview && !!init.data.sample && location.hash !== '#editor'
 const tabs = [
   [Palette, '风格'],
   [Blocks, '组件'],
@@ -156,11 +175,9 @@ function App() {
   const { now, back, next } = history,
     { data, spec, filter = '' } = now
   const [preview, setPreview] = useState(!!init.preview),
-    [tab, setTab] = useState(entry === 'components' ? 1 : 0),
+    [tab, setTab] = useState(0),
     [drawer, setDrawer] = useState(false)
-  const [dialog, open] = useState(
-      init.gallery ? 'library' : Object.hasOwn(entryModal, entry) ? entryModal[entry] : '',
-    ),
+  const [dialog, open] = useState(''),
     [menu, popup] = useState(''),
     [toast, say] = useState(''),
     [draft, config] = useState(null),
@@ -610,44 +627,8 @@ function App() {
           }}
         />
       )}
-      {dialog === 'start' && (
-        <Modal title="想从哪里开始？" close={close}>
-          <div className="start-options">
-            <button
-              onClick={() => {
-                close()
-                upload()
-              }}
-            >
-              <Upload />
-              <span>
-                <b>用我的表格</b>
-                <small>选择 Excel、CSV、TSV 或 JSON 文件</small>
-              </span>
-              <ChevronDown />
-            </button>
-            <button onClick={() => show('demo')}>
-              <Sheet />
-              <span>
-                <b>先试一份示例</b>
-                <small>用模拟的店铺数据做一张看板</small>
-              </span>
-              <ChevronDown />
-            </button>
-            <button onClick={() => show('sync')}>
-              <Database />
-              <span>
-                <b>连接已有数据源</b>
-                <small>查看文件夹、GitHub、在线表格和 SQLite 的接入方法</small>
-              </span>
-              <ChevronDown />
-            </button>
-          </div>
-        </Modal>
-      )}
-      {(dialog === 'wizard' || dialog === 'demo') && (
+      {dialog === 'wizard' && (
         <Wizard
-          demo={dialog === 'demo'}
           tables={tables}
           old={now}
           finish={(d, s) => {
@@ -718,4 +699,6 @@ function App() {
 function TableInspect() {
   return <SlidersHorizontal />
 }
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(
+  isTemplatePicker ? <TemplateGallery data={init.data} Widget={Widget} Logo={Logo} /> : <App />,
+)

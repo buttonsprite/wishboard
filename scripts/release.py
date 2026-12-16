@@ -10,9 +10,9 @@ root = Path(__file__).resolve().parent.parent
 out = root / 'release'
 runtime = [
     'SKILL.md', 'LICENSE', 'agents/openai.yaml',
-    'assets/wishboard.html', 'assets/brand/icon.png', 'assets/brand/wishboard.svg',
+    'assets/wishboard.html', 'assets/brand/wordmark.svg', 'assets/brand/wordmark.png', 'assets/brand/icon.png', 'assets/brand/wishboard.svg',
     'scripts/wishboard.mjs', 'scripts/report.mjs', 'references/catalog.json',
-    'references/reporting.md', 'references/usage.md', 'references/使用与转交.md',
+    'references/templates.json', 'examples/template.json', 'references/reporting.md', 'references/usage.md', 'references/使用与转交.md',
     'references/THIRD-PARTY-NOTICES.txt', 'examples/含汇总的门店明细.csv',
     'examples/门店晨报.html', 'examples/整理后门店明细.csv',
     'examples/风格与组件图鉴.html', 'examples/店铺经营.csv', 'examples/店铺经营概览.html',
@@ -20,16 +20,16 @@ runtime = [
 source = [
     'AGENTS.md', 'README.md', 'README.en.md', 'CONTRIBUTING.md',
     'index.html', 'package.json', 'package-lock.json', 'vite.config.js',
-    '.gitignore', '.gitattributes', 'docs/index.html', 'docs/.nojekyll',
+    '.gitignore', '.gitattributes', 'docs/index.html', 'docs/.nojekyll','docs/templates.json',
     'scripts/package.mjs', 'scripts/notices.mjs', 'scripts/release.py',
     'assets/brand/editor.png', 'assets/brand/gallery.png',
     'platforms/README.md', 'platforms/workbuddy/entry.md',
     'platforms/doubao/SKILL.md', 'platforms/doubao/guide.md',
-    'src/Dialogs.jsx', 'src/Explorer.jsx', 'src/GitHub.jsx', 'src/Palette.jsx',
+    'src/TemplateGallery.jsx','src/templates.css','src/templates.js','src/Dialogs.jsx', 'src/Explorer.jsx', 'src/GitHub.jsx', 'src/Palette.jsx',
     'src/catalog.js', 'src/cli.js', 'src/data.js', 'src/github-source.js',
     'src/github.css', 'src/import.js', 'src/io.js', 'src/main.jsx', 'src/report.js',
     'src/style.css', 'src/summaries.js', 'src/viz.jsx',
-    'tests/browser.mjs', 'tests/data.test.mjs', 'tests/launch.mjs',
+    'tests/templates.test.mjs','tests/browser.mjs', 'tests/data.test.mjs', 'tests/launch.mjs',
     'tests/preview.mjs', 'tests/report.test.mjs', 'tests/release.py',
 ]
 
@@ -70,6 +70,7 @@ def main():
         'LICENSE': data('LICENSE'),
         'references/guide.md': data('platforms/doubao/guide.md'),
         'references/catalog.json': data('references/catalog.json'),
+        'references/templates.json':data('references/templates.json'),
         'references/THIRD-PARTY-NOTICES.txt': data('references/THIRD-PARTY-NOTICES.txt'),
         'assets/icon.png': data('assets/brand/icon.png'),
         'assets/gallery.png': data('assets/brand/gallery.png'),

@@ -2,6 +2,17 @@
 
 交互看板让人自己筛选。消息简报给需要快速知道结果的人。团队复盘保留比较表、统计范围和下一步。导出的 HTML 中点「汇报」可以切换两种文字稿。编辑时从「导出 → 简报与复盘」进入。
 
+## 应用网页选择
+
+手头有模板时，把复制内容保存在 work/template.json，运行下列命令。脚本也接受带有模板参数的网址。文字输出默认跟随模板的 format。生成过程用到的中间 HTML 包含完整数据，只交付用户选择的格式。
+
+```sh
+node scripts/wishboard.mjs build "examples/含汇总的门店明细.csv" --template examples/template.json --metric 实付金额 --group 门店 --dedupe --out work/sample.html
+node scripts/report.mjs --board work/sample.html --out work/review
+```
+
+GitHub 数据源用 `node scripts/report.mjs --github OWNER --template examples/template.json --out work/operations`。项目和每日流量按各自粒度计算，缺失的业务字段需另行确认。
+
 ## 处理自己的表
 
 在解压得到的 wishboard 文件夹里运行下列命令。用 Node.js 20 或以上版本即可，不需要 npm 安装。让用户选择目标指标，保留原始文件。这里用模拟的门店明细试跑。

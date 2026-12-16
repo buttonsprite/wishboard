@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "example": {
+    "wishboard": 1,
+    "layout": "compare",
+    "theme": "swiss",
+    "format": "board",
+    "components": []
+  },
+  "fields": {
+    "wishboard": "固定为 1",
+    "layout": "信息布局",
+    "theme": "视觉风格",
+    "format": "交付格式",
+    "components": "可选的额外组件 ID，保留顺序"
+  },
+  "instructions": "按真实字段选择指标与分组。用 scripts/wishboard.mjs build 输入 --template JSON --out 看板.html。文字汇报用 scripts/report.mjs --board 看板.html --out 汇报目录。遇到缺字段先核实，不填充模拟值。",
+  "layouts": [
+    {
+      "id": "overview",
+      "name": "综合概览",
+      "use": "关键数字、走势和构成",
+      "charts": [
+        "stream",
+        "donut",
+        "table",
+        "rank"
+      ]
+    },
+    {
+      "id": "trend",
+      "name": "趋势变化",
+      "use": "比较不同组的走势和各期总量",
+      "charts": [
+        "multi",
+        "bars",
+        "trendTable"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "对比排名",
+      "use": "按指标排序，比较组间差异",
+      "charts": [
+        "rank",
+        "bar",
+        "table"
+      ]
+    },
+    {
+      "id": "share",
+      "name": "构成占比",
+      "use": "按分类查看份额和明细",
+      "charts": [
+        "donut",
+        "tree",
+        "table"
+      ]
+    },
+    {
+      "id": "detail",
+      "name": "明细分析",
+      "use": "分组明细、交叉分析和原始记录",
+      "charts": [
+        "table",
+        "heat",
+        "details"
+      ]
+    }
+  ],
+  "formats": [
+    {
+      "id": "board",
+      "name": "交互看板"
+    },
+    {
+      "id": "message",
+      "name": "消息简报"
+    },
+    {
+      "id": "weekly",
+      "name": "团队复盘"
+    },
+    {
+      "id": "all",
+      "name": "全部格式"
+    }
+  ],
+  "themes": [
+    {
+      "id": "sky",
+      "name": "晴空蓝",
+      "group": "简洁"
+    },
+    {
+      "id": "terminal",
+      "name": "夜航终端",
+      "group": "深色"
+    },
+    {
+      "id": "press",
+      "name": "晨报",
+      "group": "出版"
+    },
+    {
+      "id": "mint",
+      "name": "薄荷花园",
+      "group": "柔和"
+    },
+    {
+      "id": "swiss",
+      "name": "瑞士网格",
+      "group": "创意"
+    },
+    {
+      "id": "nebula",
+      "name": "暮色霓虹",
+      "group": "深色"
+    },
+    {
+      "id": "sketch",
+      "name": "铅笔手帐",
+      "group": "创意"
+    },
+    {
+      "id": "sunset",
+      "name": "落日橘",
+      "group": "柔和"
+    },
+    {
+      "id": "salt",
+      "name": "海盐",
+      "group": "简洁"
+    },
+    {
+      "id": "mono",
+      "name": "黑白印刷",
+      "group": "出版"
+    },
+    {
+      "id": "pixel",
+      "name": "像素街机",
+      "group": "创意"
+    },
+    {
+      "id": "bloom",
+      "name": "樱花季",
+      "group": "柔和"
+    },
+    {
+      "id": "blueprint",
+      "name": "工程蓝图",
+      "group": "深色"
+    },
+    {
+      "id": "pop",
+      "name": "柠檬汽水",
+      "group": "创意"
+    },
+    {
+      "id": "tea",
+      "name": "山茶",
+      "group": "出版"
+    },
+    {
+      "id": "finance",
+      "name": "华尔街",
+      "group": "专业"
+    },
+    {
+      "id": "iris",
+      "name": "鸢尾",
+      "group": "柔和"
+    },
+    {
+      "id": "noir",
+      "name": "暗房",
+      "group": "深色"
+    },
+    {
+      "id": "draft",
+      "name": "制图纸",
+      "group": "专业"
+    },
+    {
+      "id": "paper",
+      "name": "周日画报",
+      "group": "出版"
+    },
+    {
+      "id": "candy",
+      "name": "多巴胺",
+      "group": "创意"
+    },
+    {
+      "id": "forest",
+      "name": "深林",
+      "group": "深色"
+    },
+    {
+      "id": "clay",
+      "name": "陶土",
+      "group": "柔和"
+    },
+    {
+      "id": "carbon",
+      "name": "量化终端",
+      "group": "专业"
+    },
+    {
+      "id": "signal",
+      "name": "信号红",
+      "group": "创意"
+    },
+    {
+      "id": "ice",
+      "name": "冰川",
+      "group": "专业"
+    },
+    {
+      "id": "berry",
+      "name": "莓果",
+      "group": "深色"
+    },
+    {
+      "id": "ink",
+      "name": "水墨",
+      "group": "出版"
+    },
+    {
+      "id": "lilac",
+      "name": "丁香",
+      "group": "简洁"
+    },
+    {
+      "id": "ocean",
+      "name": "深海",
+      "group": "深色"
+    },
+    {
+      "id": "aurora",
+      "name": "极光大屏",
+      "group": "深色"
+    },
+    {
+      "id": "bauhaus",
+      "name": "包豪斯",
+      "group": "创意"
+    },
+    {
+      "id": "memo",
+      "name": "便利贴",
+      "group": "创意"
+    },
+    {
+      "id": "brass",
+      "name": "黄铜年鉴",
+      "group": "出版"
+    },
+    {
+      "id": "board",
+      "name": "黑板报",
+      "group": "深色"
+    },
+    {
+      "id": "line",
+      "name": "留白",
+      "group": "简洁"
+    }
+  ],
+  "components": [
+    {
+      "id": "number",
+      "name": "大数字",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "spark",
+      "name": "趋势指标",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "columns",
+      "name": "柱形指标",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "delta",
+      "name": "上期对比",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "peak",
+      "name": "最高值",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "low",
+      "name": "最低值",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "median",
+      "name": "中位数",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "average",
+      "name": "平均值",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "count",
+      "name": "记录数",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "unique",
+      "name": "分类计数",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "range",
+      "name": "取值范围",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "quartile",
+      "name": "四分位数",
+      "group": "指标",
+      "metric": true,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "stream",
+      "name": "堆叠面积",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "line",
+      "name": "折线图",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "area",
+      "name": "渐变面积",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "multi",
+      "name": "多条折线",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "step",
+      "name": "阶梯线",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "dots",
+      "name": "时序点图",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "bars",
+      "name": "时间柱图",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "stack",
+      "name": "堆叠柱图",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "percent",
+      "name": "百分比柱图",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "cumulative",
+      "name": "累计曲线",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "rolling",
+      "name": "七日均线",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "change",
+      "name": "增减柱图",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "ribbon",
+      "name": "区间带",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "calendar",
+      "name": "日历热图",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "weekday",
+      "name": "星期分布",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "combo",
+      "name": "柱线组合",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "slope",
+      "name": "首尾对比",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "bump",
+      "name": "排名变化",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "horizon",
+      "name": "日历色带",
+      "group": "趋势",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "rank",
+      "name": "横向条形",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "bar",
+      "name": "纵向柱形",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "lollipop",
+      "name": "棒棒糖图",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "dot",
+      "name": "点状排名",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "diverge",
+      "name": "均值偏差",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "grouped",
+      "name": "分组柱形",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "stacked",
+      "name": "分组堆叠",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "normalized",
+      "name": "百分比条形",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "pareto",
+      "name": "帕累托图",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "waterfall",
+      "name": "瀑布图",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "radar",
+      "name": "雷达图",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "radial",
+      "name": "径向柱图",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "bullet",
+      "name": "均值标线",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "dumbbell",
+      "name": "范围对比",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "polar",
+      "name": "玫瑰图",
+      "group": "比较",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "donut",
+      "name": "环形图",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "pie",
+      "name": "饼图",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "half",
+      "name": "半圆环",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "strip",
+      "name": "分段占比",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "waffle",
+      "name": "百格图",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "tree",
+      "name": "矩形树图",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "bubble",
+      "name": "气泡簇",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "sunburst",
+      "name": "旭日图",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "concentric",
+      "name": "同心环",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "pictogram",
+      "name": "点阵占比",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "mosaic",
+      "name": "比例矩阵",
+      "group": "构成",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "hist",
+      "name": "直方图",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "box",
+      "name": "箱线图",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "scatter",
+      "name": "散点图",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "sized",
+      "name": "气泡散点",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "rug",
+      "name": "分布刻度",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "cdf",
+      "name": "累计分布",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "bins",
+      "name": "分箱频数",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "hex",
+      "name": "密度网格",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "bees",
+      "name": "蜂群图",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "heat",
+      "name": "交叉热图",
+      "group": "分布",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "funnel",
+      "name": "阶段漏斗",
+      "group": "业务",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "flow",
+      "name": "桑基图",
+      "group": "业务",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "gauge",
+      "name": "比值仪表",
+      "group": "业务",
+      "metric": false,
+      "date": false,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "goal",
+      "name": "目标进度",
+      "group": "业务",
+      "metric": false,
+      "date": false,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "ratio",
+      "name": "分组比值",
+      "group": "业务",
+      "metric": false,
+      "date": false,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "ratioLine",
+      "name": "比值趋势",
+      "group": "业务",
+      "metric": false,
+      "date": true,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "matrix",
+      "name": "相关矩阵",
+      "group": "业务",
+      "metric": false,
+      "date": false,
+      "two": true,
+      "cross": false
+    },
+    {
+      "id": "small",
+      "name": "分面趋势",
+      "group": "业务",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "boxby",
+      "name": "分组箱线",
+      "group": "业务",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "table",
+      "name": "分类排行",
+      "group": "表格",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "details",
+      "name": "明细表",
+      "group": "表格",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "pivot",
+      "name": "交叉表",
+      "group": "表格",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": true
+    },
+    {
+      "id": "summary",
+      "name": "描述统计",
+      "group": "表格",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "leaders",
+      "name": "前三名",
+      "group": "表格",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "dataBars",
+      "name": "数据条表",
+      "group": "表格",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "trendTable",
+      "name": "趋势表",
+      "group": "表格",
+      "metric": false,
+      "date": true,
+      "two": false,
+      "cross": false
+    },
+    {
+      "id": "quality",
+      "name": "缺失检查",
+      "group": "表格",
+      "metric": false,
+      "date": false,
+      "two": false,
+      "cross": false
+    }
+  ]
+}

@@ -227,7 +227,7 @@ export function validateSpec(data, spec) {
     if (c.two && (w.m < 0 || w.other < 0 || w.m === w.other))
       throw Error('「' + c.name + '」需要两个不同的指标。')
     if (c.cross && w.dim === w.split) throw Error('「' + c.name + '」需要两个不同的分组。')
-    if (c.date && spec.date === -1) throw Error('「' + c.name + '」需要日期列。')
+    if (c.date && spec.date === -1 && !w.daily) throw Error('「' + c.name + '」需要日期列。')
   }
   return spec
 }

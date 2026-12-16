@@ -1,0 +1,7 @@
+{
+  "wishboard": 1,
+  "layout": "compare",
+  "theme": "swiss",
+  "format": "weekly",
+  "components": ["line"]
+}

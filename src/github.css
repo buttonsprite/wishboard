@@ -1,0 +1,339 @@
+.sheet:has(.github-lead) {
+  max-width: 1510px;
+  padding-top: 24px;
+}
+.github-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 22px;
+  padding: 0 2px;
+}
+.github-lead strong {
+  color: var(--ink);
+  font-family: var(--heading);
+  font-size: 18px;
+  font-weight: 620;
+}
+.github-lead p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 5px;
+  color: var(--quiet);
+}
+.github-stamp {
+  flex: none;
+  font-size: 13px;
+  display: flex;
+  text-align: right;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--quiet);
+}
+.github-stamp b {
+  font-weight: 550;
+  color: var(--ink);
+}
+.board .sheet:has(.github-lead) .boardhead {
+  margin-bottom: 18px;
+}
+:is(.swiss, .press, .book) .github-lead {
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.board .widget.gh-detail {
+  height: 350px;
+  padding: 16px 23px 15px;
+}
+.gh-panel {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.gh-panel .gridwrap {
+  flex: 1;
+}
+.gh-table {
+  text-align: left;
+  font-weight: 450;
+}
+.gh-table tr th,
+.gh-table tr td {
+  padding: 10px 15px;
+  text-align: right;
+  font-size: 13px;
+}
+.gh-table tr th:first-child,
+.gh-table tr td:first-child {
+  text-align: left;
+}
+.gh-table a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 520;
+}
+.gh-table a:hover {
+  text-decoration: underline;
+}
+.gh-table tr td:nth-child(2) {
+  font-weight: 650;
+}
+.gh-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+  flex: none;
+  overflow: auto;
+  white-space: nowrap;
+}
+.gh-tabs button {
+  font: 500 14px var(--heading);
+  color: var(--quiet);
+  padding: 4px 0 8px;
+  flex: none;
+  border-bottom: 2px solid transparent;
+}
+.gh-tabs button[aria-pressed='true'] {
+  font-weight: 650;
+  border-color: var(--a);
+  color: var(--ink);
+}
+.gh-na,
+.gh-note {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.gh-note {
+  padding-top: 10px;
+  line-height: 1.6;
+}
+.gh-detail > .more {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  z-index: 1;
+}
+.sheet:has(.github-lead) .widget:not(.metric, .gh-detail) {
+  height: 278px;
+}
+.sheet:has(.github-lead) .widget.metric {
+  height: 114px;
+}
+.sheet:has(.github-lead) .widget .wheel svg {
+  max-height: 186px;
+}
+.sheet:has(.github-lead) .hrow > span {
+  width: 25%;
+  max-width: 138px;
+  min-width: 98px;
+}
+.sheet:has(.github-lead) .shares {
+  max-width: 215px;
+}
+.sheet:has(.github-lead) .stripwrap .shares {
+  max-width: none;
+}
+.sheet:has(.github-lead) .proportion {
+  padding: 0;
+}
+.sheet:has(.github-lead) .widget.gh-none .big {
+  font-size: 23px;
+}
+.sheet:has(.github-lead) .footnote {
+  display: none;
+}
+.gh-table tr:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+@container (max-width:800px) {
+  .github-lead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 17px;
+  }
+  .github-stamp {
+    font-size: 11px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  .github-lead p {
+    font-size: 13px;
+  }
+  .github-lead strong {
+    font-size: 17px;
+  }
+  .gh-tabs {
+    gap: 16px;
+  }
+  .gh-tabs button {
+    font-size: 13px;
+  }
+  .gh-table tr td,
+  .gh-table tr th {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+  .gh-table tr td:first-child,
+  .gh-table tr th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--paper);
+    z-index: 1;
+  }
+  .board .widget.gh-detail {
+    height: 367px;
+    padding: 14px;
+  }
+  .gh-table tr th:first-child {
+    z-index: 2;
+  }
+  .sheet:has(.github-lead) .widget.metric {
+    height: 103px;
+  }
+}
+
+.swiss .sheet:has(.github-lead) .widget {
+  border-radius: 0;
+}
+.swiss .sheet:has(.github-lead) h1 {
+  letter-spacing: -0.04em;
+}
+.swiss .sheet:has(.github-lead) .track,
+.swiss .sheet:has(.github-lead) .track i {
+  border-radius: 1px;
+}
+.swiss .sheet:has(.github-lead) .waffle i {
+  border-radius: 1px;
+}
+@media (max-width: 600px) {
+  .swiss .sheet:has(.github-lead) .gh-tabs {
+    gap: 13px;
+  }
+  .swiss .sheet:has(.github-lead) .gh-tabs button {
+    font-size: 12px;
+  }
+}
+
+.board .sheet:has(.github-lead) .hrow > span {
+  min-width: 94px;
+  width: 25%;
+  max-width: 140px;
+}
+.board .sheet:has(.github-lead) .hrow strong {
+  min-width: 10%;
+}
+.board .sheet:has(.github-lead) .metric .under {
+  display: none;
+}
+.board .sheet:has(.github-lead) .widget.metric {
+  height: 122px;
+}
+.board .sheet:has(.github-lead) .metric .big {
+  font-size: clamp(25px, 16cqw, 40px);
+}
+.board .sheet:has(.github-lead) .proportion .wheel {
+  width: 47%;
+}
+.board .sheet:has(.github-lead) .shares > div {
+  min-width: 0;
+}
+.mini-theme:has(.github-lead) .widget.metric {
+  height: 138px;
+}
+.mini-theme:has(.github-lead) .widget:not(.metric) {
+  height: 366px;
+}
+.mini-theme:has(.github-lead) .shares {
+  font-size: 15px;
+}
+.mini-theme:has(.github-lead) .hrow {
+  font-size: 16px;
+}
+.mini-theme:has(.github-lead) .hrow > span {
+  min-width: 115px;
+}
+.mini-theme:has(.github-lead) .hrow strong {
+  font-size: 16px;
+}
+.mini-theme:has(.github-lead) .widget h3 {
+  font-size: 20px;
+}
+.mini-theme:has(.github-lead) .widget.metric h3 {
+  font-size: 17px;
+}
+.mini-theme:has(.github-lead) .metric .big {
+  font-size: 44px;
+}
+@media (max-width: 650px) {
+  .board .sheet:has(.github-lead) .widget.metric {
+    height: 100px;
+  }
+  .board .sheet:has(.github-lead) .shares {
+    font-size: 12px;
+  }
+  .board .sheet:has(.github-lead) .proportion {
+    gap: 12px;
+  }
+}
+
+.sheet:has(.github-lead) .widget.metric .under {
+  display: none;
+}
+.sheet:has(.github-lead) .widget.gh-none .big {
+  font-size: 23px;
+}
+.github-lead > div:first-child {
+  max-width: 75ch;
+}
+.gh-table th button {
+  white-space: nowrap;
+}
+
+dialog .gh-tabs {
+  --a: var(--blue);
+  --ink: #172136;
+  --quiet: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.report-paper {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 1.75;
+  max-height: 53dvh;
+  overflow: auto;
+  padding: 12px 4px 12px 0;
+  overflow-wrap: anywhere;
+}
+.report-paper h3 {
+  margin: 7px 0 0;
+}
+.report-paper p:first-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-paper table th,
+.report-paper table td {
+  font-size: 12px;
+  padding: 8px 9px;
+}
+.report-paper table th:nth-child(2),
+.report-paper table td:nth-child(2) {
+  text-align: right;
+}
+@container (max-width:545px) {
+  .filters:has(.editback) {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .filters:has(.editback) .combo {
+    max-width: 30vw;
+  }
+}

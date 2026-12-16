@@ -1,0 +1,185 @@
+// The variant controls geometry, typography and chart treatment independently of the palette.
+const looks = [
+  ['sky', '晴空蓝', '简洁', 'plain', 'f4f6fa ffffff 161e31 325fff 8491ff 5ad5b8 ffaa57 d2ccff 56b4ff'],
+  [
+    'terminal',
+    '夜航终端',
+    '深色',
+    'terminal',
+    '0b100f 101916 e2f7e9 41ed9f 299773 82ccd2 f1b45b b58cff 80b967',
+  ],
+  ['press', '晨报', '出版', 'press', 'f3eee2 f3eee2 27231e b33121 34332e a89a82 d98246 727c6c 8aa8ba'],
+  [
+    'mint',
+    '薄荷花园',
+    '柔和',
+    'round',
+    'ecf6f0 fcfffb 123e34 169873 6cceb0 b9db61 ffaf5e 90b9df 338b9b',
+  ],
+  [
+    'swiss',
+    '瑞士网格',
+    '创意',
+    'swiss',
+    'f6f5f1 f6f5f1 161617 fb4c18 1c1c1b 9d9e97 fbad26 6384e7 9bc7b0',
+  ],
+  [
+    'nebula',
+    '暮色霓虹',
+    '深色',
+    'glow',
+    '110f24 1e1938 f3f0ff a185ff ff83cc 54d8ea 5956e7 ffb766 787ea4',
+  ],
+  [
+    'sketch',
+    '铅笔手帐',
+    '创意',
+    'sketch',
+    'f6f1df fffdf3 38362e 3e60aa ff9761 7fba8a f3cb4f cc7592 74accb',
+  ],
+  ['sunset', '落日橘', '柔和', 'sun', 'fff2e7 fffaf4 492716 f86632 ffab58 f9cc75 ec8891 8856bd 68a8ad'],
+  ['salt', '海盐', '简洁', 'aqua', 'ecf6fa ffffff 142f44 058fae 5ad2d7 78abff 9678ec c3daec f3c77a'],
+  ['mono', '黑白印刷', '出版', 'book', 'ffffff ffffff 111111 171717 505050 919191 bdbdbd dedede 737373'],
+  [
+    'pixel',
+    '像素街机',
+    '创意',
+    'pixel',
+    '222242 302d54 fff6de ffd545 fc7199 6adfa3 70c2ff b18afe e98741',
+  ],
+  ['bloom', '樱花季', '柔和', 'round', 'fbf0f2 fffafa 502f46 df567d f695b0 9d79d9 69bca8 f8bc72 f4c5da'],
+  [
+    'blueprint',
+    '工程蓝图',
+    '深色',
+    'blueprint',
+    '0b3372 113e81 f1faff 6eefff 70a1ff f4e580 a8ffc9 f89abb eeefff',
+  ],
+  ['pop', '柠檬汽水', '创意', 'pop', 'fffded fffdfe 1a1a19 5845fb f4d42c ff754b 4fceb3 ff9adc 9ba8fc'],
+  ['tea', '山茶', '出版', 'book', 'f5f2e9 f5f2e9 293b2a 406447 97a472 c39f62 bb5e3e b5beae 657f93'],
+  [
+    'finance',
+    '华尔街',
+    '专业',
+    'ledger',
+    'eff2f6 ffffff 132a42 154780 357fa0 55b0ac c6994c 95b6de 6a739b',
+  ],
+  ['iris', '鸢尾', '柔和', 'glass', 'efedff faf9ff 302653 7854da ab90f6 78cddd f39b90 f9c95f 7784dd'],
+  ['noir', '暗房', '深色', 'noir', '141414 202020 f4f4f4 f5f5f5 a3a3a3 777777 e0b870 635c52 b5b4df'],
+  ['draft', '制图纸', '专业', 'draft', 'f8fafc ffffff 203456 2266b3 579bc8 ef8c41 69b28b bbb2ee c75e5d'],
+  [
+    'paper',
+    '周日画报',
+    '出版',
+    'press',
+    'fff6ee fff6ee 382134 c52962 256099 6b9993 f19147 d8bb78 996589',
+  ],
+  ['candy', '多巴胺', '创意', 'candy', 'fff9ef ffffff 302541 7044ef ff7066 ffbe39 53c9aa f582c0 58a5fc'],
+  ['forest', '深林', '深色', 'noir', '0d201e 17302d edf6ec b4e57d 42b698 77cca6 facb75 e68a68 91a3c4'],
+  ['clay', '陶土', '柔和', 'sun', 'f5ede6 fefbf5 4f382c af5234 d79161 759487 e8ce92 cb7263 967769'],
+  [
+    'carbon',
+    '量化终端',
+    '专业',
+    'terminal',
+    '151821 1b202b e1ecff ffb52b ff8340 69c7ed 4d80f8 9ed297 bc97eb',
+  ],
+  [
+    'signal',
+    '信号红',
+    '创意',
+    'swiss',
+    'ffffff ffffff 141414 e2032b 363637 797a7f f89a7a adb5be 426cb1',
+  ],
+  ['ice', '冰川', '专业', 'ledger', 'f0f7fa ffffff 183844 0d8299 5899b3 7e76bd 69b5a2 8094bf eab567'],
+  ['berry', '莓果', '深色', 'glow', '220f1b 36192b fff7ee ff699e a586ff ffad6d 56daba de62ed 81a9fb'],
+  ['ink', '水墨', '出版', 'ink', 'eeefed f7f8f5 202823 315a5c 6c8986 a4b3af b55b47 9d885d 8592a3'],
+  ['lilac', '丁香', '简洁', 'plain', 'f6f6fa ffffff 232238 6951e2 a48ff8 58beb7 f2bd5c ec8190 b6c6fc'],
+  ['ocean', '深海', '深色', 'glow', '061724 0c253b e8f8ff 32cefc 4476ee 71e7c0 89a6dd fac677 9489ec'],
+  [
+    'aurora',
+    '极光大屏',
+    '深色',
+    'wall',
+    '021025 061d3a e4f6ff 29dbff 3164ff 16e6b3 ffcc65 a687ff ff7f82',
+  ],
+  [
+    'bauhaus',
+    '包豪斯',
+    '创意',
+    'bauhaus',
+    'f9f2dc fffbec 191814 124aab d43423 ffc82c 212121 638e77 c78c3a',
+  ],
+  ['memo', '便利贴', '创意', 'memo', 'eae9e4 fffdf8 242326 194d9e ff7364 33a88a e99a23 9873cb 409abe'],
+  [
+    'brass',
+    '黄铜年鉴',
+    '出版',
+    'brass',
+    '1a2023 20282b f9edd0 e5b35e a58c60 90c3bc f59271 b9a8c6 7da8d8',
+  ],
+  ['board', '黑板报', '深色', 'chalk', '183830 193a32 f4f2d9 f8db73 79c6b9 f8a994 bbd48d b8b0ee 7fc9ef'],
+  ['line', '留白', '简洁', 'clean', 'ffffff ffffff 18191e 3254ce 454f63 6dceb9 f59663 a5b2e2 bcc9d9'],
+]
+export const themes = looks.map(([id, name, group, style, palette]) => {
+  const [bg, paper, ink, ...colors] = palette.split(' ').map((c) => '#' + c)
+  return { id, name, group, style, bg, paper, ink, colors }
+})
+export const families = {
+  指标: 'number:大数字 spark:趋势指标 columns:柱形指标 delta:上期对比 peak:最高值 low:最低值 median:中位数 average:平均值 count:记录数 unique:分类计数 range:取值范围 quartile:四分位数',
+  趋势: 'stream:堆叠面积 line:折线图 area:渐变面积 multi:多条折线 step:阶梯线 dots:时序点图 bars:时间柱图 stack:堆叠柱图 percent:百分比柱图 cumulative:累计曲线 rolling:七日均线 change:增减柱图 ribbon:区间带 calendar:日历热图 weekday:星期分布 combo:柱线组合 slope:首尾对比 bump:排名变化 horizon:日历色带',
+  比较: 'rank:横向条形 bar:纵向柱形 lollipop:棒棒糖图 dot:点状排名 diverge:均值偏差 grouped:分组柱形 stacked:分组堆叠 normalized:百分比条形 pareto:帕累托图 waterfall:瀑布图 radar:雷达图 radial:径向柱图 bullet:均值标线 dumbbell:范围对比 polar:玫瑰图',
+  构成: 'donut:环形图 pie:饼图 half:半圆环 strip:分段占比 waffle:百格图 tree:矩形树图 bubble:气泡簇 sunburst:旭日图 concentric:同心环 pictogram:点阵占比 mosaic:比例矩阵',
+  分布: 'hist:直方图 box:箱线图 scatter:散点图 sized:气泡散点 rug:分布刻度 cdf:累计分布 bins:分箱频数 hex:密度网格 bees:蜂群图 heat:交叉热图',
+  业务: 'funnel:阶段漏斗 flow:桑基图 gauge:比值仪表 goal:目标进度 ratio:分组比值 ratioLine:比值趋势 matrix:相关矩阵 small:分面趋势 boxby:分组箱线',
+  表格: 'table:分类排行 details:明细表 pivot:交叉表 summary:描述统计 leaders:前三名 dataBars:数据条表 trendTable:趋势表 quality:缺失检查',
+}
+export const library = Object.entries(families).flatMap(([group, defs]) =>
+  defs.split(' ').map((pair) => {
+    const [id, name] = pair.split(':')
+    return {
+      id,
+      name,
+      group,
+      metric: group === '指标',
+      date: group === '趋势' || ['trendTable', 'ratioLine', 'small'].includes(id),
+      two: [
+        'scatter',
+        'sized',
+        'hex',
+        'combo',
+        'gauge',
+        'goal',
+        'ratio',
+        'ratioLine',
+        'matrix',
+      ].includes(id),
+      cross: [
+        'grouped',
+        'stacked',
+        'normalized',
+        'sunburst',
+        'mosaic',
+        'pivot',
+        'heat',
+        'flow',
+      ].includes(id),
+    }
+  }),
+)
+export const chart = Object.fromEntries(library.map((c) => [c.id, c]))
+export const audiences = [
+  ['overview', '给自己看', '整体表现和明细'],
+  ['brief', '给负责人看', '关键数字和变化'],
+  ['team', '和团队复盘', '渠道对比和排名'],
+  ['analysis', '做深入分析', '分布、差异和异常'],
+]
+export const ops = {
+  sum: '求和',
+  mean: '平均值',
+  max: '最大值',
+  min: '最小值',
+  median: '中位数',
+  count: '计数',
+  last: '末行值',
+}

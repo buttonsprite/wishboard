@@ -1,0 +1,7 @@
+* text=auto
+*.png binary
+*.csv -text whitespace=cr-at-eol
+*.html linguist-generated=true
+scripts/wishboard.mjs linguist-generated=true
+scripts/report.mjs linguist-generated=true
+references/catalog.json linguist-generated=true

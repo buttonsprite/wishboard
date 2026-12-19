@@ -397,6 +397,12 @@ export function Configure({ values, change, data, spec }) {
   const { metrics, dims, numeric } = profile(data),
     w = values,
     def = chart[w.id]
+  if (w.paired || ['ratio', 'weighted', 'distinct'].includes(w.op))
+    return (
+      <div className="settings">
+        <p>这项计算沿用生成时的口径。请在原对话中调整指标和统计方式。</p>
+      </div>
+    )
   const hide =
     (w.id === 'funnel' && w.stages?.length) ||
     ['summary', 'quality', 'details', 'count', 'unique'].includes(w.id)

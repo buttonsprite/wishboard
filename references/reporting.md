@@ -23,7 +23,7 @@ node scripts/wishboard.mjs build "examples/含汇总的门店明细.csv" --metri
 node scripts/report.mjs --board "work/门店.html" --out "work/交付" --format all
 ```
 
-示例中有一笔 200 元的重复交易，去重后四行共 1,600 元。真实资料须先确认重复记录是否应删除。普通表格的简报按第一个可汇总的指标和当前筛选范围生成。只计算已有数据能回答的问题，交付前核对主指标和单位。必要时按使用场景改写建议。Excel 更新时先用 `wishboard.mjs build 新表.xlsx --reuse 旧看板.html --out 新看板.html`，再对新看板执行 report。
+示例中有一笔 200 元的重复交易，去重后四行共 1,600 元。真实资料须先确认重复记录是否应删除。普通表格优先按已保存的主指标和当前筛选范围计算，旧版没有指定主指标时使用首个可汇总指标。详见[Agent 复盘命令](agent.md)。只计算已有数据能回答的问题，交付前核对主指标和单位。必要时按使用场景改写建议。Excel 更新时先用 `wishboard.mjs build 新表.xlsx --reuse 旧看板.html --out 新看板.html`，再对新看板执行 report。
 
 ## 处理 GitHub 项目
 

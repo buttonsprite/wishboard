@@ -4,12 +4,14 @@ import { templateIndex } from '../src/templates.js'
 import { themes, library, audiences, ops } from '../src/catalog.js'
 import { sampleTopics, demoPreview, resolveChoice } from '../src/choices.js'
 import { sheetReports } from '../src/summaries.js'
+import { scope } from '../src/options.js'
+import { shareHTML } from '../src/share.js'
 import { sample, defaultSpec, select, model, iso } from '../src/data.js'
 import { csv } from '../src/import.js'
 import { embed } from '../src/io.js'
 import { notices } from './notices.mjs'
 const page = readFileSync('dist/index.html', 'utf8').replace(
-  '</body>',
+  /<\/body>(?=\s*<\/html>\s*$)/,
   () =>
     '<template id="third-party-notices">' +
     notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;') +
@@ -82,3 +84,15 @@ const topics = sampleTopics.map((topic) => {
 const prepared =
   JSON.stringify({ source: 'Wishboard 模拟店铺数据，禁止当作用户真实数据', topics }, null, 2) + '\n'
 for (const f of ['docs/demo-results.json', 'references/demo-results.json']) writeFileSync(f, prepared)
+
+// These public examples must always be built from the bundled synthetic store.
+// Never copy a local agent project or its saved source paths into Pages.
+const weekly = scope(demoPreview('channels', 'A', 'all'), {
+  period: '7',
+  filter: '小红书',
+  drill: '渠道,品类,商品',
+})
+weekly.spec.title = '渠道销售周报 · 模拟数据'
+writeFileSync('docs/weekly.html', embed(page, weekly))
+writeFileSync('docs/share.html', shareHTML(weekly, '小红书周报'))
+writeFileSync('examples/weekly.md', sheetReports(weekly).weekly + '\n')

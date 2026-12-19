@@ -12,12 +12,13 @@ runtime = [
     'SKILL.md', 'LICENSE', 'agents/openai.yaml',
     'assets/wishboard.html', 'assets/brand/wordmark.svg', 'assets/brand/wordmark.png', 'assets/brand/icon.png', 'assets/brand/wishboard.svg',
     'scripts/wishboard.mjs', 'scripts/report.mjs', 'references/catalog.json',
-    'references/demo-results.json', 'references/templates.json', 'examples/template.json', 'references/reporting.md', 'references/usage.md', 'references/使用与转交.md',
+    'references/demo-results.json', 'references/templates.json', 'examples/template.json', 'references/agent.md','references/reporting.md', 'references/usage.md', 'references/使用与转交.md',
     'references/THIRD-PARTY-NOTICES.txt', 'examples/含汇总的门店明细.csv',
     'examples/门店晨报.html', 'examples/整理后门店明细.csv',
     'examples/风格与组件图鉴.html', 'examples/店铺经营.csv', 'examples/店铺经营概览.html',
 ]
 source = [
+    'docs/weekly.html', 'docs/share.html', 'examples/weekly.md', 'assets/brand/weekly.png',
     'docs/demo-results.json', 'docs/choices/channels.png','docs/choices/mix.png','docs/choices/refunds.png','docs/choices/sales.png',
     'AGENTS.md', 'README.md', 'README.en.md', 'CONTRIBUTING.md',
     'index.html', 'package.json', 'package-lock.json', 'vite.config.js',
@@ -26,6 +27,8 @@ source = [
     'assets/brand/editor.png', 'assets/brand/gallery.png',
     'platforms/README.md', 'platforms/workbuddy/entry.md',
     'platforms/doubao/SKILL.md', 'platforms/doubao/guide.md',
+    'src/insights.js','src/Reading.jsx','src/windows.js','src/options.js','src/series.js','src/share.js',
+    'tests/agent.test.mjs','tests/reading.mjs',
     'src/Comparison.jsx','src/choices.js','src/TemplateGallery.jsx','src/templates.css','src/templates.js','src/Dialogs.jsx', 'src/Explorer.jsx', 'src/GitHub.jsx', 'src/Palette.jsx',
     'src/catalog.js', 'src/cli.js', 'src/data.js', 'src/github-source.js',
     'src/github.css', 'src/import.js', 'src/io.js', 'src/main.jsx', 'src/report.js',
@@ -65,7 +68,7 @@ def main():
     out.mkdir(exist_ok=True)
     regular = {'wishboard/' + p: data(p) for p in runtime}
     workbuddy = {p: data(p) for p in runtime if p != 'agents/openai.yaml'}
-    workbuddy['SKILL.md'] = workbuddy['SKILL.md'].replace(b'# Wishboard\n', b'# Wishboard\n\n'+data('platforms/workbuddy/entry.md'), 1)
+    workbuddy['SKILL.md'] = workbuddy['SKILL.md'].replace(b'# Wishboard\n', b'# Wishboard\n\n'+data('platforms/workbuddy/entry.md')+b'\n', 1)
     doubao = {
         'SKILL.md': data('platforms/doubao/SKILL.md'),
         'LICENSE': data('LICENSE'),

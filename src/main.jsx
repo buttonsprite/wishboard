@@ -50,6 +50,9 @@ import Comparison from './Comparison'
 import { demoPreview } from './choices'
 import { TemplateGallery } from './TemplateGallery'
 import './style.css'
+import { reading, Lead, Evidence } from './Reading'
+import { shareHTML } from './share'
+import { fixFocus } from './insights'
 import { GitIntro, GitCompare } from './GitHub'
 import './github.css'
 
@@ -60,7 +63,7 @@ function Logo() {
     </div>
   )
 }
-function Widget({ w, index, data, t, sel, edit, unit, preview }) {
+function Widget({ w, index, data, t, sel, edit, unit, preview, drill, evidence }) {
   if (w.daily && data.github) {
     const names = new Set(sel.current.map((row) => row[0]))
     const daily = data.github.daily
@@ -78,9 +81,9 @@ function Widget({ w, index, data, t, sel, edit, unit, preview }) {
       />
     )
   }
-  return <DataWidget {...{ w, index, data, t, sel, edit, unit, preview }} />
+  return <DataWidget {...{ w, index, data, t, sel, edit, unit, preview, drill, evidence }} />
 }
-function DataWidget({ w, index, data, t, sel, edit, unit, preview }) {
+function DataWidget({ w, index, data, t, sel, edit, unit, preview, drill, evidence }) {
   const m = useMemo(() => model(data, sel, w), [data, sel, w])
   const def = chart[w.id],
     title = titleFor(m)
@@ -148,11 +151,11 @@ function DataWidget({ w, index, data, t, sel, edit, unit, preview }) {
         )}
       </div>
       {def.metric ? (
-        <Metric m={m} index={index} t={t} />
+        <Metric m={m} index={index} t={t} evidence={evidence} />
       ) : (
         <>
           {alt && def.two && <div className="axisnote">{alt}</div>}
-          <Viz m={m} t={t} />
+          <Viz m={drill ? { ...m, drill } : m} t={t} />
         </>
       )}
     </section>
@@ -176,6 +179,7 @@ function initial() {
   return { data, spec: defaultSpec(data), filter: '', gallery: init?.gallery }
 }
 const init = initial()
+if (init.spec && !init.data.github && !init.choices) fixFocus(init.spec)
 // An exported dashboard always takes precedence over the public design library.
 const isTemplatePicker = !init.preview && !!init.data.sample && location.hash !== '#editor'
 const tabs = [
@@ -201,10 +205,25 @@ function App() {
     tip = useRef(),
     timer = useRef()
   const t = themes.find((v) => v.id === spec.theme) ?? themes[0]
-  const sel = useMemo(
-    () => select(data, spec, filter),
-    [data, spec.date, spec.period, spec.filter, filter],
+  const sel = useMemo(() => select(data, spec, filter), [data, spec, filter])
+  const read = useMemo(
+    () => (preview && !data.github && sel.current.length ? reading(now, sel) : null),
+    [preview, now, sel],
   )
+  const drill = (w, value) => {
+    tip.current.hidden = true
+    main.current.focus({ preventScroll: true })
+    const col = data.cols[w.dim]
+    if (!col) return
+    if (w.dim === spec.filter) commit({ filter: value })
+    else update({ where: { ...spec.where, [col.label]: value } })
+    resetScroll()
+  }
+  const remove = (key) => {
+    const where = { ...spec.where }
+    delete where[key]
+    update({ where })
+  }
   const notify = (s) => {
     say(s)
     clearTimeout(timer.current)
@@ -212,7 +231,10 @@ function App() {
   }
   const commit = (v) => record({ back: [...back, now].slice(-25), now: { ...now, ...v }, next: [] })
   const update = (v) =>
-    commit({ spec: { ...spec, ...v }, ...(Object.hasOwn(v, 'filter') ? { filter: '' } : {}) })
+    commit({
+      spec: { ...spec, ...v },
+      ...(Object.hasOwn(v, 'filter') ? { filter: '', spec: { ...spec, ...v, where: {} } } : {}),
+    })
   const change = (index, w) => update({ widgets: spec.widgets.map((el, j) => (j === index ? w : el)) })
   const undo = () =>
     back.length && record({ back: back.slice(0, -1), now: back.at(-1), next: [now, ...next] })
@@ -300,6 +322,9 @@ function App() {
   const title = spec.title.replace(/[\\/:?*"<>|]/g, '-')
   async function download(kind) {
     popup('')
+    if (kind === 'share') return save('分享版.html', shareHTML(now), 'text/html;charset=utf-8')
+    if (kind === 'filtered')
+      return save(title + '-筛选.csv', csv({ ...data, rows: sel.current }), 'text/csv')
     if (kind === 'html') {
       if (import.meta.env.DEV) {
         try {
@@ -335,6 +360,10 @@ function App() {
     else window.print()
   }
   const periodOpts = [[0, '全部时间'], ...[7, 14, 30, 90, 365].map((v) => [v, '近 ' + v + ' 天'])]
+  if (spec.week) periodOpts.unshift(['last-week', '最近完整周'])
+  else if (spec.range) periodOpts.unshift(['custom', '指定日期'])
+  else if (!periodOpts.some(([n]) => n === spec.period))
+    periodOpts.push([spec.period, '近 ' + spec.period + ' 天'])
   function hover(e) {
     const el = e.target.closest('[data-tip]'),
       box = tip.current
@@ -435,6 +464,12 @@ function App() {
             </button>
             {menu === 'export' && (
               <div className="menu exports">
+                {!data.github && (
+                  <button disabled={!sel.current.length} onClick={() => download('share')}>
+                    <FileCode2 />
+                    分享当前汇总
+                  </button>
+                )}
                 <button onClick={() => download('html')}>
                   <FileCode2 />
                   交互看板 HTML
@@ -446,6 +481,12 @@ function App() {
                   <Sheet />
                   简报与复盘
                 </button>
+                {!data.github && (
+                  <button disabled={!sel.current.length} onClick={() => download('filtered')}>
+                    <FileSpreadsheet />
+                    当前筛选 CSV
+                  </button>
+                )}
                 <button onClick={() => download('csv')}>
                   <FileSpreadsheet />
                   整理后的 CSV
@@ -458,7 +499,7 @@ function App() {
                   <Printer />
                   打印或存为 PDF
                 </button>
-                <small>HTML 和 CSV 包含所有整理后的明细，分享前请检查敏感字段。</small>
+                <small>交互看板和整理后的 CSV 含全表 {human(data.rows.length)} 行明细。</small>
               </div>
             )}
           </div>
@@ -527,6 +568,7 @@ function App() {
         className={'board ' + t.style}
         style={themeStyle(t)}
         ref={main}
+        tabIndex={-1}
         onPointerMove={hover}
         onPointerLeave={() => (tip.current.hidden = true)}
         onScroll={() => (tip.current.hidden = true)}
@@ -555,16 +597,23 @@ function App() {
                     ['', '全部' + data.cols[spec.filter].label],
                     ...sel.choices.map((k) => [k, k]),
                   ]}
-                  onChange={(v) => commit({ filter: v })}
+                  onChange={(v) => commit({ filter: v, spec: { ...spec, where: {} } })}
                 />
               )}
               {spec.date >= 0 && (
                 <Select
                   label="时间范围"
                   icon={CalendarDays}
-                  value={spec.period}
+                  value={spec.week ? 'last-week' : spec.range ? 'custom' : spec.period}
                   items={periodOpts}
-                  onChange={(v) => update({ period: +v })}
+                  onChange={(v) =>
+                    v !== 'custom' &&
+                    update({
+                      period: v === 'last-week' ? 7 : +v,
+                      week: v === 'last-week',
+                      range: undefined,
+                    })
+                  }
                 />
               )}
               {preview && (
@@ -584,20 +633,26 @@ function App() {
               )}
             </div>
           </div>
+          {read && <Lead insights={read.insights} spec={spec} remove={remove} />}
           <GitIntro data={data} filter={filter} />
           {!sel.current.length ? (
             <div className="empty">
               <p>所选范围没有数据</p>
               <button
                 className="btn"
-                onClick={() => commit({ filter: '', spec: { ...spec, period: 0 } })}
+                onClick={() =>
+                  commit({
+                    filter: '',
+                    spec: { ...spec, period: 0, week: false, range: undefined, where: {} },
+                  })
+                }
               >
                 清除筛选
               </button>
             </div>
           ) : (
             <div className="widgets">
-              {spec.widgets.map((w, i) => (
+              {(read?.widgets || spec.widgets).map((w, i) => (
                 <Widget
                   key={i + w.id}
                   w={w}
@@ -606,8 +661,17 @@ function App() {
                   t={t}
                   sel={sel}
                   preview={preview}
+                  drill={read?.dims.some((d) => d.i === w.dim) ? (value) => drill(w, value) : undefined}
+                  evidence={
+                    read && ['spark', 'columns', 'number', 'delta'].includes(w.id)
+                      ? () => {
+                          config({ w, index: i })
+                          show('evidence')
+                        }
+                      : undefined
+                  }
                   edit={() => edit(w, i)}
-                  unit={(v) => change(i, { ...w, unit: v })}
+                  unit={!preview || data.github ? (v) => change(i, { ...w, unit: v }) : undefined}
                 />
               ))}
             </div>
@@ -647,7 +711,7 @@ function App() {
           finish={(d, s) => {
             commit({
               data: d.sample ? d : { ...d, updated: new Date().toISOString() },
-              spec: s,
+              spec: fixFocus({ ...s, where: {} }),
               filter: '',
             })
             setDrawer(false)
@@ -667,6 +731,7 @@ function App() {
           <Sync />
         </Modal>
       )}
+      {dialog === 'evidence' && <Evidence data={data} sel={sel} widget={draft.w} close={close} />}
       {dialog === 'detail' && (
         <Modal title="数据概况" close={close}>
           <Fields data={data} />

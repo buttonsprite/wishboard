@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { collect, summarize } from './github-source.js'
 import { unpack, embed } from './io.js'
 import { restyle, validateSpec } from './data.js'
+import { shareHTML } from './share.js'
 import { csv } from './import.js'
 import { themes } from './catalog.js'
 import { template as normalize } from './templates.js'
@@ -72,7 +73,7 @@ async function main() {
   }
   if (
     !['compare', 'trend', 'versions'].includes(options.view) ||
-    !['all', 'board', 'message', 'weekly'].includes(options.format) ||
+    !['all', 'board', 'message', 'weekly', 'share'].includes(options.format) ||
     !themes.some((t) => t.id === options.theme)
   )
     throw Error('展示方式、风格或汇报格式有误。')
@@ -83,9 +84,10 @@ async function main() {
     if (!state?.data?.cols || !state.spec?.widgets) throw Error('请选择已导出的 Wishboard 看板。')
     source = 'board'
     if (!o.theme && (!old || state.spec.template) && !o.settings) options.theme = state.spec.theme
-    if (!o.format && !o.settings && state.spec.template?.format) {
-      const requested = state.spec.template.format
-      if (!['board', 'message', 'weekly', 'all'].includes(requested)) throw Error('未知的汇报格式')
+    if (!o.format && !o.settings && (state.spec.delivery || state.spec.template?.format)) {
+      const requested = state.spec.delivery ?? state.spec.template.format
+      if (!['board', 'message', 'weekly', 'all', 'share'].includes(requested))
+        throw Error('未知的汇报格式')
       options.format = requested
     }
     if (state.spec.theme !== options.theme) state.spec = restyle(state.spec, options.theme)
@@ -117,6 +119,7 @@ async function main() {
   const { message, weekly } = state.data.github ? githubReports(state) : sheetReports(state)
   const files = new Map(),
     want = (id) => options.format === 'all' || options.format === id
+  if (options.format === 'share') files.set('分享版.html', shareHTML(state))
   if (want('board'))
     files.set(
       '看板.html',

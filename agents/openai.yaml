@@ -3,5 +3,5 @@ interface:
   icon_small: "./assets/brand/wishboard.svg"
   icon_large: "./assets/brand/icon.png"
   brand_color: "#8CD138"
-  short_description: "整理 Excel 和 CSV，让用户选风格，生成可持续更新的本地交互看板"
-  default_prompt: "用 $wishboard 做数据看板。让我先选分析目标，再看小样选样式，最后选汇报格式。"
+  short_description: "自动核对表格、解释指标变化，生成可复用的看板和不含明细的汇总"
+  default_prompt: "用 $wishboard 分析这份表，直接告诉我关键变化和依据，沿用已有设置生成看板。"

@@ -37,7 +37,7 @@ for variant in ['agent','workbuddy','doubao']:
                 if not target.startswith(('https://','#')):
                     assert (md.parent/target).is_file(), (variant,md.name,target)
         if variant=='doubao':
-            assert 'version: "0.3.0"' in entry and 'assets/icon.png' in names
+            assert 'version: "0.6.0"' in entry and 'assets/icon.png' in names
             assert not any(n.endswith(('.js','.mjs','.py','.html')) for n in names)
             print('doubao: method-only package OK')
             continue
@@ -62,3 +62,13 @@ for variant in ['agent','workbuddy','doubao']:
         finished=run(['scripts/wishboard.mjs','deliver','choose.html','--choice','B','--format','all','--out','output'])
         assert len(finished['files'])==3 and finished['theme']=='terminal'
         print(variant, 'unpacked CLI, local spreadsheet, report, copied template OK')
+        version=run(['scripts/wishboard.mjs','version'])
+        assert version['version']=='0.6.0'
+        project=run(['scripts/wishboard.mjs','run','examples/店铺经营.csv','--filter','小红书','--group','渠道','--period','7','--metric','销售额','--drill','渠道,品类,商品','--format','all','--share','--out','series'])
+        assert project['visible']==70 and project['records']==2400 and project['metric']['value']==11771
+        detail=run(['scripts/wishboard.mjs','explain','--project','series','--where','{"品类":"美妆"}','--by','商品'])
+        assert detail['driver']['change']==474
+        shared=Path(next(f for f in project['files'] if f.endswith('分享版.html'))).read_text(encoding='utf-8')
+        assert all(x not in shared for x in ['wish-data','<script','天猫','云感精华水'])
+        assert '11,771' in shared
+        print(variant, 'v0.6.0 review, drill, external aggregate OK')

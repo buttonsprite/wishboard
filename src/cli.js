@@ -31,9 +31,21 @@ import { template as readTemplate, plan, templateIndex } from './templates.js'
 import { comparisons, resolveChoice, demoPreview, sampleTopics } from './choices.js'
 import { githubReports, sheetReports } from './summaries.js'
 import { themes, library, chart, ops, audiences } from './catalog.js'
+import { scope, version, designFor } from './options.js'
+import { shareHTML } from './share.js'
+import { analyze } from './insights.js'
+import { runSeries, schedule, getLast } from './series.js'
 const usage =
-  'Wishboard · Node.js 20+\\n' +
+  'Wishboard v0.6.0 · Node.js 20+\\n' +
   [
+    'node scripts/wishboard.mjs run 明细.csv --metric 销售额 --group 渠道 --period 7 --mode append --format all --out 复盘目录',
+    'node scripts/wishboard.mjs run 下周.csv --out 复盘目录',
+    'node scripts/wishboard.mjs explain --board 看板.html --where \'{"渠道":"小红书"}\' --by 品类',
+    'node scripts/wishboard.mjs share --board 看板.html --out 分享版.html',
+    'node scripts/wishboard.mjs schedule --out 复盘目录 --at 09:00 --days 1,4',
+    '--op ratio|weighted|distinct --metric 分子或数值或用户ID --other 分母或权重 --label 指标名',
+    '--period 7|last-week 或 --from YYYY-MM-DD --to YYYY-MM-DD --compare previous|year|none --alert 20 --drill 渠道,品类,商品',
+    '--format board|weekly|message|all|share，run 另可选 --share、--filtered、--key 订单号。',
     'node scripts/wishboard.mjs preview --demo --topic channels --out 小样.html',
     'node scripts/wishboard.mjs preview 文件.xlsx --layout compare --metric 销售额 --group 门店 --out 小样.html',
     'node scripts/wishboard.mjs deliver 小样.html --choice B --format all --out 交付目录',
@@ -112,11 +124,21 @@ function getInput(src, o) {
 }
 function summary(data, spec, filter) {
   const { file, name, audit, rows, cols, updated, options } = data
-  const result = { file, sheet: name, updated, records: rows.length, audit, options, columns: cols }
+  const result = {
+    version,
+    file,
+    sheet: name,
+    updated,
+    records: rows.length,
+    audit,
+    options,
+    columns: cols,
+  }
   if (spec) {
     const sel = select(data, spec, filter)
     result.visible = sel.current.length
     result.theme = spec.theme
+    if (!data.github && sel.current.length) result.analysis = analyze({ data, spec, filter }, sel)
     result.widgets = spec.widgets.map((w) => {
       const m = model(data, sel, w)
       return {
@@ -130,7 +152,18 @@ function summary(data, spec, filter) {
   }
   return result
 }
+function recipeFor(o) {
+  if (!o.template) return
+  return readTemplate(
+    o.template.includes('\n') || o.template.trim().startsWith('{') || /^https?:/.test(o.template)
+      ? o.template
+      : readFileSync(o.template, 'utf8'),
+  )
+}
 function design(data, o, prev) {
+  return designFor(data, o, prev, legacyDesign, recipeFor(o))
+}
+function legacyDesign(data, o, prev) {
   const { metrics, dims, dates } = profile(data)
   const column = (list, key) => {
     const c = list.find((c) => c.label === key)
@@ -138,11 +171,7 @@ function design(data, o, prev) {
     return c
   }
   if (o.template) {
-    const recipe = readTemplate(
-      o.template.includes('\n') || o.template.trim().startsWith('{') || /^https?:/.test(o.template)
-        ? o.template
-        : readFileSync(o.template, 'utf8'),
-    )
+    const recipe = recipeFor(o)
     const spec = plan(data, recipe, {
       focus: o.metric,
       group: o.group,
@@ -207,12 +236,14 @@ function deliver(input, o) {
   if (!input || !o.out || !o.choice || !o.format)
     throw Error('请提供小样文件、--choice、--format 和输出目录。')
   const draft = unpack(readFileSync(input, 'utf8'))
-  const state = resolveChoice(draft, o.choice, o.format)
+  const state = resolveChoice(draft, o.choice, o.format === 'share' ? 'board' : o.format)
+  state.spec.delivery = o.format
   const folder = resolve(o.out)
   const include = (k) => o.format === 'all' || o.format === k
   const outputs = new Map()
   if (include('board')) outputs.set('看板.html', embed(readFileSync(appFile, 'utf8'), state))
-  if (o.format !== 'board') {
+  if (o.format === 'share') outputs.set('分享版.html', shareHTML(state))
+  else if (o.format !== 'board') {
     const reports = state.data.github ? githubReports(state) : sheetReports(state)
     if (include('message')) outputs.set('简报.txt', reports.message + '\n')
     if (include('weekly')) outputs.set('复盘.md', reports.weekly + '\n')
@@ -225,6 +256,7 @@ function deliver(input, o) {
     theme: state.spec.theme,
     format: o.format,
     records: state.data.rows.length,
+    ...(!state.data.github ? { analysis: analyze(state) } : {}),
   })
 }
 
@@ -236,25 +268,18 @@ function preview(input, o) {
   const styles = o.styles?.split(',').map((x) => x.trim())
   let draft
   if (o.board) {
+    if (o.op || o.other || o.metric || o.group || o.template || o.layout || o.title || o.label)
+      throw Error('复用已有看板时沿用其指标和布局。')
     const state = unpack(readFileSync(o.board, 'utf8'))
     if (!state?.spec || !state?.data?.rows) throw Error('请提供已经生成的看板。')
-    draft = comparisons(state, styles)
+    draft = comparisons(scope(state, o), styles)
   } else if (o.topic) {
     if (!o.demo) throw Error('--topic 是内置演示数据的分析题，仅与 --demo 一起使用。')
-    if (
-      o.metric ||
-      o.group ||
-      o.template ||
-      o.layout ||
-      o.period ||
-      o.date ||
-      o.title ||
-      o.op ||
-      o.other
-    )
+    if (o.metric || o.group || o.template || o.layout || o.date || o.title || o.op || o.other)
       throw Error('自定义字段、标题与周期时请把 --topic 改成 --layout。')
     draft = demoPreview(o.topic, null, null, styles)
     if (!draft) throw Error('可选示例题目为 ' + sampleTopics.map((t) => t.id).join(', '))
+    draft = scope(draft, o)
   } else {
     const raw = getInput(input, o)
     let data = raw.data
@@ -264,28 +289,8 @@ function preview(input, o) {
       if (!sheet) throw Error('请核对工作表名称。')
       data = prepare(sheet, { header: o.header, dedupe: o.dedupe, keepTotals: o['keep-totals'] })
     }
-    const spec = o.template
-      ? design(data, o).spec
-      : plan(
-          data,
-          {
-            wishboard: 1,
-            layout: o.layout || 'overview',
-            format: 'board',
-            theme: 'sky',
-            components: [],
-          },
-          {
-            focus: o.metric,
-            group: o.group,
-            date: o.date,
-            period: o.period,
-            op: o.op,
-            other: o.other,
-            title: o.title,
-          },
-        )
-    draft = comparisons({ data, spec }, styles)
+    const state = design(data, { ...o, ...(!o.template ? { layout: o.layout || 'overview' } : {}) })
+    draft = comparisons(state, styles)
   }
   write(o.out, embed(readFileSync(appFile, 'utf8'), draft))
   const { data, spec, filter, choices } = draft
@@ -298,29 +303,105 @@ function preview(input, o) {
 }
 function main() {
   const options = Object.fromEntries(
-    'out topic layout styles board choice format template theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table'
+    'out topic layout styles board choice format template theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table project mode key from to compare filter where drill by alert at days label'
       .split(' ')
       .map((k) => [k, { type: 'string' }]),
   )
-  for (const k of ['dedupe', 'keep-totals', 'demo', 'help']) options[k] = { type: 'boolean' }
+  for (const k of ['dedupe', 'keep-totals', 'demo', 'help', 'share', 'filtered', 'version'])
+    options[k] = { type: 'boolean' }
   const {
     positionals: [cmd, src, ...extra],
     values: o,
   } = parseArgs({ options, allowPositionals: true })
+  if (o.version || cmd === 'version') return print({ version })
   if (o.help || !cmd) return console.log(usage.replace('\\n', '\n'))
+  const services = { getInput, design, appFile }
+  if (o.project && !['share', 'explain'].includes(cmd)) throw Error('--project 仅适用于追问或汇总。')
+  if (cmd === 'schedule') {
+    if (src || Object.keys(o).some((k) => !['out', 'days', 'at'].includes(k)))
+      throw Error('schedule 只使用 --out、--at、--days。')
+    return schedule(o, services, print)
+  }
+  if (cmd === 'run') {
+    if (
+      extra.length ||
+      o.demo ||
+      o.sqlite ||
+      o.github ||
+      o.stdin ||
+      o.board ||
+      o.topic ||
+      o.at ||
+      o.days ||
+      o.styles ||
+      o.choice ||
+      o.clean ||
+      o.config ||
+      o.seconds
+    )
+      throw Error('run 使用一个本地表格或文件夹和专用输出目录。')
+    if (o.template && (o.theme || o.layout || o.reuse)) throw Error('请只选模板或版式参数。')
+    return print(runSeries(src, o, services))
+  }
+  if (cmd === 'share' || cmd === 'explain') {
+    if (
+      [o.board, o.project].filter(Boolean).length !== 1 ||
+      src ||
+      Object.keys(o).some(
+        (k) =>
+          ![
+            'board',
+            'project',
+            'out',
+            'title',
+            'by',
+            'where',
+            'filter',
+            'period',
+            'date',
+            'from',
+            'to',
+            'compare',
+            'drill',
+            'alert',
+          ].includes(k),
+      )
+    )
+      throw Error('请提供 --board 看板.html 和筛选条件。')
+    const raw = o.project ? getLast(resolve(o.project))?.state : unpack(readFileSync(o.board, 'utf8'))
+    if (!raw?.data?.rows || raw.data.github || raw.choices) throw Error('请选择普通表格生成的交互看板。')
+    const state = scope(raw, { ...o, refine: true })
+    const result = analyze(state)
+    if (cmd === 'explain') return print({ ...result, ...sheetReports(state, result) })
+    if (!o.out?.endsWith('.html') || existsSync(o.out)) throw Error('请指定新的 --out 分享版.html。')
+    write(o.out, shareHTML(state, o.title))
+    return print({ out: resolve(o.out), records: result.records, detailRows: 0 })
+  }
+  if (o.mode || o.key || o.at || o.days || o.share || o.filtered)
+    throw Error('请在 run 或 schedule 中使用更新选项。')
   if (cmd === 'topics') return print(sampleTopics)
-  if (cmd === 'deliver' && !extra.length) return deliver(src, o)
+  if (cmd === 'deliver' && !extra.length) {
+    if (Object.keys(o).some((k) => !['choice', 'format', 'out'].includes(k)))
+      throw Error('请先在 preview 中设定筛选和计算，再交付对应小样。')
+    return deliver(src, o)
+  }
   if (cmd === 'preview') {
     if (extra.length || [src, o.board, o.demo, o.github, o.sqlite, o.stdin].filter(Boolean).length !== 1)
       throw Error('请只选一个数据来源。')
     return preview(src, o)
   }
-  if (o.choice || o.format || o.styles || o.topic || o.layout || o.board)
+  if (o.choice || o.format || o.styles || o.topic || o.board)
     throw Error('请检查 preview 和 deliver 的选项。')
   if (cmd === 'templates') return print(templateIndex)
-  if (o.template && (o.theme || o.audience || o.charts || o.reuse))
+  if (o.template && (o.layout || o.theme || o.audience || o.charts || o.reuse))
     throw Error('模板已指定布局和风格，请不要同时传入 --reuse、--theme、--audience 或 --charts。')
-  if (cmd === 'catalog') return print({ audiences, themes, library, ops })
+  if (cmd === 'catalog')
+    return print({
+      audiences,
+      themes,
+      library,
+      ops: { ...ops, ratio: '整体比率', weighted: '加权平均', distinct: '去重计数' },
+    })
   const watch = cmd === 'watch'
   if (
     !['build', 'inspect', 'watch'].includes(cmd) ||
@@ -420,6 +501,12 @@ function main() {
 try {
   main()
 } catch (e) {
-  console.error(e.message)
+  let updated
+  if (process.argv[2] === 'run' && process.argv.includes('--out')) {
+    try {
+      updated = getLast(resolve(process.argv[process.argv.indexOf('--out') + 1]))?.state.data.updated
+    } catch {}
+  }
+  console.error(e.message + (updated ? ' 上次成功更新时间 ' + updated + '。' : ''))
   process.exitCode = 1
 }

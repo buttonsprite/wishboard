@@ -82,7 +82,8 @@ export function demoPreview(id, choice, format, styles) {
   )
   // Visitors cannot be deduplicated across days. Display add-to-cart events instead.
   const addToCart = data.cols.find((c) => c.label === '加购量')
-  for (const widget of spec.widgets) if (data.cols[widget.m]?.label === '访客数') widget.m = addToCart.i
+  for (const widget of spec.widgets)
+    if (data.cols[widget.m]?.label === '目标销售额') widget.m = addToCart.i
   const board = comparisons({ data, spec }, styles)
   if (!choice) return board
   return resolveChoice(board, choice, format)

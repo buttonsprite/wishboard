@@ -1,6 +1,38 @@
 import { fsum, quantile, group } from 'd3-array'
 import { chart, ops, themes, audiences } from './catalog.js'
 import { prepare } from './import.js'
+import { windowFor, coverage } from './windows.js'
+export const isStock = (name) =>
+  /访客数|去重|人数|用户数|库存|余额|存量|独立访客|^uv$|unique users|inventory/i.test(name)
+export const calculated = { ratio: '整体比率', weighted: '加权平均', distinct: '去重计数' }
+export const calculatedOp = (op) => Object.hasOwn(calculated, op)
+export const pairOp = (op) => op === 'ratio' || op === 'weighted'
+export function formula(data, w) {
+  const name = data.cols[w.m]?.label ?? '记录数',
+    base = data.cols[w.other]?.label
+  if (w.paired) return name + '合计，仅计入与' + base + '同时有效的记录'
+  if (w.op === 'ratio') return name + '合计 ÷ ' + base + '合计 × 100%'
+  if (w.op === 'weighted') return 'Σ（' + name + ' × ' + base + '）÷ ' + base + '合计'
+  if (w.op === 'distinct') return '统计不重复的' + name + '，不计空值'
+  if (w.m === -1) return '筛选后的记录行数'
+  return name + ' · ' + (w.op === 'mean' ? '简单平均，未加权' : ops[w.op]) + '，不计空值'
+}
+export function validRow(w, r) {
+  if (w.m === -1) return true
+  if (r[w.m] == null || (w.paired && r[w.other] == null)) return false
+  return !pairOp(w.op) || (r[w.other] != null && r[w.other] >= 0)
+}
+export function measure(rows, w) {
+  if (w.op === 'distinct')
+    return new Set(rows.filter((r) => validRow(w, r)).map((r) => r[w.m])).size || null
+  const good = rows.filter((r) => validRow(w, r))
+  const base = sum(good.map((r) => r[w.other]))
+  if (!(base > 0)) return null
+  return w.op === 'ratio'
+    ? (100 * sum(good.map((r) => r[w.m]))) / base
+    : sum(good.map((r) => r[w.m] * r[w.other])) / base
+}
+
 export const day = 86400000
 export const iso = (n) => new Date(n).toISOString().slice(0, 10)
 export const sum = (values) => fsum(values)
@@ -96,16 +128,8 @@ export function defaultSpec(data, audience = 'overview', theme = 'sky', focus) {
   const channel = find(/渠道|来源|channel/i, d),
     category = find(/品类|类别|分类|地区|category/i, dims[1]?.i ?? d)
   const item = find(/商品|产品名|内容|产品|product/i, dims[2]?.i ?? category)
-  const k =
-    numeric.length >= 4
-      ? numeric.slice(0, 4)
-      : numeric.length === 3
-        ? metrics
-        : numeric.length === 2
-          ? metrics
-          : numeric.length
-            ? [...numeric, COUNT]
-            : [COUNT]
+  const safe = numeric.filter((c) => c.i === metrics[0].i || !isStock(c.label))
+  const k = safe.length >= 4 ? safe.slice(0, 4) : [...safe, COUNT]
   let cards = k.map((m, i) =>
     makeWidget(date >= 0 ? 'spark' : 'number', data, { m: m.i, op: m.op, span: 12 / k.length }),
   )
@@ -186,6 +210,16 @@ export function compatible(old, data, spec) {
   }
   return {
     ...spec,
+    ...(spec.focus
+      ? {
+          focus: {
+            ...spec.focus,
+            m: match(spec.focus.m),
+            other: match(spec.focus.other),
+            dim: match(spec.focus.dim),
+          },
+        }
+      : {}),
     date: match(spec.date),
     filter: match(spec.filter),
     widgets: spec.widgets.map((w) => ({
@@ -206,7 +240,9 @@ export function validateSpec(data, spec) {
   if (
     !(spec.date === -1 || data.cols[spec.date]?.type === 'date') ||
     !(spec.filter === -2 || data.cols[spec.filter]) ||
-    ![0, 7, 14, 30, 90, 365].includes(spec.period)
+    !Number.isInteger(spec.period) ||
+    spec.period < 0 ||
+    spec.period > 3660
   )
     throw Error('时间范围或筛选字段无效。')
   for (const w of spec.widgets) {
@@ -215,8 +251,10 @@ export function validateSpec(data, spec) {
       throw Error('漏斗阶段需要数值列。')
     if (
       !Object.hasOwn(chart, w.id) ||
-      !Object.hasOwn(ops, w.op) ||
-      ![w.m, w.other].every((i) => i === -1 || data.cols[i]?.type === 'number') ||
+      (!Object.hasOwn(ops, w.op) && !calculatedOp(w.op)) ||
+      !(w.m === -1 || data.cols[w.m]?.type === 'number' || (w.op === 'distinct' && data.cols[w.m])) ||
+      !(w.other === -1 || data.cols[w.other]?.type === 'number') ||
+      (calculatedOp(w.op) && (w.m < 0 || (pairOp(w.op) && (w.other < 0 || w.other === w.m)))) ||
       ![w.dim, w.split].every((i) => i === -2 || data.cols[i]) ||
       !Number.isInteger(w.span) ||
       w.span < 1 ||
@@ -232,32 +270,7 @@ export function validateSpec(data, spec) {
   return spec
 }
 export const keyOf = (r, i) => (i === -2 ? '第 ' + (r.rowIndex + 1) + ' 行' : String(r[i] ?? '未填写'))
-export function select(data, spec, filter = '') {
-  const { date, period } = spec
-  let end = -Infinity
-  const set = new Set()
-  const rows = data.rows.filter((r, k) => {
-    if (spec.filter === -2) r.rowIndex = k
-    const key = keyOf(r, spec.filter)
-    set.add(key)
-    if (date >= 0 && r[date]) end = Math.max(end, Date.parse(r[date]))
-    return !filter || key === filter
-  })
-  const start = end - (period - 1) * day
-  const current = [],
-    prior = []
-  for (const r of rows) {
-    if (date < 0 || !period) {
-      current.push(r)
-      continue
-    }
-    if (!r[date]) continue
-    const n = Date.parse(r[date])
-    if (n >= start) current.push(r)
-    else if (n >= start - period * day) prior.push(r)
-  }
-  return { current, prior, choices: [...set], start, end, date, period }
-}
+export const select = windowFor
 export function by(rows, dim) {
   return [...group(rows, (r) => keyOf(r, dim))].map(([name, rows]) => ({ name, rows }))
 }
@@ -268,12 +281,23 @@ export function model(data, sel, w) {
     split = data.cols[w.split] || { label: '行号' },
     other = data.cols[w.other] || COUNT
   const vals = (rs, col = m) =>
-    col.i === -1 ? rs.map(() => 1) : rs.map((r) => r[col.i]).filter((n) => n != null)
+    col.i === -1
+      ? rs.map(() => 1)
+      : (w.paired && col === m ? rs.filter((r) => validRow(w, r)) : rs)
+          .map((r) => r[col.i])
+          .filter((n) => n != null)
   const agg = (rs, col = m, op = col === m ? w.op : col.op) =>
-    stats(vals(rs, col), col.i === -1 ? 'count' : op)
-  const fmt = (n) => (n == null ? '—' : w.op === 'count' ? human(n) : m.prefix + human(n) + m.suffix)
+    col === m && calculatedOp(op) ? measure(rs, w) : stats(vals(rs, col), col.i === -1 ? 'count' : op)
+  const fmt = (n) =>
+    n == null
+      ? '—'
+      : w.op === 'ratio'
+        ? human(n) + '%'
+        : ['count', 'distinct'].includes(w.op)
+          ? human(n)
+          : m.prefix + human(n) + m.suffix
   const values = vals(rows)
-  const groups = by(rows, w.dim)
+  const groups = (w.skipGroups ? [] : by(rows, w.dim))
     .map((g) => ({ ...g, v: agg(g.rows) }))
     .filter((g) => g.v != null)
     .sort((a, b) => b.v - a.v)
@@ -296,9 +320,16 @@ export function model(data, sel, w) {
           .map(([name, rows]) => ({ name, rows, v: agg(rows) }))
           .filter((x) => x.v != null)
           .sort((a, b) => a.name.localeCompare(b.name))
-  const v = agg(rows),
-    previous = agg(prior)
-  const label = m.i < 0 ? m.label : w.op === 'sum' ? m.label : m.label + ' · ' + ops[w.op]
+  const check = coverage(sel, (r) => validRow(w, r))
+  const v = agg(rows)
+  const previous = check.comparable ? agg(prior) : null
+  const label =
+    w.caption ||
+    (w.op === 'ratio'
+      ? m.label + ' / ' + other.label
+      : m.i < 0 || w.op === 'sum'
+        ? m.label
+        : m.label + ' · ' + (calculated[w.op] || ops[w.op]))
   return {
     data,
     sel,
@@ -313,6 +344,7 @@ export function model(data, sel, w) {
     w,
     v,
     previous,
+    check,
     label,
     fmt,
     values,

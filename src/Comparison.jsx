@@ -78,7 +78,11 @@ export default function Comparison({ state, Widget, Logo }) {
         ))}
       </section>
       {focus !== null && (
-        <Modal close={() => set(null)} title={cards[focus].code + ' · ' + cards[focus].name} wide>
+        <Modal
+          close={() => set(null)}
+          title={cards[focus].code + ' · ' + cards[focus].name + '　回对话回复 ' + cards[focus].code}
+          wide
+        >
           <div className="zoom-look">{view(cards[focus], true)}</div>
         </Modal>
       )}

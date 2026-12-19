@@ -6,6 +6,22 @@ import { hierarchy, treemap, pack, partition } from 'd3-hierarchy'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { sum, stats, human, short, day, iso, by, keyOf } from './data'
 import { chart } from './catalog'
+import { inverse, isStock } from './insights'
+const action = (m, g) =>
+  m.drill
+    ? {
+        role: 'button',
+        tabIndex: 0,
+        'aria-label': '查看' + g.name + '，' + m.fmt(g.v),
+        onClick: () => m.drill(g.name),
+        onKeyDown: (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            m.drill(g.name)
+          }
+        },
+      }
+    : {}
 const tau = Math.PI * 2
 const cn = (s, n = 7) => (String(s).length > n ? String(s).slice(0, n) + '…' : String(s))
 const pct = (v) => human(v * 100, 1) + '%'
@@ -111,7 +127,7 @@ export function Spark({ values, fill, t, bars = false }) {
     </svg>
   )
 }
-export function Metric({ m, t, index }) {
+export function Metric({ m, t, index, evidence }) {
   const { w, values, v, previous, fmt, groups, rows, series } = m
   const val =
     {
@@ -127,28 +143,50 @@ export function Metric({ m, t, index }) {
   const spark = ['columns', 'spark'].includes(w.id)
   const delta = previous != null && previous > 0 && v != null ? (v - previous) / previous : null
   const trend = series.length > 1 ? series : groups
+  const Value = evidence ? 'button' : 'div'
+  const baseline = m.sel.compare === 'year' ? '同比' : '较上期'
+  const direction = delta === 0 ? '' : delta > 0 !== inverse(m.label) ? 'up' : 'down'
   return (
     <>
-      <div className={'big ' + (val.length > 10 ? 'small' : '')} title={val}>
+      <Value
+        onClick={evidence}
+        aria-label={evidence ? m.label + ' ' + val + '，查看计算依据' : undefined}
+        className={'big ' + (val.length > 10 ? 'small' : '')}
+        title={evidence ? '查看计算依据' : val}
+      >
         {val}
-      </div>
+      </Value>
       <div className="under">
         {spark || w.id === 'delta' ? (
           delta != null ? (
             <div className="growth" {...tip('上期 ' + fmt(previous), '本期 ' + fmt(v))}>
-              <b className={delta >= 0 ? 'up' : 'down'}>
-                {delta >= 0 ? <ArrowUpRight /> : <ArrowDownRight />}
-                {pct(Math.abs(delta))}
+              <b
+                className={direction}
+                aria-label={
+                  baseline +
+                  (delta === 0 ? '持平' : (delta > 0 ? '上升' : '下降') + pct(Math.abs(delta)))
+                }
+              >
+                {delta === 0 ? (
+                  '持平'
+                ) : (
+                  <>
+                    {delta > 0 ? <ArrowUpRight /> : <ArrowDownRight />}
+                    {pct(Math.abs(delta))}
+                  </>
+                )}
               </b>
-              <span>较上期</span>
+              <span>{baseline}</span>
             </div>
           ) : (
             <span>
-              {w.id === 'delta'
-                ? '上期 ' + fmt(previous)
-                : series.length
-                  ? series.length + ' 个时间点'
-                  : human(rows.length) + ' 条记录'}
+              {m.check.reason
+                ? '覆盖不足'
+                : w.id === 'delta'
+                  ? '上期 ' + fmt(previous)
+                  : series.length
+                    ? series.length + ' 个时间点'
+                    : human(rows.length) + ' 条记录'}
             </span>
           )
         ) : (
@@ -499,6 +537,7 @@ function horizontal(m, t) {
         return (
           <div
             className="hrow"
+            {...action(m, g)}
             key={i}
             {...tip(
               g.name,
@@ -1172,7 +1211,7 @@ function tables(m, t) {
         ))}
       </div>
     )
-  const extra = nums.filter((c) => c.i !== m.m.i).slice(0, 2)
+  const extra = nums.filter((c) => c.i !== m.m.i && !isStock(c.label)).slice(0, 2)
   const bar = id === 'dataBars',
     trend = id === 'trendTable',
     top =
@@ -1193,7 +1232,13 @@ function tables(m, t) {
       ]}
       body={groups.map((g, i) => [
         <span className={'place p' + i}>{String(i + 1).padStart(2, '0')}</span>,
-        g.name,
+        m.drill ? (
+          <button className="drill-link" onClick={() => m.drill(g.name)}>
+            {g.name}
+          </button>
+        ) : (
+          g.name
+        ),
         fmt(g.v),
         ...(bar
           ? [<i className="cellbar" style={{ width: (Math.abs(g.v) / top) * 100 + '%' }} />]

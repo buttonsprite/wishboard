@@ -58,6 +58,26 @@ try {
   await p.goto(app + '?sample=channels')
   await p.getByRole('button', { name: 'A 晴空蓝' }).waitFor()
   assert.equal(await p.evaluate(() => document.body.scrollWidth <= window.innerWidth), true)
+  for (const [width, height] of [
+    [390, 844],
+    [1360, 940],
+  ]) {
+    await p.setViewportSize({ width, height })
+    await p.goto(new URL('weekly.html', app).href)
+    await p.locator('.reading').waitFor()
+    await p.evaluate(() => document.fonts.ready)
+    assert.equal(await p.locator('.metric .big').first().innerText(), '¥11,771')
+    assert.match(await p.locator('.reading').innerText(), /40.5%/)
+    assert.equal(await p.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth + 1), true)
+    if (process.argv.includes('--assets') && width === 1360) {
+      await p.waitForTimeout(180)
+      await p.screenshot({ path: 'assets/brand/weekly.png' })
+    }
+    await p.goto(new URL('share.html', app).href)
+    assert.equal(await p.locator('script').count(), 0)
+    assert.match(await p.locator('main').innerText(), /11,771/)
+    assert.match(await p.locator('main').innerText(), /模拟数据/)
+  }
   assert.deepEqual(errors, [])
   console.log('PASS', tmp)
 } finally {

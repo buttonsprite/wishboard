@@ -2205,3 +2205,111 @@ dialog textarea {
 dialog.wide:has(.report-paper) {
   width: 750px;
 }
+
+.reading {
+  margin: -6px 0 23px;
+  max-width: 78em;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+  font-size: clamp(15px, 1.4cqw, 18px);
+  font-weight: 550;
+}
+.period-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--quiet);
+  font: 450 13px/1.65 var(--num);
+  margin-bottom: 5px;
+}
+.period-line:empty {
+  display: none;
+}
+.period-line button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ink);
+}
+.caution {
+  font-weight: 430;
+  color: var(--quiet);
+  font-size: 0.87em;
+  margin-top: 3px;
+}
+.proof {
+  overflow-wrap: anywhere;
+}
+.proof strong {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+.proof dl {
+  margin: 18px 0;
+}
+.proof dl div {
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  line-height: 1.6;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.proof dd {
+  margin: 0;
+}
+.proof dt,
+.proof p {
+  color: #565d65;
+}
+.hrow[role='button'],
+rect[role='button'] {
+  cursor: pointer;
+}
+.hrow[role='button']:hover,
+.drill-link:hover,
+.metric button.big:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[role='button']:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.metric button.big {
+  justify-content: flex-start;
+  text-align: left;
+  display: block;
+  flex: none;
+  max-width: 100%;
+  align-self: flex-start;
+}
+.preview .filters {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.preview .boardhead {
+  flex-wrap: wrap;
+}
+.hrow > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (width < 192px) {
+  .preview .growth span {
+    display: inline;
+  }
+  .preview .widget .under .spark {
+    min-width: 0;
+    width: 30%;
+    flex-shrink: 1;
+  }
+}
+@container (max-width:530px) {
+  .reading {
+    margin: 0 0 17px;
+    line-height: 1.6;
+  }
+  .period-line {
+    font-size: 12px;
+  }
+}

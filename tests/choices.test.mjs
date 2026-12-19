@@ -94,3 +94,22 @@ test('public examples and local figures agree on their source, scope and results
     assert.equal(topic.styles.length, 4)
   }
 })
+
+test('Published weekly examples use the same simulated store and an aggregate-only copy', () => {
+  const board = unpack(readFileSync('docs/weekly.html', 'utf8'))
+  const report = readFileSync('examples/weekly.md', 'utf8')
+  const share = readFileSync('docs/share.html', 'utf8')
+  // HTML embeds the store as JSON, which omits the undefined worksheet name.
+  const expected = JSON.parse(JSON.stringify(demoPreview('channels').data))
+  assert.deepEqual(board.data, expected)
+  assert.equal(board.spec.period, 7)
+  assert.equal(board.filter, '小红书')
+  for (const output of [report, share]) {
+    assert.match(output, /模拟数据/)
+    assert.match(output, /11,771/)
+    assert.match(output, /9,336/)
+    assert.match(output, /26.1%/)
+  }
+  assert.match(report, /云感精华水.*474/)
+  assert.doesNotMatch(share, /<script|wish-data|天猫|云感精华水|店铺经营.csv/)
+})

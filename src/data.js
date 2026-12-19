@@ -195,6 +195,8 @@ export function defaultSpec(data, audience = 'overview', theme = 'sky', focus) {
   )
 }
 export function compatible(old, data, spec) {
+  // A human observation belongs to exactly one source snapshot.
+  const { finding: _oldFinding, ...layout } = spec
   function match(i) {
     if (i < 0) return i
     const orig = old.cols[i],
@@ -209,7 +211,7 @@ export function compatible(old, data, spec) {
     return n.i
   }
   return {
-    ...spec,
+    ...layout,
     ...(spec.focus
       ? {
           focus: {

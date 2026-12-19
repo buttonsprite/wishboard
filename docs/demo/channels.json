@@ -1,0 +1,205 @@
+{
+  "version": "0.7.0",
+  "source": "模拟店铺",
+  "question": "哪些渠道卖得最好？",
+  "lead": "天猫的销售额最高，为 ¥118,163，占 41.7%。销售额合计 ¥283,086，较上期的 ¥245,082 增长 15.5%。天猫增加 ¥12,714，占增量的 33.5%。",
+  "scope": "2026-11-15 至 2026-12-14 · 1,200 行",
+  "preview": "https://buttonsprite.github.io/wishboard/choices/channels.png",
+  "enlarge": "https://buttonsprite.github.io/wishboard/?sample=channels",
+  "styles": [
+    {
+      "code": "A",
+      "theme": "sky",
+      "name": "晴空蓝",
+      "url": "https://buttonsprite.github.io/wishboard/demo/channels-A.html"
+    },
+    {
+      "code": "B",
+      "theme": "terminal",
+      "name": "夜航终端",
+      "url": "https://buttonsprite.github.io/wishboard/demo/channels-B.html"
+    },
+    {
+      "code": "C",
+      "theme": "press",
+      "name": "晨报",
+      "url": "https://buttonsprite.github.io/wishboard/demo/channels-C.html"
+    },
+    {
+      "code": "D",
+      "theme": "swiss",
+      "name": "瑞士网格",
+      "url": "https://buttonsprite.github.io/wishboard/demo/channels-D.html"
+    }
+  ],
+  "message": "https://buttonsprite.github.io/wishboard/demo/channels.txt",
+  "weekly": "https://buttonsprite.github.io/wishboard/demo/channels.md",
+  "followUp": {
+    "rolling": {
+      "filters": {
+        "渠道": "天猫"
+      },
+      "dimension": "品类",
+      "comparison": {
+        "mode": "previous",
+        "baseline": "上期",
+        "current": [
+          "2026-11-15",
+          "2026-12-14"
+        ],
+        "previous": [
+          "2026-10-16",
+          "2026-11-14"
+        ],
+        "comparable": true,
+        "alignment": ""
+      },
+      "scope": "天猫 · 2026-11-15 至 2026-12-14 · 300 行",
+      "lead": "服饰的销售额最高，为 ¥44,379，占 37.6%。销售额合计 ¥118,163，较上期的 ¥105,449 增长 12.1%。服饰增加 ¥3,388，占增量的 26.6%。",
+      "metric": "¥118,163",
+      "groups": [
+        {
+          "name": "服饰",
+          "value": 44379,
+          "previous": 40991,
+          "change": 3388,
+          "rateText": "+8.3%"
+        },
+        {
+          "name": "美妆",
+          "value": 29226,
+          "previous": 26363,
+          "change": 2863,
+          "rateText": "+10.9%"
+        },
+        {
+          "name": "家居",
+          "value": 19731,
+          "previous": 17038,
+          "change": 2693,
+          "rateText": "+15.8%"
+        },
+        {
+          "name": "数码",
+          "value": 16781,
+          "previous": 14886,
+          "change": 1895,
+          "rateText": "+12.7%"
+        },
+        {
+          "name": "其他",
+          "value": 8046,
+          "previous": 6171,
+          "change": 1875,
+          "rateText": "+30.4%"
+        }
+      ],
+      "extremes": {
+        "largestDecrease": [],
+        "largestIncrease": [
+          {
+            "name": "服饰",
+            "value": 44379,
+            "previous": 40991,
+            "change": 3388,
+            "rateText": "+8.3%"
+          }
+        ],
+        "largestRateDrop": [],
+        "largestRateRise": [
+          {
+            "name": "其他",
+            "value": 8046,
+            "previous": 6171,
+            "change": 1875,
+            "rateText": "+30.4%"
+          }
+        ]
+      },
+      "comparisonText": ""
+    },
+    "month": {
+      "filters": {
+        "渠道": "天猫"
+      },
+      "dimension": "品类",
+      "comparison": {
+        "mode": "month",
+        "baseline": "上月同期",
+        "current": [
+          "2026-12-01",
+          "2026-12-14"
+        ],
+        "previous": [
+          "2026-11-01",
+          "2026-11-14"
+        ],
+        "comparable": true,
+        "alignment": ""
+      },
+      "scope": "天猫 · 2026-12-01 至 2026-12-14 · 140 行",
+      "lead": "服饰的销售额最高，为 ¥25,422，占 37.6%。销售额合计 ¥67,620，较上月同期的 ¥60,937 增长 11%。美妆增加 ¥1,744，占增量的 26.1%。",
+      "metric": "¥67,620",
+      "groups": [
+        {
+          "name": "服饰",
+          "value": 25422,
+          "previous": 24070,
+          "change": 1352,
+          "rateText": "+5.6%"
+        },
+        {
+          "name": "美妆",
+          "value": 16763,
+          "previous": 15019,
+          "change": 1744,
+          "rateText": "+11.6%"
+        },
+        {
+          "name": "家居",
+          "value": 11234,
+          "previous": 9541,
+          "change": 1693,
+          "rateText": "+17.7%"
+        },
+        {
+          "name": "数码",
+          "value": 9536,
+          "previous": 8696,
+          "change": 840,
+          "rateText": "+9.7%"
+        },
+        {
+          "name": "其他",
+          "value": 4665,
+          "previous": 3611,
+          "change": 1054,
+          "rateText": "+29.2%"
+        }
+      ],
+      "extremes": {
+        "largestDecrease": [],
+        "largestIncrease": [
+          {
+            "name": "美妆",
+            "value": 16763,
+            "previous": 15019,
+            "change": 1744,
+            "rateText": "+11.6%"
+          }
+        ],
+        "largestRateDrop": [],
+        "largestRateRise": [
+          {
+            "name": "其他",
+            "value": 4665,
+            "previous": 3611,
+            "change": 1054,
+            "rateText": "+29.2%"
+          }
+        ]
+      },
+      "comparisonText": ""
+    }
+  }
+}

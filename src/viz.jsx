@@ -144,7 +144,8 @@ export function Metric({ m, t, index, evidence }) {
   const delta = previous != null && previous > 0 && v != null ? (v - previous) / previous : null
   const trend = series.length > 1 ? series : groups
   const Value = evidence ? 'button' : 'div'
-  const baseline = m.sel.compare === 'year' ? '同比' : '较上期'
+  const baseline =
+    m.sel.compare === 'month' ? '较上月同期' : m.sel.compare === 'year' ? '同比' : '较上期'
   const direction = delta === 0 ? '' : delta > 0 !== inverse(m.label) ? 'up' : 'down'
   return (
     <>

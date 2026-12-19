@@ -18,6 +18,9 @@ runtime = [
     'examples/风格与组件图鉴.html', 'examples/店铺经营.csv', 'examples/店铺经营概览.html',
 ]
 source = [
+    'tests/review.test.mjs',
+    *[f'docs/demo/{topic}{suffix}' for topic in ('channels','refunds','sales','mix')
+      for suffix in ('.txt','.md','.json','-A.html','-B.html','-C.html','-D.html')],
     'docs/weekly.html', 'docs/share.html', 'examples/weekly.md', 'assets/brand/weekly.png',
     'docs/demo-results.json', 'docs/choices/channels.png','docs/choices/mix.png','docs/choices/refunds.png','docs/choices/sales.png',
     'AGENTS.md', 'README.md', 'README.en.md', 'CONTRIBUTING.md',

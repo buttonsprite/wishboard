@@ -350,7 +350,7 @@ function App() {
               prefix,
               suffix,
             })),
-            spec,
+            spec: { ...spec, finding: undefined },
           },
           null,
           2,
@@ -360,6 +360,7 @@ function App() {
     else window.print()
   }
   const periodOpts = [[0, '全部时间'], ...[7, 14, 30, 90, 365].map((v) => [v, '近 ' + v + ' 天'])]
+  periodOpts.splice(1, 0, ['month', '本月'])
   if (spec.week) periodOpts.unshift(['last-week', '最近完整周'])
   else if (spec.range) periodOpts.unshift(['custom', '指定日期'])
   else if (!periodOpts.some(([n]) => n === spec.period))
@@ -604,12 +605,22 @@ function App() {
                 <Select
                   label="时间范围"
                   icon={CalendarDays}
-                  value={spec.week ? 'last-week' : spec.range ? 'custom' : spec.period}
+                  value={
+                    spec.compare === 'month'
+                      ? 'month'
+                      : spec.week
+                        ? 'last-week'
+                        : spec.range
+                          ? 'custom'
+                          : spec.period
+                  }
                   items={periodOpts}
                   onChange={(v) =>
                     v !== 'custom' &&
                     update({
-                      period: v === 'last-week' ? 7 : +v,
+                      period: v === 'month' ? 0 : v === 'last-week' ? 7 : +v,
+                      compare:
+                        v === 'month' ? 'month' : spec.compare === 'month' ? 'previous' : spec.compare,
                       week: v === 'last-week',
                       range: undefined,
                     })
@@ -643,7 +654,14 @@ function App() {
                 onClick={() =>
                   commit({
                     filter: '',
-                    spec: { ...spec, period: 0, week: false, range: undefined, where: {} },
+                    spec: {
+                      ...spec,
+                      period: 0,
+                      week: false,
+                      range: undefined,
+                      where: {},
+                      compare: 'previous',
+                    },
                   })
                 }
               >

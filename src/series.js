@@ -243,8 +243,13 @@ export function runSeries(src, o, { getInput, design, appFile }) {
     if (prev && o.template) throw Error('后续更新沿用已存模板。新模板请使用新目录。')
     if (prev && mode === 'replace' && prev.spec.date >= 0) {
       const mapped = compatible(prev.data, data, prev.spec)
-      const lastDate = select(prev.data, { ...prev.spec, range: undefined }).end
-      const latest = select(data, { ...mapped, range: undefined }).end
+      const lastDate = select(prev.data, {
+        ...prev.spec,
+        range: undefined,
+        week: false,
+        compare: 'none',
+      }).end
+      const latest = select(data, { ...mapped, range: undefined, week: false, compare: 'none' }).end
       if (latest < lastDate) throw Error('新表早于上次数据，已保留上次结果。')
     }
     const state = design(data, o, prev)

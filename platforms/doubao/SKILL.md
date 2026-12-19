@@ -3,7 +3,7 @@ name: wishboard
 description: 用户要把工作表做成数据看板、对比趋势或整理成汇报时，用选择题确认目标，核对合计与重复行，交付带依据的图表、简报或复盘。适合门店、销售和运营表格。
 license: MIT
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   display_name: "Wishboard"
   icon: "assets/icon.png"
 ---

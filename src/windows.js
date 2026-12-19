@@ -10,8 +10,8 @@ export function windowFor(data, spec, filter = '') {
     if (!col || typeof value !== 'string') throw Error('请核对筛选条件「' + name + '」。')
     return [col.i, value]
   })
-  if (!['year', 'previous', 'none'].includes(compare))
-    throw Error('比较方式需为 previous、year 或 none。')
+  if (!['year', 'previous', 'month', 'none'].includes(compare))
+    throw Error('比较方式需为 previous、month、year 或 none。')
   if (
     range &&
     (!dateOf(range.from) ||
@@ -21,7 +21,9 @@ export function windowFor(data, spec, filter = '') {
       range.to < range.from)
   )
     throw Error('请提供有效的起止日期。')
-  if (date < 0 && (period || range)) throw Error('指定时间范围需要日期列。')
+  const monthly = compare === 'month'
+  if (monthly && (range || spec.week)) throw Error('上月同期与固定区间不能同时使用。')
+  if (date < 0 && (period || range || monthly)) throw Error('指定时间范围需要日期列。')
   let end = -Infinity
   const choices = new Set()
   const rows = data.rows.filter((r, i) => {
@@ -33,9 +35,23 @@ export function windowFor(data, spec, filter = '') {
   })
   if (spec.week && Number.isFinite(end)) end -= new Date(end).getUTCDay() * day
   if (range) end = Date.parse(range.to)
-  if ((period || range) && !Number.isFinite(end)) throw Error('所选日期字段没有有效日期。')
-  const active = date >= 0 && !!(period || range)
-  const start = range ? Date.parse(range.from) : end - (period - 1) * day
+  if ((period || range || monthly) && !Number.isFinite(end)) throw Error('所选日期字段没有有效日期。')
+  const active = date >= 0 && !!(period || range || monthly)
+  let start = range ? Date.parse(range.from) : end - (period - 1) * day
+  let lastMonth,
+    alignment = ''
+  if (monthly) {
+    const date = new Date(end),
+      year = date.getUTCFullYear(),
+      month = date.getUTCMonth()
+    start = Date.UTC(year, month, 1)
+    lastMonth = Date.UTC(year, month - 1, 1)
+    // The shorter calendar month bounds both windows, including in leap years.
+    const cutoff = Math.min(date.getUTCDate(), (start - lastMonth) / day)
+    if (cutoff < date.getUTCDate())
+      alignment = '上月仅有 ' + cutoff + ' 天，两期均比较前 ' + cutoff + ' 天。'
+    end = start + (cutoff - 1) * day
+  }
   const days = active ? (end - start) / day + 1 : 0
   const yearAgo = (n) => {
     const d = new Date(n)
@@ -44,8 +60,16 @@ export function windowFor(data, spec, filter = '') {
     if (d.getUTCMonth() !== m) d.setUTCDate(0)
     return +d
   }
-  const priorStart = active && compare === 'year' ? yearAgo(start) : start - days * day
-  const priorEnd = active && compare === 'year' ? yearAgo(end) : start - day
+  const priorStart = monthly
+    ? lastMonth
+    : active && compare === 'year'
+      ? yearAgo(start)
+      : start - days * day
+  const priorEnd = monthly
+    ? lastMonth + (days - 1) * day
+    : active && compare === 'year'
+      ? yearAgo(end)
+      : start - day
   if (active && compare === 'year' && priorEnd >= start)
     throw Error('同比时两期不能重叠，请缩短日期范围。')
   const current = [],
@@ -73,6 +97,7 @@ export function windowFor(data, spec, filter = '') {
     date,
     period: days,
     compare,
+    alignment,
     bounds,
     where,
     filter,

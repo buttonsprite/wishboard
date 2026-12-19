@@ -71,28 +71,34 @@ export function githubReports({ data, spec }) {
   }
 }
 export function sheetReports(state, result = analyze(state)) {
-  const { scope, metric, headline, facts, groups, dimension, attention, next, fraction, alerts, range } =
-    result
+  const { scope, metric, lead, groups, dimension, attention, next, fraction, alerts, range } = result
   const title = state.spec.title
   const comparison = metric.previous != null
+  const previousLabel = result.comparison?.baseline || '上期'
+  const deltaLabel =
+    metric.operation === 'ratio' || metric.formatted.endsWith('%') ? '变化（百分点）' : '变化额'
+  const columns = comparison ? [previousLabel, deltaLabel, '变化率'] : []
+  const changes = (g) =>
+    comparison
+      ? [
+          g.previousText,
+          deltaLabel === '变化（百分点）' ? g.difference.replace(' 个百分点', '') : g.difference,
+          g.rateText,
+        ]
+      : []
   const rows = [
-    [dimension, metric.label, ...(comparison ? ['上期', '变化'] : []), ...(fraction ? ['占比'] : [])],
+    [dimension, metric.label, ...columns, ...(fraction ? ['占比'] : [])],
     ...groups.map((g) => [
       g.name,
       g.formatted,
-      ...(comparison ? [g.previous == null ? '—' : g.previousText, g.difference] : []),
+      ...changes(g),
       ...(fraction ? [human((g.value / metric.value) * 100, 1) + '%'] : []),
     ]),
   ]
   const subgroups = result.segments.flatMap((s) =>
-    s.groups.map((g) => [
-      s.name,
-      g.name,
-      g.formatted,
-      ...(comparison ? [g.previousText, g.difference] : []),
-    ]),
+    s.groups.map((g) => [s.name, g.name, g.formatted, ...changes(g)]),
   )
-  const summary = headline + facts.join('')
+  const summary = lead
   const notes = [
     metric.formula,
     range?.prior ? '比较期为 ' + range.prior.join(' 至 ') : '',
@@ -100,7 +106,7 @@ export function sheetReports(state, result = analyze(state)) {
   ].filter(Boolean)
   return {
     message: [
-      title + ' · ' + scope,
+      title + ' · ' + scope + (comparison ? ' · 对比 ' + range.prior.join(' 至 ') : ''),
       summary,
       attention?.line,
       ...alerts.map((a) => a.text),
@@ -113,15 +119,18 @@ export function sheetReports(state, result = analyze(state)) {
       md(scope),
       md(summary),
       ...(attention ? [md(attention.line)] : []),
+      ...(comparison &&
+      result.comparisonText &&
+      !summary.includes(result.comparisonText) &&
+      metric.change < 0
+        ? [md(result.comparisonText)]
+        : []),
       ...alerts.map((a) => md(a.text)),
       ...(groups.length > 1 ? ['## 按' + md(dimension) + '分组（最多十项）', table(rows)] : []),
       ...(subgroups.length
         ? [
             '## 各' + md(dimension) + '的' + md(result.subdimension) + '表现（每组最多十项）',
-            table([
-              [dimension, result.subdimension, metric.label, ...(comparison ? ['上期', '变化'] : [])],
-              ...subgroups,
-            ]),
+            table([[dimension, result.subdimension, metric.label, ...columns], ...subgroups]),
           ]
         : []),
       ...(next ? ['## 下一步', md(next)] : []),

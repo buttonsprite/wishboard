@@ -36,9 +36,8 @@ export function reading(state, sel) {
 }
 
 export function Lead({ insights: r, spec, remove }) {
-  const { metric, range, attention, facts } = r
+  const { metric, range, attention } = r
   const risk = metric.notes.filter((n) => !r.headline.includes(n))
-  const mainFact = facts.length ? facts.at(-1) : ''
   const scope = Object.entries(spec.where || {})
   return (
     <div className="reading" aria-live="polite">
@@ -55,10 +54,7 @@ export function Lead({ insights: r, spec, remove }) {
           </span>
         ) : null}
       </div>
-      <p>
-        {r.headline}
-        {mainFact}
-      </p>
+      <p>{r.lead}</p>
       {attention && <p className="caution">{attention.line}</p>}
       {risk.length > 0 && <p className="caution">{risk.join('')}</p>}
       {r.alerts.length > 0 && (

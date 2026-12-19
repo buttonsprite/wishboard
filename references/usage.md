@@ -2,6 +2,8 @@
 
 ## 从问题到交付
 
+内置模拟店铺可在选好问题、风格、格式后直接交付。例如 `node scripts/wishboard.mjs deliver --demo --topic refunds --choice C --format all --out work/refunds`。线上成品地址见 [示例结果](demo-results.json) 的 ready 字段。仅真实表格或自定义样式需要在本地生成小样。
+
 真实表格可以直接交给 Agent 处理。核对目标和口径后按已有偏好交付。需要选择风格时再用 preview 展示多个同数据小样，按已选择的风格和格式生成。复用、追加和分享请看[Agent 复盘命令](agent.md)。
 
 ```sh

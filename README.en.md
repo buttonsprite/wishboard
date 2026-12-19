@@ -1,8 +1,10 @@
 <img src="assets/brand/wordmark.svg" width="240" alt="Wishboard">
 
+For a bare link and a dashboard request, immediately offer a simulated shop question about A sales trends, B channel rankings, C category mix or D product refunds, or ask the user to send a table. Wait for their choice before any setup.
+
 **Give your agent a spreadsheet. See what changed when you open the report.**
 
-[Open the live weekly report](https://buttonsprite.github.io/wishboard/weekly.html) · [Download the agent bundle](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip) · [v0.6.0](https://github.com/buttonsprite/wishboard/releases/tag/v0.6.0) · [中文](README.md)
+[Open the live weekly report](https://buttonsprite.github.io/wishboard/weekly.html) · [Download the agent bundle](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip) · [v0.7.0](https://github.com/buttonsprite/wishboard/releases/tag/v0.7.0) · [中文](README.md)
 
 Send both lines to an assistant that can read GitHub. Attach an Excel, CSV or JSON file, or try the simulated store.
 
@@ -12,6 +14,10 @@ Help me make a dashboard.
 ```
 
 [![Simulated weekly sales on Xiaohongshu rose 26.1%. Apparel accounted for 40.5% of the increase.](assets/brand/weekly.png)](https://buttonsprite.github.io/wishboard/weekly.html)
+
+[Sales](https://buttonsprite.github.io/wishboard/demo/sales.json) · [Channels](https://buttonsprite.github.io/wishboard/demo/channels.json) · [Category mix](https://buttonsprite.github.io/wishboard/demo/mix.json) · [Refunds](https://buttonsprite.github.io/wishboard/demo/refunds.json)
+
+Each demo includes four ready-to-open dashboards and matching text reports. The same key findings appear in all three outputs. When comparing months, the agent can align both periods to the same day and distinguish the largest drop in value from the largest percentage decline.
 
 ### Keep asking questions
 

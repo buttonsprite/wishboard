@@ -1,8 +1,8 @@
 import { calculatedOp, pairOp, validateSpec, select, compatible, restyle } from './data.js'
-import { isIdentifier, isStock, fixFocus, paths } from './insights.js'
+import { isIdentifier, isStock, fixFocus, paths, attachFinding } from './insights.js'
 import { plan, defaults } from './templates.js'
 import { chart } from './catalog.js'
-export const version = '0.6.0'
+export const version = '0.7.0'
 
 function field(data, name) {
   const col = data.cols.find((c) => c.label === name)
@@ -28,9 +28,18 @@ export function scope(state, o) {
     spec.period = 0
     spec.week = false
   }
+  if (o.compare === 'month') {
+    if (o.from || o.to || o.period !== undefined)
+      throw Error('--compare month 已经定义了本月与上月同期，请勿同时指定日期或天数。')
+    delete spec.range
+    spec.week = false
+    spec.period = 0
+  } else if (spec.compare === 'month' && (o.period !== undefined || o.from || o.to))
+    spec.compare = 'previous'
   if (o.compare) spec.compare = o.compare
   if (
     ((o.alert && o.alert !== 'off') || (o.compare && o.compare !== 'none')) &&
+    spec.compare !== 'month' &&
     !spec.range &&
     !spec.period
   )
@@ -74,6 +83,7 @@ export function scope(state, o) {
   const sel = select(data, spec, filter)
   if (filter && !sel.choices.includes(filter)) throw Error('没有找到筛选值「' + filter + '」。')
   if (!sel.current.length) throw Error('筛选范围内没有记录。')
+  if (o.finding !== undefined) attachFinding(result, o.finding)
   return result
 }
 export function designFor(data, o, prev, legacy, recipe) {
@@ -216,5 +226,6 @@ export function designFor(data, o, prev, legacy, recipe) {
       if (pairOp(w.op) && data.rows.some((r) => r[w.other] < 0)) throw Error('分母或权重不能为负。')
     fixFocus(spec)
   }
+  delete state.spec.finding
   return scope(state, o.week ? { ...o, period: 'last-week' } : o)
 }

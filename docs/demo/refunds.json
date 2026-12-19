@@ -1,0 +1,223 @@
+{
+  "version": "0.7.0",
+  "source": "模拟店铺",
+  "question": "哪些商品的退款金额最高？",
+  "lead": "轻量防风外套的退款金额最高，为 ¥1,692，占 22.4%。退款金额合计 ¥7,552，较上期的 ¥10,990 下降 31.3%。云感精华水是唯一退款金额上升的商品，增加 ¥247，其中天猫增加 ¥217。",
+  "scope": "2026-11-15 至 2026-12-14 · 1,200 行",
+  "preview": "https://buttonsprite.github.io/wishboard/choices/refunds.png",
+  "enlarge": "https://buttonsprite.github.io/wishboard/?sample=refunds",
+  "styles": [
+    {
+      "code": "A",
+      "theme": "sky",
+      "name": "晴空蓝",
+      "url": "https://buttonsprite.github.io/wishboard/demo/refunds-A.html"
+    },
+    {
+      "code": "B",
+      "theme": "terminal",
+      "name": "夜航终端",
+      "url": "https://buttonsprite.github.io/wishboard/demo/refunds-B.html"
+    },
+    {
+      "code": "C",
+      "theme": "press",
+      "name": "晨报",
+      "url": "https://buttonsprite.github.io/wishboard/demo/refunds-C.html"
+    },
+    {
+      "code": "D",
+      "theme": "swiss",
+      "name": "瑞士网格",
+      "url": "https://buttonsprite.github.io/wishboard/demo/refunds-D.html"
+    }
+  ],
+  "message": "https://buttonsprite.github.io/wishboard/demo/refunds.txt",
+  "weekly": "https://buttonsprite.github.io/wishboard/demo/refunds.md",
+  "followUp": {
+    "rolling": {
+      "filters": {
+        "商品": "轻量防风外套"
+      },
+      "dimension": "渠道",
+      "comparison": {
+        "mode": "previous",
+        "baseline": "上期",
+        "current": [
+          "2026-11-15",
+          "2026-12-14"
+        ],
+        "previous": [
+          "2026-10-16",
+          "2026-11-14"
+        ],
+        "comparable": true,
+        "alignment": ""
+      },
+      "scope": "轻量防风外套 · 2026-11-15 至 2026-12-14 · 120 行",
+      "lead": "天猫的退款金额最高，为 ¥769，占 45.4%。退款金额合计 ¥1,692，较上期的 ¥2,511 下降 32.6%。京东是唯一退款金额上升的渠道，增加 ¥44。",
+      "metric": "¥1,692",
+      "groups": [
+        {
+          "name": "天猫",
+          "value": 769,
+          "previous": 1317,
+          "change": -548,
+          "rateText": "-41.6%"
+        },
+        {
+          "name": "京东",
+          "value": 434,
+          "previous": 390,
+          "change": 44,
+          "rateText": "+11.3%"
+        },
+        {
+          "name": "小红书",
+          "value": 296,
+          "previous": 310,
+          "change": -14,
+          "rateText": "-4.5%"
+        },
+        {
+          "name": "抖音",
+          "value": 193,
+          "previous": 494,
+          "change": -301,
+          "rateText": "-60.9%"
+        }
+      ],
+      "extremes": {
+        "largestDecrease": [
+          {
+            "name": "天猫",
+            "value": 769,
+            "previous": 1317,
+            "change": -548,
+            "rateText": "-41.6%"
+          }
+        ],
+        "largestIncrease": [
+          {
+            "name": "京东",
+            "value": 434,
+            "previous": 390,
+            "change": 44,
+            "rateText": "+11.3%"
+          }
+        ],
+        "largestRateDrop": [
+          {
+            "name": "抖音",
+            "value": 193,
+            "previous": 494,
+            "change": -301,
+            "rateText": "-60.9%"
+          }
+        ],
+        "largestRateRise": [
+          {
+            "name": "京东",
+            "value": 434,
+            "previous": 390,
+            "change": 44,
+            "rateText": "+11.3%"
+          }
+        ]
+      },
+      "comparisonText": "天猫减少 ¥548，减少额最大。抖音下降 60.9%，降幅最大。"
+    },
+    "month": {
+      "filters": {
+        "商品": "轻量防风外套"
+      },
+      "dimension": "渠道",
+      "comparison": {
+        "mode": "month",
+        "baseline": "上月同期",
+        "current": [
+          "2026-12-01",
+          "2026-12-14"
+        ],
+        "previous": [
+          "2026-11-01",
+          "2026-11-14"
+        ],
+        "comparable": true,
+        "alignment": ""
+      },
+      "scope": "轻量防风外套 · 2026-12-01 至 2026-12-14 · 56 行",
+      "lead": "京东的退款金额最高，为 ¥324，占 34.2%。退款金额合计 ¥948，较上月同期的 ¥1,370 下降 30.8%。天猫减少 ¥573，下降 65.3%，减少额和降幅均最大。",
+      "metric": "¥948",
+      "groups": [
+        {
+          "name": "京东",
+          "value": 324,
+          "previous": 291,
+          "change": 33,
+          "rateText": "+11.3%"
+        },
+        {
+          "name": "天猫",
+          "value": 304,
+          "previous": 877,
+          "change": -573,
+          "rateText": "-65.3%"
+        },
+        {
+          "name": "抖音",
+          "value": 193,
+          "previous": 70,
+          "change": 123,
+          "rateText": "+175.7%"
+        },
+        {
+          "name": "小红书",
+          "value": 127,
+          "previous": 132,
+          "change": -5,
+          "rateText": "-3.8%"
+        }
+      ],
+      "extremes": {
+        "largestDecrease": [
+          {
+            "name": "天猫",
+            "value": 304,
+            "previous": 877,
+            "change": -573,
+            "rateText": "-65.3%"
+          }
+        ],
+        "largestIncrease": [
+          {
+            "name": "抖音",
+            "value": 193,
+            "previous": 70,
+            "change": 123,
+            "rateText": "+175.7%"
+          }
+        ],
+        "largestRateDrop": [
+          {
+            "name": "天猫",
+            "value": 304,
+            "previous": 877,
+            "change": -573,
+            "rateText": "-65.3%"
+          }
+        ],
+        "largestRateRise": [
+          {
+            "name": "抖音",
+            "value": 193,
+            "previous": 70,
+            "change": 123,
+            "rateText": "+175.7%"
+          }
+        ]
+      },
+      "comparisonText": "天猫减少 ¥573，下降 65.3%，减少额和降幅均最大。"
+    }
+  }
+}

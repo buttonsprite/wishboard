@@ -1,0 +1,191 @@
+{
+  "version": "0.7.0",
+  "source": "模拟店铺",
+  "question": "销售额主要来自哪些品类？",
+  "lead": "服饰的销售额最高，为 ¥108,918，占 38.5%。销售额合计 ¥283,086，较上期的 ¥245,082 增长 15.5%。服饰增加 ¥14,970，占增量的 39.4%。",
+  "scope": "2026-11-15 至 2026-12-14 · 1,200 行",
+  "preview": "https://buttonsprite.github.io/wishboard/choices/mix.png",
+  "enlarge": "https://buttonsprite.github.io/wishboard/?sample=mix",
+  "styles": [
+    {
+      "code": "A",
+      "theme": "sky",
+      "name": "晴空蓝",
+      "url": "https://buttonsprite.github.io/wishboard/demo/mix-A.html"
+    },
+    {
+      "code": "B",
+      "theme": "terminal",
+      "name": "夜航终端",
+      "url": "https://buttonsprite.github.io/wishboard/demo/mix-B.html"
+    },
+    {
+      "code": "C",
+      "theme": "press",
+      "name": "晨报",
+      "url": "https://buttonsprite.github.io/wishboard/demo/mix-C.html"
+    },
+    {
+      "code": "D",
+      "theme": "swiss",
+      "name": "瑞士网格",
+      "url": "https://buttonsprite.github.io/wishboard/demo/mix-D.html"
+    }
+  ],
+  "message": "https://buttonsprite.github.io/wishboard/demo/mix.txt",
+  "weekly": "https://buttonsprite.github.io/wishboard/demo/mix.md",
+  "followUp": {
+    "rolling": {
+      "filters": {
+        "品类": "服饰"
+      },
+      "dimension": "渠道",
+      "comparison": {
+        "mode": "previous",
+        "baseline": "上期",
+        "current": [
+          "2026-11-15",
+          "2026-12-14"
+        ],
+        "previous": [
+          "2026-10-16",
+          "2026-11-14"
+        ],
+        "comparable": true,
+        "alignment": ""
+      },
+      "scope": "服饰 · 2026-11-15 至 2026-12-14 · 360 行",
+      "lead": "天猫的销售额最高，为 ¥44,379，占 40.7%。销售额合计 ¥108,918，较上期的 ¥93,948 增长 15.9%。京东增加 ¥5,108，占增量的 34.1%。",
+      "metric": "¥108,918",
+      "groups": [
+        {
+          "name": "天猫",
+          "value": 44379,
+          "previous": 40991,
+          "change": 3388,
+          "rateText": "+8.3%"
+        },
+        {
+          "name": "京东",
+          "value": 29008,
+          "previous": 23900,
+          "change": 5108,
+          "rateText": "+21.4%"
+        },
+        {
+          "name": "抖音",
+          "value": 21244,
+          "previous": 17208,
+          "change": 4036,
+          "rateText": "+23.5%"
+        },
+        {
+          "name": "小红书",
+          "value": 14287,
+          "previous": 11849,
+          "change": 2438,
+          "rateText": "+20.6%"
+        }
+      ],
+      "extremes": {
+        "largestDecrease": [],
+        "largestIncrease": [
+          {
+            "name": "京东",
+            "value": 29008,
+            "previous": 23900,
+            "change": 5108,
+            "rateText": "+21.4%"
+          }
+        ],
+        "largestRateDrop": [],
+        "largestRateRise": [
+          {
+            "name": "抖音",
+            "value": 21244,
+            "previous": 17208,
+            "change": 4036,
+            "rateText": "+23.5%"
+          }
+        ]
+      },
+      "comparisonText": ""
+    },
+    "month": {
+      "filters": {
+        "品类": "服饰"
+      },
+      "dimension": "渠道",
+      "comparison": {
+        "mode": "month",
+        "baseline": "上月同期",
+        "current": [
+          "2026-12-01",
+          "2026-12-14"
+        ],
+        "previous": [
+          "2026-11-01",
+          "2026-11-14"
+        ],
+        "comparable": true,
+        "alignment": ""
+      },
+      "scope": "服饰 · 2026-12-01 至 2026-12-14 · 168 行",
+      "lead": "天猫的销售额最高，为 ¥25,422，占 40.4%。销售额合计 ¥62,869，较上月同期的 ¥53,968 增长 16.5%。京东增加 ¥3,808，占增量的 42.8%。",
+      "metric": "¥62,869",
+      "groups": [
+        {
+          "name": "天猫",
+          "value": 25422,
+          "previous": 24070,
+          "change": 1352,
+          "rateText": "+5.6%"
+        },
+        {
+          "name": "京东",
+          "value": 17319,
+          "previous": 13511,
+          "change": 3808,
+          "rateText": "+28.2%"
+        },
+        {
+          "name": "抖音",
+          "value": 12082,
+          "previous": 9640,
+          "change": 2442,
+          "rateText": "+25.3%"
+        },
+        {
+          "name": "小红书",
+          "value": 8046,
+          "previous": 6747,
+          "change": 1299,
+          "rateText": "+19.3%"
+        }
+      ],
+      "extremes": {
+        "largestDecrease": [],
+        "largestIncrease": [
+          {
+            "name": "京东",
+            "value": 17319,
+            "previous": 13511,
+            "change": 3808,
+            "rateText": "+28.2%"
+          }
+        ],
+        "largestRateDrop": [],
+        "largestRateRise": [
+          {
+            "name": "京东",
+            "value": 17319,
+            "previous": 13511,
+            "change": 3808,
+            "rateText": "+28.2%"
+          }
+        ]
+      },
+      "comparisonText": ""
+    }
+  }
+}

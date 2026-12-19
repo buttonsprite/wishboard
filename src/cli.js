@@ -33,18 +33,21 @@ import { githubReports, sheetReports } from './summaries.js'
 import { themes, library, chart, ops, audiences } from './catalog.js'
 import { scope, version, designFor } from './options.js'
 import { shareHTML } from './share.js'
-import { analyze } from './insights.js'
+import { analyze, attachFinding } from './insights.js'
 import { runSeries, schedule, getLast } from './series.js'
 const usage =
-  'Wishboard v0.6.0 · Node.js 20+\\n' +
+  'Wishboard v0.7.0 · Node.js 20+\\n' +
   [
+    'node scripts/wishboard.mjs deliver --demo --topic refunds --choice C --format all --out 结果',
+    'node scripts/wishboard.mjs explain --demo --topic refunds --filter 轻量防风外套 --compare month',
+    '--finding "已核实的发现" 可附在 run、build 或 deliver 上，仅在本次数据和筛选条件下展示。',
     'node scripts/wishboard.mjs run 明细.csv --metric 销售额 --group 渠道 --period 7 --mode append --format all --out 复盘目录',
     'node scripts/wishboard.mjs run 下周.csv --out 复盘目录',
     'node scripts/wishboard.mjs explain --board 看板.html --where \'{"渠道":"小红书"}\' --by 品类',
     'node scripts/wishboard.mjs share --board 看板.html --out 分享版.html',
     'node scripts/wishboard.mjs schedule --out 复盘目录 --at 09:00 --days 1,4',
     '--op ratio|weighted|distinct --metric 分子或数值或用户ID --other 分母或权重 --label 指标名',
-    '--period 7|last-week 或 --from YYYY-MM-DD --to YYYY-MM-DD --compare previous|year|none --alert 20 --drill 渠道,品类,商品',
+    '--period 7|last-week 或 --from YYYY-MM-DD --to YYYY-MM-DD --compare previous|month|year|none --alert 20 --drill 渠道,品类,商品',
     '--format board|weekly|message|all|share，run 另可选 --share、--filtered、--key 订单号。',
     'node scripts/wishboard.mjs preview --demo --topic channels --out 小样.html',
     'node scripts/wishboard.mjs preview 文件.xlsx --layout compare --metric 销售额 --group 门店 --out 小样.html',
@@ -233,11 +236,13 @@ function legacyDesign(data, o, prev) {
 }
 const appFile = fileURLToPath(new URL('../assets/wishboard.html', import.meta.url))
 function deliver(input, o) {
-  if (!input || !o.out || !o.choice || !o.format)
-    throw Error('请提供小样文件、--choice、--format 和输出目录。')
-  const draft = unpack(readFileSync(input, 'utf8'))
+  if (!!input === !!o.demo || !!o.topic !== !!o.demo || !o.out || !o.choice || !o.format)
+    throw Error('请提供小样文件或 --demo --topic 主题，以及 --choice、--format 和输出目录。')
+  const draft = o.demo ? demoPreview(o.topic) : unpack(readFileSync(input, 'utf8'))
+  if (!draft) throw Error('请核对示例主题或小样文件。')
   const state = resolveChoice(draft, o.choice, o.format === 'share' ? 'board' : o.format)
   state.spec.delivery = o.format
+  if (o.finding !== undefined) attachFinding(state, o.finding)
   const folder = resolve(o.out)
   const include = (k) => o.format === 'all' || o.format === k
   const outputs = new Map()
@@ -261,6 +266,7 @@ function deliver(input, o) {
 }
 
 function preview(input, o) {
+  if (o.out && !/\.[a-z0-9]+$/i.test(basename(o.out))) o.out += '.html'
   if (!o.out?.endsWith('.html')) throw Error('需要 --out 小样.html')
   if (existsSync(o.out)) throw Error('小样文件已存在，请换一个文件名。')
   if (o.choice || o.format || o.theme || o.reuse || o.charts)
@@ -303,7 +309,7 @@ function preview(input, o) {
 }
 function main() {
   const options = Object.fromEntries(
-    'out topic layout styles board choice format template theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table project mode key from to compare filter where drill by alert at days label'
+    'out topic layout styles board choice format template theme audience sheet header title group metric other date op period charts clean config reuse seconds stdin github sqlite table project mode key from to compare filter where drill by alert at days label finding'
       .split(' ')
       .map((k) => [k, { type: 'string' }]),
   )
@@ -345,12 +351,15 @@ function main() {
   }
   if (cmd === 'share' || cmd === 'explain') {
     if (
-      [o.board, o.project].filter(Boolean).length !== 1 ||
+      [o.board, o.project, o.demo].filter(Boolean).length !== 1 ||
+      !!o.demo !== !!o.topic ||
       src ||
       Object.keys(o).some(
         (k) =>
           ![
             'board',
+            'demo',
+            'topic',
             'project',
             'out',
             'title',
@@ -368,7 +377,11 @@ function main() {
       )
     )
       throw Error('请提供 --board 看板.html 和筛选条件。')
-    const raw = o.project ? getLast(resolve(o.project))?.state : unpack(readFileSync(o.board, 'utf8'))
+    const raw = o.demo
+      ? demoPreview(o.topic, 'A', 'board')
+      : o.project
+        ? getLast(resolve(o.project))?.state
+        : unpack(readFileSync(o.board, 'utf8'))
     if (!raw?.data?.rows || raw.data.github || raw.choices) throw Error('请选择普通表格生成的交互看板。')
     const state = scope(raw, { ...o, refine: true })
     const result = analyze(state)
@@ -381,7 +394,7 @@ function main() {
     throw Error('请在 run 或 schedule 中使用更新选项。')
   if (cmd === 'topics') return print(sampleTopics)
   if (cmd === 'deliver' && !extra.length) {
-    if (Object.keys(o).some((k) => !['choice', 'format', 'out'].includes(k)))
+    if (Object.keys(o).some((k) => !['choice', 'format', 'out', 'demo', 'topic', 'finding'].includes(k)))
       throw Error('请先在 preview 中设定筛选和计算，再交付对应小样。')
     return deliver(src, o)
   }
@@ -473,7 +486,7 @@ function main() {
               prefix,
               suffix,
             })),
-            spec: state.spec,
+            spec: { ...state.spec, finding: undefined },
           },
           null,
           2,

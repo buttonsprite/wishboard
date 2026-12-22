@@ -1,0 +1,12 @@
+{
+  "connectors": {
+    "wishboard": {
+      "install": {
+        "default": [
+          "npm install -g https://github.com/buttonsprite/wishboard/releases/download/v0.8.0/wishboard-cli-0.8.0.tgz --ignore-scripts --no-audit --no-fund"
+        ]
+      },
+      "versionCheck": { "default": ["wishboard --version"] }
+    }
+  }
+}

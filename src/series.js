@@ -12,6 +12,7 @@ import {
 import { resolve, join } from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
 import { readTables, prepare, csv } from './import.js'
+import { appHTML } from './runtime.js'
 import { select, compatible } from './data.js'
 import { analyze } from './insights.js'
 import { sheetReports } from './summaries.js'
@@ -130,7 +131,7 @@ function reportStatus(root, last) {
     files: last.files.map((name) => join(root, 'history', last.id, '交付', name)),
   }
 }
-export function runSeries(src, o, { getInput, design, appFile }) {
+export function runSeries(src, o, { getInput, design }) {
   if (!o.out) throw Error('需要 --out 专用复盘目录。')
   const root = resolve(o.out)
   mkdirSync(root, { recursive: true, mode: 0o700 })
@@ -260,7 +261,7 @@ export function runSeries(src, o, { getInput, design, appFile }) {
     state.data.updated = new Date().toISOString()
     const selection = select(data, state.spec, state.filter)
     const result = analyze(state, selection)
-    const files = outputs(state, format, readFileSync(appFile, 'utf8'), result)
+    const files = outputs(state, format, appHTML(), result)
     const prefs =
       format === 'share'
         ? {}

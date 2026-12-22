@@ -30,3 +30,9 @@ Use `npm run dev` for local iteration. The dev export uses the latest built HTML
 - `python3 scripts/release.py` writes the public packages to `release/`. The source archive and local skill export are outside the Git tree only when explicitly requested with `--local`. Publish only the files intended for a public release. Check the archive contents and checksums first.
 
 Keep untrusted spreadsheets, credentials, personal paths, generated work reports, raw analytics and non-demo HTML outside version control. When changing a skill entry, exercise both a source-free first prompt and one with a file already attached. Check that the latter skips the source question.
+
+## Platform checks
+
+`npm run release` builds the single-file command and an offline npm tarball alongside the Skill archives. `npm run test:release` tests both from isolated folders without fetching dependencies. The WorkBuddy ZIP has its own frontmatter, scripts and four local images. If the official SkillHub CLI is installed, use `skillhub publish release/wishboard-workbuddy.zip --dry-run --json` to check the publish metadata.
+
+`platforms/doubao/plugin` holds the source manifests. The packaging script adds the real icon, references and sample files. Keep the generated project separate from the developer workspace. Never commit credentials, platform resource IDs or pending review data. The two browser recordings are made from synthetic data using `node scripts/record-demo.mjs workbuddy` and `node scripts/record-demo.mjs doubao` with Playwright video support and FFmpeg available. Their output stays in work/v08/media.

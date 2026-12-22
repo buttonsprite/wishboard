@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品退款与经营周报评测 · Wishboard</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header><a href="./"><img src="wordmark.svg" alt="Wishboard"></a><nav><a href="weekly.html">模拟周报</a><a href="https://github.com/buttonsprite/wishboard">GitHub</a></nav></header>
+<main>
+<h1>商品退款与经营周报评测</h1>
+<p class="meta">Wishboard 0.8.0 · 2026 年 12 月 22 日 · 模拟数据</p>
+<p>评测覆盖数据核算、连续追问、成品生成和分享范围。用两套本地 Node.js 环境执行打包后的命令，并通过浏览器检查生成文件。平台账号内的模型路由和商店审核不在这份本地评测的结论范围内。</p>
+<p><a href="demo/refunds-C.html">打开退款看板</a>　<a href="https://github.com/buttonsprite/wishboard/blob/v0.8.0/examples/店铺经营.csv">查看测试数据</a>　<a href="cli.html">复现命令</a></p>
+<table><thead><tr><th>任务</th><th>核对结果</th></tr></thead><tbody>
+<tr><th>清洗表格</th><td>排除表头和汇总行，确认重复交易后只保留一笔 200 元。两家门店实付共 1,600 元，城南 1,100 元，城北 500 元。</td></tr>
+<tr><th>比较商品</th><td>11 月 15 日至 12 月 14 日，退款合计 7,552 元。轻量防风外套最高，为 1,692 元。看板、简报与复盘均保留云感精华水增加 247 元的发现。</td></tr>
+<tr><th>比较渠道</th><td>轻量防风外套前后两个 30 天对比，天猫减少 548 元，减少金额最多。抖音下降 60.9%，降幅最大。</td></tr>
+<tr><th>切换周期</th><td>同一商品对比 12 月和 11 月的 1 至 14 日，京东本期最高，为 324 元。天猫从 877 元降到 304 元。</td></tr>
+<tr><th>日期不足</th><td>用 10 天等额流水查看最近 7 天，上期只有 3 天，结果提示覆盖不足，不显示增长率。</td></tr>
+<tr><th>计算比率</th><td>两个独立渠道分别成交 5/10 和 99/990，整体为 10.4%，等权平均为 30%。两种口径分别展示。</td></tr>
+<tr><th>持续更新</th><td>新增第二期数据后，实付从 1,600 元更新到 1,750 元。重跑相同文件没有重复累计。字段不符时保留原有结果。</td></tr>
+<tr><th>分享范围</th><td>仅含汇总的网页没有原始行、可执行脚本、其他分组或原始文件名。交互原件仍保留明细。</td></tr>
+</tbody></table>
+<h2>复验方式</h2>
+<p>从 <a href="https://github.com/buttonsprite/wishboard/releases/tag/v0.8.0">发布页</a>下载公开版本。数据规则和平台安装测试可在<a href="https://github.com/buttonsprite/wishboard/tree/v0.8.0/tests">测试目录</a>中复查。客户端使用时还需确认目标账号已授权、插件可被正确触发、附件可打开以及失败时不会误报已交付。</p>
+</main>
+<footer><a href="privacy.html">隐私说明</a><a href="cli.html">使用说明</a><a href="evaluation.html">评测报告</a><a href="https://github.com/buttonsprite/wishboard/issues">公开反馈</a></footer>
+</body>
+</html>

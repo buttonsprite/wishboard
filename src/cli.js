@@ -1,3 +1,4 @@
+import { appFile, appHTML, standalone } from './runtime.js'
 import {
   readFileSync,
   writeFileSync,
@@ -36,7 +37,7 @@ import { shareHTML } from './share.js'
 import { analyze, attachFinding } from './insights.js'
 import { runSeries, schedule, getLast } from './series.js'
 const usage =
-  'Wishboard v0.7.0 · Node.js 20+\\n' +
+  'Wishboard v0.8.0 · Node.js 20+\\n' +
   [
     'node scripts/wishboard.mjs deliver --demo --topic refunds --choice C --format all --out 结果',
     'node scripts/wishboard.mjs explain --demo --topic refunds --filter 轻量防风外套 --compare month',
@@ -52,6 +53,7 @@ const usage =
     'node scripts/wishboard.mjs preview --demo --topic channels --out 小样.html',
     'node scripts/wishboard.mjs preview 文件.xlsx --layout compare --metric 销售额 --group 门店 --out 小样.html',
     'node scripts/wishboard.mjs deliver 小样.html --choice B --format all --out 交付目录',
+    'node scripts/wishboard.mjs doctor',
     'node scripts/wishboard.mjs topics',
     'node scripts/wishboard.mjs catalog',
     'node scripts/wishboard.mjs templates',
@@ -234,7 +236,6 @@ function legacyDesign(data, o, prev) {
     throw Error('原先的筛选值已经不存在，请重新选取。')
   return { data, spec, filter, preview: true }
 }
-const appFile = fileURLToPath(new URL('../assets/wishboard.html', import.meta.url))
 function deliver(input, o) {
   if (!!input === !!o.demo || !!o.topic !== !!o.demo || !o.out || !o.choice || !o.format)
     throw Error('请提供小样文件或 --demo --topic 主题，以及 --choice、--format 和输出目录。')
@@ -246,7 +247,7 @@ function deliver(input, o) {
   const folder = resolve(o.out)
   const include = (k) => o.format === 'all' || o.format === k
   const outputs = new Map()
-  if (include('board')) outputs.set('看板.html', embed(readFileSync(appFile, 'utf8'), state))
+  if (include('board')) outputs.set('看板.html', embed(appHTML(), state))
   if (o.format === 'share') outputs.set('分享版.html', shareHTML(state))
   else if (o.format !== 'board') {
     const reports = state.data.github ? githubReports(state) : sheetReports(state)
@@ -298,7 +299,7 @@ function preview(input, o) {
     const state = design(data, { ...o, ...(!o.template ? { layout: o.layout || 'overview' } : {}) })
     draft = comparisons(state, styles)
   }
-  write(o.out, embed(readFileSync(appFile, 'utf8'), draft))
+  write(o.out, embed(appHTML(), draft))
   const { data, spec, filter, choices } = draft
   print({
     out: resolve(o.out),
@@ -320,8 +321,29 @@ function main() {
     values: o,
   } = parseArgs({ options, allowPositionals: true })
   if (o.version || cmd === 'version') return print({ version })
-  if (o.help || !cmd) return console.log(usage.replace('\\n', '\n'))
-  const services = { getInput, design, appFile }
+  if (o.help || !cmd)
+    return console.log(
+      standalone
+        ? usage.replace('\\n', '\n').replaceAll('node scripts/wishboard.mjs', 'wishboard') +
+            '\n用 wishboard report --help 查看汇报命令。'
+        : usage.replace('\\n', '\n'),
+    )
+  if (cmd === 'doctor') {
+    const html = appHTML()
+    const supported = Number(process.versions.node.split('.')[0]) >= 20
+    if (!supported) process.exitCode = 1
+    return print({
+      version,
+      ready: supported,
+      node: process.versions.node,
+      required: '>=20',
+      distribution: standalone ? 'standalone' : 'skill',
+      offline: true,
+      template: html.includes('id="wish-data"'),
+      formats: ['board', 'message', 'weekly', 'all', 'share'],
+    })
+  }
+  const services = { getInput, design }
   if (o.project && !['share', 'explain'].includes(cmd)) throw Error('--project 仅适用于追问或汇总。')
   if (cmd === 'schedule') {
     if (src || Object.keys(o).some((k) => !['out', 'days', 'at'].includes(k)))
@@ -474,7 +496,7 @@ function main() {
     if (cmd === 'inspect') return print(summary(data))
     const state = design(data, o, prev)
     data.updated = new Date().toISOString()
-    const html = embed(readFileSync(template, 'utf8'), state)
+    const html = embed(appHTML(), state)
     if (o.config)
       write(
         o.config,

@@ -2,7 +2,7 @@ import { calculatedOp, pairOp, validateSpec, select, compatible, restyle } from 
 import { isIdentifier, isStock, fixFocus, paths, attachFinding } from './insights.js'
 import { plan, defaults } from './templates.js'
 import { chart } from './catalog.js'
-export const version = '0.7.0'
+export const version = '0.8.0'
 
 function field(data, name) {
   const col = data.cols.find((c) => c.label === name)

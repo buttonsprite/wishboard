@@ -20,6 +20,7 @@ const page = readFileSync('dist/index.html', 'utf8').replace(
 )
 writeFileSync('assets/wishboard.html', page)
 writeFileSync('docs/index.html', page)
+writeFileSync('docs/wordmark.svg', readFileSync('assets/brand/wordmark.svg'))
 for (const file of ['docs/templates.json', 'references/templates.json'])
   writeFileSync(file, JSON.stringify(templateIndex, null, 2) + '\n')
 writeFileSync('references/THIRD-PARTY-NOTICES.txt', notices)
@@ -35,6 +36,25 @@ await build({
   legalComments: 'eof',
   banner: {
     js: "import {createRequire as __createRequire} from 'node:module';const require=__createRequire(import.meta.url);",
+  },
+})
+// A single relocatable executable, with the viewer and both commands embedded.
+await build({
+  entryPoints: ['src/standalone.js'],
+  bundle: true,
+  platform: 'node',
+  target: 'node20',
+  format: 'esm',
+  outfile: 'dist/wishboard-cli.mjs',
+  minify: true,
+  legalComments: 'eof',
+  banner: {
+    js:
+      '#!/usr/bin/env node\n' +
+      "import {createRequire as __createRequire} from 'node:module';const require=__createRequire(import.meta.url);\n" +
+      'const WISHBOARD_OFFLINE_HTML=' +
+      JSON.stringify(page) +
+      ';',
   },
 })
 writeFileSync('references/catalog.json', JSON.stringify({ themes, library, ops, audiences }, null, 2))

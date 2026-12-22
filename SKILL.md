@@ -2,7 +2,7 @@
 name: wishboard
 description: 用 Excel、CSV、JSON 或已授权的运营数据制作看板、消息简报和团队复盘。适合核对指标、拆分变化、追问明细、生成仅含汇总的分享版，以及沿用上期设置更新周报。
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Wishboard
@@ -25,7 +25,7 @@ Agent 负责读表、核算、选图、拆解和更新。让人打开就能读�
 >
 > 也可以直接发自己的表格，我会按实际内容来分析。
 
-选好后只读对应示例的 JSON。A [销售](https://buttonsprite.github.io/wishboard/demo/sales.json)、B [渠道](https://buttonsprite.github.io/wishboard/demo/channels.json)、C [品类](https://buttonsprite.github.io/wishboard/demo/mix.json)、D [退款](https://buttonsprite.github.io/wishboard/demo/refunds.json)。离线可读[示例结果](references/demo-results.json)。
+若无安装且收到仓库链接，直接采用公开示例。安装后优先读取本地 [示例结果](references/demo-results.json)，使用 assets/choices 下同主题 PNG 展示小样，直接用 deliver 交付。没有本地安装时再读对应示例的 JSON。A [销售](https://buttonsprite.github.io/wishboard/demo/sales.json)、B [渠道](https://buttonsprite.github.io/wishboard/demo/channels.json)、C [品类](https://buttonsprite.github.io/wishboard/demo/mix.json)、D [退款](https://buttonsprite.github.io/wishboard/demo/refunds.json)。
 
 1. 标明模拟数据和时间，简述 lead。内嵌 preview 对照图，附 enlarge 放大链接，问 A 晴空蓝、B 夜航终端、C 晨报或 D 瑞士网格。等回答。
 2. 选过风格再单独问交付格式。A 交互看板、B 消息简报、C 团队复盘、D 三种都要。等回答。字母按当前题解释，跳过已指定或委托的选择。仅要文字时跳过风格。
@@ -40,10 +40,10 @@ Agent 负责读表、核算、选图、拆解和更新。让人打开就能读�
 
 ## 执行
 
-从本技能目录运行 Node.js 20+，输出到用户工作区。以下是独立用法，替换为实际文件和字段，遵守用户对格式和范围的选择。
+可使用[独立 CLI](references/cli.md) 或从本技能目录运行 Node.js 20+，输出到用户工作区。以下是独立用法，替换为实际文件和字段，遵守用户对格式和范围的选择。
 
 ```sh
-node scripts/wishboard.mjs version
+node scripts/wishboard.mjs doctor
 node scripts/wishboard.mjs inspect 数据.xlsx
 node scripts/wishboard.mjs run 数据.xlsx --metric 销售额 --group 渠道 --period 7 --layout compare --format board --out 我的周报
 node scripts/wishboard.mjs explain --project 我的周报 --where '{"渠道":"小红书"}' --by 品类

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>让 Agent 处理表格 · Wishboard</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header><a href="./"><img src="wordmark.svg" alt="Wishboard"></a><nav><a href="weekly.html">模拟周报</a><a href="https://github.com/buttonsprite/wishboard">GitHub</a></nav></header>
+<main>
+<h1>让 Agent 处理表格</h1>
+<p class="meta">Wishboard CLI 0.8.0 · Node.js 20 及以上</p>
+<p>把订单表交给助手，直接说“看看这周哪类商品变化最大”。它可以生成<a href="weekly.html">交互看板</a>，继续回答追问，并单独制作一份<a href="share.html">分享版</a>。没有表格时，可以先用模拟店铺体验。</p>
+<h2>安装和权限</h2>
+<p>WorkBuddy 技能包内含本地命令。豆包电脑版通过 CLI 连接器安装，按宿主提示授权。两者都不需要 Wishboard 账号。只授权本次使用的表格和输出位置。安装需要访问下载地址，普通表格在安装完成后可离线计算。</p>
+<p>独立使用可下载<a href="https://github.com/buttonsprite/wishboard/releases/download/v0.8.0/wishboard-cli.mjs">单文件命令行程序</a>，将下文的 <code>wishboard</code> 换成 <code>node wishboard-cli.mjs</code>。也可以通过 npm 安装对应版本。</p>
+<pre><code>npm install -g https://github.com/buttonsprite/wishboard/releases/download/v0.8.0/wishboard-cli-0.8.0.tgz --ignore-scripts --no-audit --no-fund
+wishboard --version
+wishboard doctor</code></pre>
+<h2>直接生成模拟成品</h2>
+<pre><code>wishboard deliver --demo --topic refunds --choice C --format all --out "商品退款"</code></pre>
+<p>输出晨报风格的交互网页、简报和复盘。数据为模拟店铺，退款合计 7,552 元。若目录已有同名成品，请选择新目录。</p>
+<h2>使用自己的表格</h2>
+<pre><code>wishboard inspect "订单.xlsx"
+wishboard run "订单.xlsx" --metric 销售额 --group 渠道 --period 7 --layout compare --format all --out "经营周报"
+wishboard explain --project "经营周报" --where '{"渠道":"小红书"}' --by 品类 --compare month
+wishboard share --project "经营周报" --out "对外汇总.html"</code></pre>
+<p>按实际表头替换参数。追问不修改已保存的看板。需要只分享一个分组时，给 share 单独指定同样的筛选条件。原件和项目历史含明细，仅需汇总的收件人应收到独立的分享版。</p>
+<h2>下一期与错误处理</h2>
+<p>全量数据用 <code>--mode replace</code>，仅包含新明细的文件用 <code>--mode append</code>。有日期重叠时请先核对主键。命令成功返回 JSON 和退出码 0，读取 lead、metric、comparison、files 或 out。非零退出时根据错误提示核对文件、列名、单位和权限，使用上次成功结果时注明日期。</p>
+<p>本月与上月按相同日号对比，较短月份会限制比较天数。缺日暂停比较。金额减少最多查 largestDecrease，降幅最大查 largestRateDrop。上期非正数时不报相对变化率。</p>
+<p>停止运行中的本地监控可按 Ctrl+C。通过 npm 安装的版本可用 <code>npm uninstall -g wishboard-cli</code> 卸载。使用宿主安装的技能可从技能或插件管理页停用。卸载后输出文件仍由用户保留。</p>
+</main>
+<footer><a href="privacy.html">隐私说明</a><a href="cli.html">使用说明</a><a href="evaluation.html">评测报告</a><a href="https://github.com/buttonsprite/wishboard/issues">公开反馈</a></footer>
+</body>
+</html>

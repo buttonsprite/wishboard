@@ -9,7 +9,7 @@ import {
 } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { fileURLToPath } from 'node:url'
+import { appHTML, standalone } from './runtime.js'
 import { collect, summarize } from './github-source.js'
 import { unpack, embed } from './io.js'
 import { restyle, validateSpec } from './data.js'
@@ -41,7 +41,10 @@ async function main() {
       help: { type: 'boolean' },
     },
   })
-  if (o.help || !process.argv.slice(2).length) return console.log(help)
+  if (o.help || !process.argv.slice(2).length)
+    return console.log(
+      standalone ? help.replaceAll('node scripts/report.mjs', 'wishboard report') : help,
+    )
   if ([o.github, o.snapshot, o.board].filter(Boolean).length !== 1 || !o.out) throw Error(help)
   const root = resolve(o.out)
   const marker = join(root, '.wishboard-report')
@@ -120,11 +123,7 @@ async function main() {
   const files = new Map(),
     want = (id) => options.format === 'all' || options.format === id
   if (options.format === 'share') files.set('分享版.html', shareHTML(state))
-  if (want('board'))
-    files.set(
-      '看板.html',
-      embed(read(fileURLToPath(new URL('../assets/wishboard.html', import.meta.url)), 'utf8'), state),
-    )
+  if (want('board')) files.set('看板.html', embed(appHTML(), state))
   if (want('message')) files.set('简报.txt', message + '\n')
   if (want('weekly')) files.set('复盘.md', weekly + '\n')
   if (snapshot) {

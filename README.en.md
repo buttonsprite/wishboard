@@ -4,7 +4,7 @@ For a bare link and a dashboard request, immediately offer a simulated shop ques
 
 **Give your agent a spreadsheet. See what changed when you open the report.**
 
-[Open the live weekly report](https://buttonsprite.github.io/wishboard/weekly.html) · [Download the agent bundle](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip) · [v0.7.0](https://github.com/buttonsprite/wishboard/releases/tag/v0.7.0) · [中文](README.md)
+[Open the live weekly report](https://buttonsprite.github.io/wishboard/weekly.html) · [Download the agent bundle](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip) · [v0.8.0](https://github.com/buttonsprite/wishboard/releases/tag/v0.8.0) · [中文](README.md)
 
 Send both lines to an assistant that can read GitHub. Attach an Excel, CSV or JSON file, or try the simulated store.
 
@@ -50,6 +50,8 @@ Only the repository link and a generic request? Offer a simulated shop question 
 ### Downloads
 
 - [Portable agent bundle](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip). Unzip it and point the assistant at wishboard/SKILL.md. The bundled scripts use Node.js 20+ without a frontend installation.
+- [Portable CLI](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-cli.mjs) and [offline npm package](https://github.com/buttonsprite/wishboard/releases/download/v0.8.0/wishboard-cli-0.8.0.tgz). Run `wishboard doctor` after installation. Local spreadsheet calculations work offline.
+- [Doubao desktop plugin](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao-plugin.zip). The developer package pairs the business skill with a CLI connector. Store availability depends on platform approval.
 - [WorkBuddy ZIP](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-workbuddy.zip) and [Doubao guide](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao.zip). The guide relies on the host’s own tools. See [platform differences](platforms/README.md).
 - [Offline template picker](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard.html) and [SHA-256 checksums](https://github.com/buttonsprite/wishboard/releases/latest/download/SHA256SUMS.txt).
 

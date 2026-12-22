@@ -1,6 +1,6 @@
 <img src="assets/brand/wordmark.svg" width="205" alt="Wishboard">
 
-**把表格交给 Agent，直接问哪里变了。**　[在线周报](https://buttonsprite.github.io/wishboard/weekly.html) · [下载 v0.7.0](https://github.com/buttonsprite/wishboard/releases/tag/v0.7.0) · [English](README.en.md)
+**把表格交给 Agent，直接问哪里变了。**　[在线周报](https://buttonsprite.github.io/wishboard/weekly.html) · [下载 v0.8.0](https://github.com/buttonsprite/wishboard/releases/tag/v0.8.0) · [English](README.en.md)
 
 ### 只有链接和“帮我做个数据看板”时
 
@@ -44,10 +44,18 @@ https://github.com/buttonsprite/wishboard
 
 下周发新表时说明是完整快照还是新增明细。保留上期复盘目录即可复用指标、筛选、风格和格式。定时检查和提醒默认关闭。**交互原件和复盘目录包含全部明细。** 给只需要主指标的读者，请单独生成汇总分享版。
 
-### 安装
+### 选择安装方式
 
-- [通用 Agent 包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip) 解压后让助手读 wishboard/SKILL.md。运行本地脚本需要 Node.js 20+，无需安装前端依赖。
-- [WorkBuddy 上传包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-workbuddy.zip) 可直接导入。[豆包工作引导版](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao.zip) 使用宿主工具，不含本地脚本。[平台说明](platforms/README.md)
-- [离线模板页](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard.html) 支持 5 种布局、36 套风格和 84 个图表组件。模板只记录展示偏好。
+| 使用环境 | 入口 |
+|---|---|
+| WorkBuddy | [下载 Skill](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-workbuddy.zip)，在技能管理中上传 ZIP。本地计算和小样均随包提供。 |
+| 豆包电脑版 | [标准插件包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao-plugin.zip) 供开发者接入 Skill 和 CLI。[纯引导版](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-doubao.zip) 使用宿主已有能力。 |
+| Codex 等本地助手 | 解压[通用 Agent 包](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-agent.zip)，让助手读取 wishboard/SKILL.md。 |
+| 独立命令行 | [单文件](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard-cli.mjs) 或 [npm 离线包](https://github.com/buttonsprite/wishboard/releases/download/v0.8.0/wishboard-cli-0.8.0.tgz)。安装完成后用 wishboard doctor 检查。 |
+| 浏览器 | [离线模板页](https://github.com/buttonsprite/wishboard/releases/latest/download/wishboard.html) 支持 5 种布局、36 套风格、84 个组件。 |
+
+本地命令需要 Node.js 20+。首次下载需要联网，之后阅读成品和处理本地表格可离线完成。AI 助手如何处理对话与附件取决于平台。GitHub 下载与平台商店审核相互独立。
+
+[平台指南](platforms/README.md) · [独立 CLI](https://buttonsprite.github.io/wishboard/cli.html) · [评测报告](https://buttonsprite.github.io/wishboard/evaluation.html) · [隐私说明](https://buttonsprite.github.io/wishboard/privacy.html)
 
 [校验值](https://github.com/buttonsprite/wishboard/releases/latest/download/SHA256SUMS.txt) · [数据源](references/usage.md) · [GitHub 运营复盘](references/reporting.md) · [开发与测试](CONTRIBUTING.md) · [MIT](LICENSE) · [第三方声明](references/THIRD-PARTY-NOTICES.txt)

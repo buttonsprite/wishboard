@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wishboard",
+  "version": "0.8.0",
+  "description": "将用户指定的 Excel、CSV 或 JSON 做成交互数据看板，解释指标变化，生成群聊简报和团队复盘。可按已保存的口径追加数据、回答追问或单独导出不含明细的汇总。",
+  "extensions": {
+    "com.doubao": {
+      "displayName": { "zh": "Wishboard 数据看板" },
+      "displayDescription": { "zh": "把表格交给豆包，直接看这周哪里变了。支持按商品、渠道追问，分清金额和比例变化。电脑端使用本地计算工具，需要 Node.js 20 及以上。无需注册 Wishboard 账号。" },
+      "icon": "./com.doubao/assets/icon.png",
+      "pluginVisiblePlatforms": ["pc"],
+      "privacyPolicyUrl": "https://buttonsprite.github.io/wishboard/privacy.html",
+      "isMinorIncluded": "true"
+    }
+  }
+}
